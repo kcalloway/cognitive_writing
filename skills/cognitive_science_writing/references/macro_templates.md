@@ -1,73 +1,54 @@
 # Structure Templates
 
-These are starting shapes, not forms to fill. Include only the items the content actually has: two failure modes means two, not three. Use prose wherever the content is reasoning.
+Choose sections that serve the task. Follow the user's template or established house style when provided. These structures are editorial conventions, not experimentally established sequences. Omit unknown optional metadata; do not invent approval, owners, dates, or evidence to fill a template.
 
-## Template 1: Architecture Decision Record (ADR)
+## Architecture Decision Record
 
-*Use for engineering decisions. The headings follow Michael Nygard's ADR format plus the widely used Alternatives section. Keep them as-is; readers and tools expect them.*
+Use for a design decision or proposal. A common shape is:
 
 ```markdown
-# ADR [Number]: [Decision in a few words, verb first]
+# [Decision or proposal]
 
-Status: [Proposed | Accepted | Superseded by ADR-N]
-Date: [YYYY-MM-DD]
-Deciders: [Names or teams]
+Status: [Known status; distinguish proposed from accepted]
 
 ## Context
-[The situation and the problem in a short paragraph or two. Name the forces involved: what is breaking, why now, what constrains the choice. Use prose; these forces usually depend on each other.]
+[The problem, relevant evidence, and constraints. Distinguish an observed symptom from a suspected cause.]
 
 ## Decision
-[First sentence: what we will do. Then explain how it solves the problem in the Context, with explicit causal links ("because", "so").]
+[The choice or proposed choice and why it fits the evidence.]
 
 ## Alternatives Considered
-[A table only if several options are compared on the same attributes; otherwise a short paragraph per option and why it was not chosen.]
-
-| Option | [Attribute that mattered] | [Attribute that mattered] | Why not chosen |
-| :--- | :--- | :--- | :--- |
+[Relevant alternatives and trade-offs. Use paragraphs, lists, or a comparison table as useful.]
 
 ## Consequences
-[Usually independent items, so list them. Group as needed (e.g., gains, costs and risks, open questions). Include operational costs and how we would detect and recover from failure.]
+[Benefits, costs, limitations, and unresolved questions. Do not describe a proposed mitigation as already implemented.]
 
-- [Consequence]
-
-## Rollout (optional)
-1. [Step, with how we will know it worked]
+## Validation or rollout
+[Include only when useful: proposed checks or steps, clearly separated from completed actions.]
 ```
 
-## Template 2: Executive Decision Memo (BLUF)
+Do not suppress a material design uncertainty because the audience is expert. A proposed migration can address one source of contention without guaranteeing that all outages disappear.
 
-*Use for budget requests, approvals and strategic trade-offs.*
+## Decision Memo
 
-```markdown
-# [What we propose, as a short statement]
+Open with the requested decision, supported cost information, and main reason. Explain the relevant evidence and trade-offs. End with the next action or unresolved decision. A short memo may need no headings or table.
 
-[Sentence 1: the recommendation, what it costs, and the expected result. Sentence 2–3: the main reason.]
+A budget saving can be available *toward* an expense without being sufficient to cover it. If rates or duration are unknown, keep affordability open and propose obtaining quotes rather than making up a hiring plan.
 
-## Options
-| | Current path | Proposal |
-| :--- | :--- | :--- |
-| Cost | ... | ... |
-| [Other attribute the decider cares about] | ... | ... |
+## Explanation and Refutation
 
-## Why
-[One or two short paragraphs connecting the evidence to the recommendation. State the main risk and how we handle it.]
+For an ordinary explanation, answer the question and connect the idea to an example or boundary condition where useful.
 
-## Next steps
-1. [Who does what, by when]
-```
+For a relevant misconception:
 
-## Template 3: Misconception Explainer (Refutation)
+1. Identify the belief fairly, without implying the reader holds it unless the context supports that.
+2. Explicitly state what is incorrect and why the counterevidence matters.
+3. Give the correct explanation nearby so the reader has a usable alternative.
 
-*Use when a novice reader holds a specific wrong belief. A clear explanation that never states the belief often leaves the belief in place, because the reader takes the explanation to agree with it.*
+Refutation is not restricted to novices, and experts do not automatically need it. Misaligned priorities or uncertain trade-offs need discussion rather than a “wrong belief” setup. Curiosity is optional; do not manufacture suspense before an urgent answer.
 
-```markdown
-# [Concept, or the question the reader is asking]
+## Instructions and Learning
 
-[Paragraph 1 — the belief: state the intuitive model and why it seems reasonable.]
+Use numbered steps for an ordered procedure. Keep prerequisites and branches with the actions they govern. A dependent sequence is still a valid list. Make stopping conditions explicit in text.
 
-[Paragraph 2 — where it fails: the concrete case, result or counterexample it can't explain. Put it immediately after the belief.]
-
-[Paragraph 3+ — the mechanism: what actually happens, step by step, in prose with causal connectives ("because", "so", "which means"). End by showing how the mechanism explains the failure case.]
-```
-
-A numbered list fits the mechanism only if it is a genuine sequence of steps. Even then, write each step as a full sentence that says how it leads to the next.
+For instructional material, an optional application question followed by a separate answer can help the reader check understanding. Keep exercises out of ordinary lookup answers unless requested. The presence of a question does not prove durable learning; that requires evaluation after a delay.

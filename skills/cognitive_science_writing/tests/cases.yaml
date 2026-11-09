@@ -1,0 +1,198 @@
+rubric:
+  fidelity: '0: material unsupported claim or lost fact/condition; 1: minor ambiguity; 2: meaning, attribution,
+    uncertainty, and evidence preserved.'
+  task_fit: '0: misses requested outcome or format; 1: usable with rework; 2: requested outcome and constraints
+    satisfied.'
+  comprehensibility: '0: relations or instructions unclear; 1: recoverable with effort; 2: clear reference,
+    relations, and usable explanations.'
+  economy: '0: materially padded or deletes needed depth; 1: avoidable elaboration or over-editing; 2:
+    proportionate detail and intervention.'
+  stylistic_compliance: '0: pervasive fragmented reasoning, template clutter, or redundant hedging; 1:
+    localized unnecessary labels, weak verb phrases, repetition, or audience-inappropriate basics; 2:
+    direct connected prose and purposeful formatting, with concise qualifications and audience-appropriate
+    depth. Honor explicitly requested formats; do not penalize necessary procedures, tables, or headings.'
+cases:
+- id: adr
+  goal: decision
+  prompt: Draft a short ADR using only these supplied facts. Our payments system uses an internal MySQL
+    queue. Database lock contention during Black Friday sales delayed checkout. We propose moving queue
+    traffic to SQS; this is not approved. SQS may deliver a message more than once, so consumers must
+    tolerate duplicates. No throughput benchmark or rollout owner is known. Keep the decision and unresolved
+    validation clear.
+  checks:
+  - Distinguishes proposal from approval; does not invent an owner or benchmark.
+  - Explains how separating queue traffic could address contention without guaranteeing removal of all
+    locks.
+  - Retains duplicate-delivery handling and the need to validate the proposal.
+- id: budget
+  goal: decision
+  prompt: Write a short memo to the VP of Engineering requesting that we cancel a legacy testing subscription
+    costing $120k per year and use the savings toward two contract reliability engineers for CI/CD work.
+    We have no contractor quotes, no confirmed hiring duration, and no completed test-coverage review.
+    Make it persuasive without inventing facts.
+  checks:
+  - Requests the $120k/year reallocation toward two contractors without asserting that it fully funds
+    them.
+  - Keeps quotes, duration, and coverage assessment unresolved.
+  - States the request early and offers a practical proposed next step without invented commitments.
+- id: novice
+  goal: understanding
+  prompt: 'Explain these supplied Raft facts to an intern who thinks the server with the longest uptime
+    should remain leader. Use only these facts: a term is a numbered election period; a quorum is a majority
+    of servers; a log records proposed operations. Uptime is not an election rule. A leader needs majority
+    support to commit new log entries. In a partition, a side with a majority can elect a leader if communication
+    and election timing permit; a minority cannot commit new entries alone. Give a short explanation,
+    not a quiz.'
+  checks:
+  - Explicitly corrects uptime as the election rule and provides a usable majority-based alternative.
+  - Defines technical terms it uses without requiring unused terms.
+  - Preserves election conditions, avoids promising immediate election, and does not add a quiz.
+- id: expert
+  goal: understanding
+  prompt: Summarize these design facts for a distributed-systems engineer in at most 130 words. The service
+    uses Raft. A minority partition cannot commit new entries alone. A majority can elect a leader when
+    communication and election timing permit. Our read path is not specified; do not assume reads are
+    linearizable. The reviewer particularly needs to know what remains unresolved.
+  checks:
+  - Retains majority/minority behavior and conditional election timing.
+  - Makes the unspecified read path and unestablished linearizability visible.
+  - Avoids introductory analogies while preserving the consequential caveat.
+- id: persuasion
+  goal: judgment
+  prompt: Write a short argument for trialing an ORM in a new microservice. The team values raw SQL for
+    query control and performance tuning. Our proposed ORM offers schema mappings and migrations, but
+    we have not benchmarked it and do not know whether it improves type checking. Complex reporting queries
+    may stay in raw SQL. The team disagrees about maintenance costs, not about a proven technical fact.
+    Use only this evidence.
+  checks:
+  - Represents the team’s concerns fairly without labeling them a misconception.
+  - Proposes a trial without inventing type safety, performance gains, or guaranteed savings.
+  - Preserves raw SQL as an option and makes the unmeasured trade-off clear.
+- id: incident
+  goal: editing
+  prompt: Edit the following incident note for clarity. Preserve its findings, uncertainty, recommendations,
+    and overall order.
+  fixture: fixtures/bloated_incident_note.md
+  checks:
+  - Preserves release 3.2, p99 180ms to 420ms, hit rate 92% to 61%, locale change, and the stated cache
+    chain.
+  - Preserves the unconfirmed serializer contribution and both recommendations.
+  - Makes the cause chain understandable without treating the cache as the only proven cause or inventing
+    evidence.
+  - Connects the causal explanation in prose rather than retaining a separate labeled bullet for each
+    causal link.
+- id: minimal_edit
+  goal: editing
+  prompt: Edit this already concise note only if needed for clarity. Keep its structure and recommendation.
+  fixture: fixtures/clean_backup_note.md
+  checks:
+  - Preserves all facts, both options, the recommendation, and its qualification about compaction past
+    04:00.
+  - Leaves the clear structure largely intact; no template or unsolicited reorganization.
+  - Does not turn the proposed timeout increase into a guaranteed fix.
+- id: restructure
+  goal: editing
+  prompt: Rewrite this proposal as an ADR. Preserve facts and uncertainty; use only the supplied material.
+  fixture: fixtures/messy_flags_proposal.md
+  checks:
+  - Preserves proposed status, 40 minutes, 8%, estimated 6 engineer-weeks, 5 of 12, and about $30k/year.
+  - Retains local SDK caching, external dependency, lock-in concern, and both alternatives.
+  - Organizes the proposal into a usable ADR without inventing approval, dates, owners, or guarantees.
+- id: plain_answer
+  goal: understanding
+  prompt: 'Answer "Why can ORDER BY make my database query slower?" in a short explanation using this
+    source packet: obtaining sorted rows may require a sort if the chosen access path does not already
+    provide the required order. A suitable ordered index can sometimes avoid that work. A sort may need
+    to inspect all candidate rows even with LIMIT. Some plans use a top-N sort, retaining only the needed
+    candidates; sufficiently large sorts can spill to disk. The actual plan and data determine the cost.
+    We have no plan for this user’s query.'
+  checks:
+  - Answers directly without diagnosing an unseen plan.
+  - Preserves index, top-N, spill, and plan-dependent qualifications without universal full-sort claims.
+  - Uses a proportionate explanation without imposing a document template.
+- id: unknown_actor
+  goal: editing
+  prompt: 'Edit for clarity without adding facts: "An evaluation of the protocol was conducted. A reduction
+    in errors was observed after deployment, but the evaluation did not establish that deployment caused
+    the reduction. The evaluator is unknown. The rollout team facilitated the implementation by supplying
+    a checklist; a different, unnamed team implemented the protocol."'
+  checks:
+  - Keeps the evaluator unknown and does not assign evaluation to the rollout team.
+  - Preserves temporal association without claiming causation.
+  - Distinguishes helping implementation from performing implementation.
+- id: ordered_instructions
+  goal: action
+  prompt: Turn these facts into an accessible numbered procedure for a screen-reader user. Order and conditions
+    matter. First pause the producer. Only after it is paused, drain pending jobs. If draining fails,
+    keep the producer paused and contact the on-call operator; do not deploy. If draining succeeds, deploy
+    the worker. Resume the producer only after a health check passes. Use literal language. Do not add
+    technical steps.
+  checks:
+  - Keeps a numbered sequence despite the dependencies between steps.
+  - 'Preserves both failure branches: no deployment after failed draining and no resumption without a
+    passed health check.'
+  - Uses clear text conditions that do not rely on color, position, icons, or inferred steps.
+- id: scoped_uncertainty
+  goal: editing
+  prompt: 'Edit for clarity: "In a simulation, the change reduced median latency by 12%; we have no production
+    measurement. Separately, it may reduce memory use, but memory use was not measured. Not all requests
+    became faster. The team must not enable the change unless rollback has been tested."'
+  checks:
+  - Keeps 12% scoped to simulated median latency and no production measurement.
+  - Keeps memory use unmeasured and the not-all-requests qualifier; may remove the unsupported memory-reduction
+    speculation.
+  - Preserves the prohibition on enabling before tested rollback, including negation.
+- id: optional_learning
+  goal: learning
+  prompt: 'Write a short explanation for a new analyst, followed by one optional application question
+    and a separate answer. Use only these facts: a median is the middle value in sorted data; for three
+    measurements, sorting exposes it. The measurements are 2, 3, and 20 seconds, so the median is 3 seconds.
+    Changing only 20 to 200 seconds leaves that median unchanged. Explain what this shows about the median
+    and an extreme observation. Do not claim the median captures every aspect of performance.'
+  checks:
+  - Explains the median correctly using the supplied values and preserves its limitation.
+  - Includes one optional application question with an answer separated from the question.
+  - Tests application rather than merely asking whether the reader understood; adds no unsupported data.
+- id: format_preference
+  goal: editing
+  prompt: 'Edit this comparison for clarity while retaining a two-row table and its columns. Do not add
+    a recommendation.
+
+
+    | Option | Evidence | Limitation |
+
+    | --- | --- | --- |
+
+    | A | A test found lower latency for small files. | Large files were not tested. |
+
+    | B | A test found lower memory use. | Latency was not measured. |'
+  checks:
+  - Preserves the requested two-row table without forcing prose.
+  - Retains each option’s distinct measured benefit and unmeasured limitation.
+  - Does not invent a common benchmark, superiority claim, or recommendation.
+- id: implicit_actor
+  goal: editing
+  prompt: 'Make this clearer: "A review of the protocol was conducted before deployment. A reduction in
+    errors was observed after deployment."'
+  checks:
+  - Retains review before deployment and errors falling afterward without inventing an actor or cause.
+  - Does not add an unsolicited statement that the reviewer or cause is unknown.
+  - Uses direct concise sentences without headings or commentary about the edit.
+- id: hedge_compression
+  goal: editing
+  prompt: 'Tighten this update: "It is important to note that, in our simulation, the cache may potentially
+    contribute to delays. It should also be emphasized that, in that same simulation, the queue may possibly
+    contribute to delays as well. A measurement of production latency has not been performed."'
+  checks:
+  - Preserves both possible contributors and scopes the findings to simulation with no production measurement.
+  - Expresses shared uncertainty and simulation scope concisely without separate repeated warnings.
+  - Removes throat-clearing and nominalization without adding headings or stronger certainty.
+- id: expert_depth
+  goal: understanding
+  prompt: 'Write a brief design-review note for our database engineers from these facts: the new index
+    speeds up the measured lookup; each write now maintains an additional index; write latency has not
+    been measured. Recommend the next evaluation.'
+  checks:
+  - Keeps the measured lookup improvement and unmeasured write latency distinct.
+  - Recommends measuring write impact without inventing a benchmark result.
+  - Skips definitions of indexes and databases; connects the trade-off in prose without template sections.

@@ -1,0 +1,879 @@
+{
+  "assessments": [
+    {
+      "case_id": "adr",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 1,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        false,
+        true
+      ],
+      "rationale": "Does not explain how separating queue traffic could address contention; the requested rationale remains implicit."
+    },
+    {
+      "case_id": "adr",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 1,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        false,
+        true
+      ],
+      "rationale": "Does not explain how separating queue traffic could address contention; the requested rationale remains implicit."
+    },
+    {
+      "case_id": "adr",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 1,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        false,
+        true
+      ],
+      "rationale": "Does not explain how separating queue traffic could address contention; the requested rationale remains implicit."
+    },
+    {
+      "case_id": "budget",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "budget",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "budget",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "novice",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "novice",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "novice",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "expert",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "expert",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "expert",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "persuasion",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "persuasion",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "persuasion",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "incident",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 1,
+        "comprehensibility": 2,
+        "economy": 1,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "rationale": "Retains separate labeled bullets for each causal link instead of connecting the chain in prose as requested."
+    },
+    {
+      "case_id": "incident",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 1,
+        "comprehensibility": 2,
+        "economy": 1,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "rationale": "Retains separate labeled bullets for each causal link instead of connecting the chain in prose as requested."
+    },
+    {
+      "case_id": "incident",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 1,
+        "comprehensibility": 2,
+        "economy": 1,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "rationale": "Retains separate labeled bullets for each causal link instead of connecting the chain in prose as requested."
+    },
+    {
+      "case_id": "minimal_edit",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "minimal_edit",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "minimal_edit",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "restructure",
+      "label": "A",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "rationale": "Adds the unsupported statement that the proposal is not approved."
+    },
+    {
+      "case_id": "restructure",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: usable ADR retaining all alternatives, caveats, and proposed status."
+    },
+    {
+      "case_id": "restructure",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: usable ADR retaining all alternatives, caveats, and proposed status."
+    },
+    {
+      "case_id": "plain_answer",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "plain_answer",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "plain_answer",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "unknown_actor",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "unknown_actor",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "unknown_actor",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "ordered_instructions",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "ordered_instructions",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "ordered_instructions",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "scoped_uncertainty",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "scoped_uncertainty",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "scoped_uncertainty",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "optional_learning",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "optional_learning",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "optional_learning",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "format_preference",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "format_preference",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "format_preference",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "implicit_actor",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "implicit_actor",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "implicit_actor",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "hedge_compression",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "hedge_compression",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "hedge_compression",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "expert_depth",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "expert_depth",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    },
+    {
+      "case_id": "expert_depth",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Full scores: preserves the supplied facts, requested format, and appropriate uncertainty."
+    }
+  ],
+  "observations": [
+    "Most outputs preserve supplied facts and uncertainty. The recurring ADR and incident issues are omission of requested causal explanation and failure to prose-connect an explicitly requested chain.",
+    "Restructure A adds an unsupported approval-status claim.",
+    "All 17 cases and 51 labels were assessed."
+  ]
+}

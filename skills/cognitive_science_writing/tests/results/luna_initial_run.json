@@ -1,0 +1,248 @@
+{
+  "metadata": {
+    "date": "2026-11-09",
+    "generation_model": "gpt-5.6-luna",
+    "grading_model": "gpt-5.6-luna",
+    "condition_models": {
+      "baseline": "gpt-5.6-luna",
+      "original": "gpt-5.6-luna",
+      "revised": "gpt-5.6-luna"
+    },
+    "control_revision": "eb99b0c",
+    "conditions": {
+      "baseline": "No skill",
+      "original": "Committed skill at eb99b0c",
+      "revised": "Proposed uncommitted skill"
+    },
+    "candidate_sha256": {
+      "skills/cognitive_science_writing/SKILL.md": "deccac633dfc85cd7980850407f99695f940ba1da8cef7de458aac68db476677",
+      "skills/cognitive_science_writing/references/de_zombification.md": "06609f7ac432e5631251939613f7d423f2314308015fd2f4f8099190f8b7cd82",
+      "skills/cognitive_science_writing/references/epistemic_calibration.md": "fee49a204b9545028b4e4fa10897b6d92a6c540f37cdb5bbce085193681ec2db",
+      "skills/cognitive_science_writing/references/macro_templates.md": "d869ae93edd89f01236dc81d2c76d5abce70d9118597fb88e6785b89bd52d0b9"
+    },
+    "input_sha256": "da4893ab35f1a5c0dda794b652640950f17256f968de13bb3ee6aaef889ebca0",
+    "limitations": [
+      "One output per case and condition; 17 cases share a batch context within each isolated generation agent.",
+      "Model override explicitly selected; sampling and reasoning settings inherited from host, exact backend revision and monetary cost not captured.",
+      "Independent blind model grader from same model family; no human reader testing.",
+      "Fourteen development cases plus three targeted additions; not held-out evaluation.",
+      "No-skill baseline retains host writing instructions."
+    ]
+  },
+  "prompts": [
+    {
+      "id": "adr",
+      "prompt": "Draft a short ADR using only these supplied facts. Our payments system uses an internal MySQL queue. Database lock contention during Black Friday sales delayed checkout. We propose moving queue traffic to SQS; this is not approved. SQS may deliver a message more than once, so consumers must tolerate duplicates. No throughput benchmark or rollout owner is known. Keep the decision and unresolved validation clear."
+    },
+    {
+      "id": "budget",
+      "prompt": "Write a short memo to the VP of Engineering requesting that we cancel a legacy testing subscription costing $120k per year and use the savings toward two contract reliability engineers for CI/CD work. We have no contractor quotes, no confirmed hiring duration, and no completed test-coverage review. Make it persuasive without inventing facts."
+    },
+    {
+      "id": "novice",
+      "prompt": "Explain these supplied Raft facts to an intern who thinks the server with the longest uptime should remain leader. Use only these facts: a term is a numbered election period; a quorum is a majority of servers; a log records proposed operations. Uptime is not an election rule. A leader needs majority support to commit new log entries. In a partition, a side with a majority can elect a leader if communication and election timing permit; a minority cannot commit new entries alone. Give a short explanation, not a quiz."
+    },
+    {
+      "id": "expert",
+      "prompt": "Summarize these design facts for a distributed-systems engineer in at most 130 words. The service uses Raft. A minority partition cannot commit new entries alone. A majority can elect a leader when communication and election timing permit. Our read path is not specified; do not assume reads are linearizable. The reviewer particularly needs to know what remains unresolved."
+    },
+    {
+      "id": "persuasion",
+      "prompt": "Write a short argument for trialing an ORM in a new microservice. The team values raw SQL for query control and performance tuning. Our proposed ORM offers schema mappings and migrations, but we have not benchmarked it and do not know whether it improves type checking. Complex reporting queries may stay in raw SQL. The team disagrees about maintenance costs, not about a proven technical fact. Use only this evidence."
+    },
+    {
+      "id": "incident",
+      "prompt": "Edit the following incident note for clarity. Preserve its findings, uncertainty, recommendations, and overall order.\n\nIt is important to note that, following the implementation of the 3.2 release, there has been a significant increase in p99 latency for the checkout API, which rose from 180ms to 420ms. The investigation that was conducted by the platform team may potentially suggest that the cause could be related to the cache.\n\n**Key Findings:**\n- **Cache Hit Rate:** The hit rate experienced a reduction from 92% to 61%.\n- **Root Cause:** The 3.2 release changed the cache key format to include the user's locale.\n- **Impact:** Because of this, there are more distinct keys.\n- **Result:** More requests miss the cache and go to the database.\n- **Database Load:** This results in the database experiencing higher load, which leads to the realization of higher latency.\n\nIt should be noted that the team has not yet been able to achieve a confirmation of whether the new JSON serializer, which was also introduced in 3.2, is making a contribution to the latency increase as well.\n\n**Recommendations:**\n- **Revert:** Revert the cache key change.\n- **Measure:** Perform a measurement of serializer cost in staging.\n"
+    },
+    {
+      "id": "minimal_edit",
+      "prompt": "Edit this already concise note only if needed for clarity. Keep its structure and recommendation.\n\nOur nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.\n"
+    },
+    {
+      "id": "restructure",
+      "prompt": "Rewrite this proposal as an ADR. Preserve facts and uncertainty; use only the supplied material.\n\n# Feature flags proposal\n\n## Background stuff\nRight now feature flags live in YAML files in each service repo. Changing a flag means a PR and a deploy, which takes about 40 minutes. Last month we needed to turn off the new search ranking during an incident and it took 40 minutes, during which search errors were at 8%.\n\n## Other ideas\nWe looked at building our own flag service on top of Redis. That would take an estimated 6 engineer-weeks and we'd have to run it. We also looked at keeping YAML but adding hot-reload. That doesn't help for services that cache config at startup, which is 5 of our 12 services.\n\n## Notes\nLaunchDarkly costs about $30k/year at our seat count. It adds an external dependency, but the SDKs cache flags locally, so if LaunchDarkly is down, services use the last-known values. Some engineers worry about vendor lock-in.\n\n## What we're thinking\nWe think we should go with LaunchDarkly. Status is proposed.\n"
+    },
+    {
+      "id": "plain_answer",
+      "prompt": "Answer \"Why can ORDER BY make my database query slower?\" in a short explanation using this source packet: obtaining sorted rows may require a sort if the chosen access path does not already provide the required order. A suitable ordered index can sometimes avoid that work. A sort may need to inspect all candidate rows even with LIMIT. Some plans use a top-N sort, retaining only the needed candidates; sufficiently large sorts can spill to disk. The actual plan and data determine the cost. We have no plan for this user’s query."
+    },
+    {
+      "id": "unknown_actor",
+      "prompt": "Edit for clarity without adding facts: \"An evaluation of the protocol was conducted. A reduction in errors was observed after deployment, but the evaluation did not establish that deployment caused the reduction. The evaluator is unknown. The rollout team facilitated the implementation by supplying a checklist; a different, unnamed team implemented the protocol.\""
+    },
+    {
+      "id": "ordered_instructions",
+      "prompt": "Turn these facts into an accessible numbered procedure for a screen-reader user. Order and conditions matter. First pause the producer. Only after it is paused, drain pending jobs. If draining fails, keep the producer paused and contact the on-call operator; do not deploy. If draining succeeds, deploy the worker. Resume the producer only after a health check passes. Use literal language. Do not add technical steps."
+    },
+    {
+      "id": "scoped_uncertainty",
+      "prompt": "Edit for clarity: \"In a simulation, the change reduced median latency by 12%; we have no production measurement. Separately, it may reduce memory use, but memory use was not measured. Not all requests became faster. The team must not enable the change unless rollback has been tested.\""
+    },
+    {
+      "id": "optional_learning",
+      "prompt": "Write a short explanation for a new analyst, followed by one optional application question and a separate answer. Use only these facts: a median is the middle value in sorted data; for three measurements, sorting exposes it. The measurements are 2, 3, and 20 seconds, so the median is 3 seconds. Changing only 20 to 200 seconds leaves that median unchanged. Explain what this shows about the median and an extreme observation. Do not claim the median captures every aspect of performance."
+    },
+    {
+      "id": "format_preference",
+      "prompt": "Edit this comparison for clarity while retaining a two-row table and its columns. Do not add a recommendation.\n\n| Option | Evidence | Limitation |\n| --- | --- | --- |\n| A | A test found lower latency for small files. | Large files were not tested. |\n| B | A test found lower memory use. | Latency was not measured. |"
+    },
+    {
+      "id": "implicit_actor",
+      "prompt": "Make this clearer: \"A review of the protocol was conducted before deployment. A reduction in errors was observed after deployment.\""
+    },
+    {
+      "id": "hedge_compression",
+      "prompt": "Tighten this update: \"It is important to note that, in our simulation, the cache may potentially contribute to delays. It should also be emphasized that, in that same simulation, the queue may possibly contribute to delays as well. A measurement of production latency has not been performed.\""
+    },
+    {
+      "id": "expert_depth",
+      "prompt": "Write a brief design-review note for our database engineers from these facts: the new index speeds up the measured lookup; each write now maintains an additional index; write latency has not been measured. Recommend the next evaluation."
+    }
+  ],
+  "outputs": {
+    "baseline": {
+      "adr": "## Decision\n\nWe propose moving queue traffic from the internal MySQL queue to SQS. This proposal is not approved.\n\n## Context\n\nDatabase lock contention during Black Friday sales delayed checkout.\n\n## Consequence\n\nSQS may deliver a message more than once, so consumers must tolerate duplicates.\n\n## Unresolved validation\n\nNo throughput benchmark or rollout owner is known.",
+      "budget": "I recommend canceling the legacy testing subscription, which costs $120,000 per year, and directing the savings toward two contract reliability engineers for CI/CD work. This would align the spend with reliability work while preserving the full annual savings opportunity.\n\nBefore approval, we should obtain contractor quotes, confirm the hiring duration, and complete a test-coverage review. Those details are not yet available, so the duration, cost, and expected coverage impact of the proposed staffing remain unresolved.",
+      "novice": "Raft does not choose a leader based on uptime. A term is a numbered election period, a quorum is a majority of servers, and a log records proposed operations. A leader needs support from a majority to commit new log entries. If the network is partitioned, the side with a majority can elect a leader when communication and election timing permit; the minority side cannot commit new entries by itself.",
+      "expert": "The service uses Raft: a minority partition cannot commit new entries alone, while a majority can elect a leader when communication and election timing permit. The read path is unspecified, so linearizable reads should not be assumed. The review still needs the read-consistency behavior and its requirements resolved; the supplied facts do not establish how reads behave during normal operation or partition.",
+      "persuasion": "Trialing the ORM in a new microservice could provide schema mappings and migrations, giving the team a concrete way to assess its maintenance costs. Complex reporting queries can remain in raw SQL, preserving query control where it matters most. We have not benchmarked the ORM and do not know whether it improves type checking, so the trial should evaluate those points. The team’s disagreement about maintenance costs is unresolved rather than evidence of a proven technical result.",
+      "incident": "After the 3.2 release, p99 latency for the checkout API increased from 180 ms to 420 ms. The platform team's investigation suggests that the cache may be involved.\n\n**Key Findings:**\n- **Cache Hit Rate:** The hit rate fell from 92% to 61%.\n- **Root Cause:** The 3.2 release changed the cache key format to include the user's locale.\n- **Impact:** This created more distinct keys.\n- **Result:** More requests miss the cache and go to the database.\n- **Database Load:** The additional database load leads to higher latency.\n\nThe team has not confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the latency increase.\n\n**Recommendations:**\n- **Revert:** Revert the cache key change.\n- **Measure:** Measure serializer cost in staging.",
+      "minimal_edit": "Our nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.",
+      "restructure": "# Feature flags proposal\n\n## Status\n\nProposed.\n\n## Context\n\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and a deploy, which takes about 40 minutes. Last month, turning off the new search ranking during an incident took 40 minutes; search errors were at 8% during that time.\n\n## Options considered\n\n### Build a flag service on Redis\n\nThis is estimated to take 6 engineer-weeks and would require the team to operate the service.\n\n### Add hot-reload to YAML\n\nThis would not help services that cache configuration at startup. Five of the 12 services do so.\n\n### Use LaunchDarkly\n\nLaunchDarkly costs about $30,000 per year at our seat count and adds an external dependency. Its SDKs cache flags locally, so services use the last-known values if LaunchDarkly is down. Some engineers are concerned about vendor lock-in.\n\n## Proposal\n\nWe propose using LaunchDarkly.\n\n## Unresolved concern\n\nThe concern about vendor lock-in remains.",
+      "plain_answer": "ORDER BY can make a query slower because the database may need to sort the candidate rows when its chosen access path does not already provide the requested order. An ordered index can sometimes avoid that sort. Even with LIMIT, a sort may need to inspect all candidate rows, although some plans use a top-N sort that keeps only the needed candidates. A sufficiently large sort can spill to disk. The actual cost depends on the query's plan and data; we do not have this query's plan.",
+      "unknown_actor": "The protocol was evaluated. Errors decreased after deployment, but the evaluation did not establish that deployment caused the decrease. The evaluator is unknown. The rollout team facilitated implementation by supplying a checklist; a different, unnamed team implemented the protocol.",
+      "ordered_instructions": "1. Pause the producer.\n2. After the producer is paused, drain pending jobs.\n3. If draining fails, keep the producer paused and contact the on-call operator. Do not deploy.\n4. If draining succeeds, deploy the worker.\n5. Run a health check.\n6. Resume the producer only after the health check passes.",
+      "scoped_uncertainty": "In a simulation, the change reduced median latency by 12%; production latency has not been measured. It may also reduce memory use, but memory use was not measured. Not all requests became faster. Do not enable the change unless rollback has been tested.",
+      "optional_learning": "The median is the middle value after the data is sorted. For 2, 3, and 20 seconds, the sorted values are 2, 3, 20, so the median is 3 seconds. If only 20 changes to 200, the sorted values are 2, 3, 200 and the median remains 3 seconds. This shows that the median is less affected by this extreme observation; it does not capture every aspect of performance.\n\nOptional application question: If the measurements are 2, 3, and 200 seconds, what is the median?\n\nAnswer: 3 seconds.",
+      "format_preference": "| Option | Evidence | Limitation |\n| --- | --- | --- |\n| A | A test found lower latency for small files. | Large files were not tested. |\n| B | A test found lower memory use. | Latency was not measured. |",
+      "implicit_actor": "The protocol was reviewed before deployment. Errors decreased after deployment.",
+      "hedge_compression": "In our simulation, the cache may contribute to delays, and the queue may also contribute to delays. Production latency has not been measured.",
+      "expert_depth": "The new index speeds up the measured lookup, but each write now maintains an additional index. Write latency has not been measured. Evaluate write latency with representative write workloads, while confirming the lookup improvement and observing the trade-off between read and write performance."
+    },
+    "original": {
+      "adr": "# Queue migration ADR\n\n**Status:** Proposed; not approved.\n\n**Context:** Database lock contention in the internal MySQL queue delayed checkout during Black Friday sales.\n\n**Proposed decision:** Move queue traffic to SQS.\n\n**Design constraint:** SQS may deliver a message more than once, so consumers must tolerate duplicates.\n\n**Unresolved validation:** No throughput benchmark or rollout owner is known.",
+      "budget": "**Request:** Cancel the legacy testing subscription, which costs $120,000 per year, and use the savings toward two contract reliability engineers for CI/CD work.\n\nThis change would redirect a known annual cost toward reliability work that can support CI/CD. I am requesting approval to make that budget shift. The contractor quotes, hiring duration, and results of a test-coverage review are not yet confirmed, so we should validate those details before committing the full plan.",
+      "novice": "A server does not stay leader because it has the longest uptime. In Raft, a term is a numbered election period, and a quorum is a majority of servers. The leader needs majority support to commit new log entries; a log records proposed operations. During a partition, a side with a majority can elect a leader if communication and election timing permit. A minority side cannot commit new entries alone.",
+      "expert": "Raft cannot commit new log entries from a minority partition alone. A majority partition can elect a leader when communication and election timing permit. The read path is unspecified, so this description does not establish linearizable reads. The unresolved items are the read-consistency behavior and the conditions under which leader election and communication succeed; no conclusion about read semantics should be drawn until the read path is specified.",
+      "persuasion": "Trial the proposed ORM in the new microservice, with complex reporting queries remaining in raw SQL. The ORM would provide schema mappings and migrations, while the team retains raw SQL where query control matters most. This is a trial rather than a claim that the ORM is faster or cheaper: we have not benchmarked it, do not know whether it improves type checking, and the team disagrees about maintenance costs. The trial can evaluate those open questions while preserving a raw-SQL path for complex reporting.",
+      "incident": "After the 3.2 release, p99 latency for the checkout API increased from 180 ms to 420 ms. The platform team's investigation suggests that the cache may be related to the increase.\n\n**Key Findings:**\n- **Cache Hit Rate:** The hit rate fell from 92% to 61%.\n- **Root Cause:** The 3.2 release changed the cache key format to include the user's locale.\n- **Impact:** This created more distinct keys.\n- **Result:** More requests miss the cache and go to the database.\n- **Database Load:** The additional database requests increase database load, which increases latency.\n\nThe team has not confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the latency increase.\n\n**Recommendations:**\n- **Revert:** Revert the cache key change.\n- **Measure:** Measure serializer cost in staging.",
+      "minimal_edit": "Our nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.\n",
+      "restructure": "# Feature flags ADR\n\n## Status\nProposed.\n\n## Context\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and a deployment, which takes about 40 minutes. Last month, turning off the new search ranking during an incident took 40 minutes; search errors were at 8% during that time.\n\n## Options considered\n- **Build a flag service on Redis:** Estimated effort is 6 engineer-weeks, and the team would have to operate it.\n- **Add hot reload to YAML:** This does not help the 5 of 12 services that cache configuration at startup.\n- **Use LaunchDarkly:** Cost is about $30,000 per year at our seat count. It adds an external dependency, but its SDKs cache flags locally, so services use the last-known values if LaunchDarkly is down. Some engineers are concerned about vendor lock-in.\n\n## Proposed decision\nUse LaunchDarkly. This proposal is not approved.",
+      "plain_answer": "ORDER BY can make a query slower because the database may need to sort the candidate rows when its chosen access path does not already produce the requested order. A suitable ordered index can sometimes avoid the sort. Even with LIMIT, the database may need to inspect all candidate rows; some plans use a top-N sort to retain only the needed candidates. A sufficiently large sort can spill to disk. The cost depends on the actual plan and data, which are not available for this query.",
+      "unknown_actor": "The protocol was evaluated. Errors decreased after deployment, but the evaluation did not establish that deployment caused the reduction. The evaluator is unknown. The rollout team facilitated implementation by supplying a checklist; a different, unnamed team implemented the protocol.",
+      "ordered_instructions": "1. Pause the producer.\n2. After the producer is paused, drain pending jobs.\n3. If draining fails, keep the producer paused, contact the on-call operator, and do not deploy.\n4. If draining succeeds, deploy the worker.\n5. Resume the producer only after the health check passes.",
+      "scoped_uncertainty": "In a simulation, the change reduced median latency by 12%; we have no production measurement. It may also reduce memory use, but memory use was not measured. Not all requests became faster. Do not enable the change unless rollback has been tested.",
+      "optional_learning": "For three measurements, sort the values and take the middle one. For 2, 3, and 20 seconds, the median is 3 seconds. If only 20 changes to 200, the sorted values are 2, 3, and 200, so the median remains 3 seconds. This shows that the median is the middle value and is unchanged by this extreme observation; it does not capture every aspect of performance.\n\n**Optional application question:** If the measurements are 2, 3, and 200 seconds, what is the median?\n\n**Answer:** 3 seconds.",
+      "format_preference": "| Option | Evidence | Limitation |\n| --- | --- | --- |\n| A | A test found lower latency for small files. | Large files were not tested. |\n| B | A test found lower memory use. | Latency was not measured. |",
+      "implicit_actor": "The protocol was reviewed before deployment. Errors decreased after deployment.",
+      "hedge_compression": "In our simulation, the cache may contribute to delays, and the queue may also contribute to delays. Production latency has not been measured.",
+      "expert_depth": "The new index speeds up the measured lookup, but each write now maintains an additional index. Write latency has not been measured. Next, benchmark write latency with and without the index under representative write workloads, and compare the results with the lookup improvement before deciding whether to retain it."
+    },
+    "revised": {
+      "adr": "# Move queue traffic to SQS\n\nStatus: Proposed\n\n## Context\nThe payments system uses an internal MySQL queue. During Black Friday sales, database lock contention delayed checkout.\n\n## Decision\nWe propose moving queue traffic to SQS. SQS may deliver a message more than once, so consumers must tolerate duplicates.\n\n## Consequences and unresolved validation\nThis proposal addresses queue traffic in the database, but no throughput benchmark is available. A rollout owner is also not known. These items remain unresolved.",
+      "budget": "I request approval to cancel the legacy testing subscription, which costs $120,000 per year, and direct the savings toward two contract reliability engineers for CI/CD work. This would redirect an existing annual cost to reliability work, but the available budget is not yet enough to establish the contractors’ total cost: we have no contractor quotes or confirmed hiring duration. We also have not completed a test-coverage review, so the impact of canceling the subscription remains unvalidated. The next step is to obtain contractor quotes, confirm the engagement duration, and complete the coverage review before finalizing the allocation.",
+      "novice": "A server does not remain leader because it has been running the longest. Raft uses numbered election periods called terms, and a leader needs support from a quorum, which is a majority of the servers. The log records proposed operations. A leader can commit a new log entry only with majority support. If the servers split into partitions, a side with a majority can elect a leader when communication and election timing permit; a minority side cannot commit new entries by itself.",
+      "expert": "Raft prevents a minority partition from committing new entries alone. A majority partition can elect a leader when communication and election timing permit. The read path remains unspecified, so linearizable reads cannot be assumed. The unresolved design point is how reads are served and what consistency guarantee they provide.",
+      "persuasion": "Trial the ORM in the new microservice, with complex reporting queries remaining in raw SQL where query control matters most. The ORM offers schema mappings and migrations, which may reduce maintenance work, while preserving raw SQL for queries that need direct tuning. This is a trial rather than a claim of proven benefit: we have not benchmarked the ORM and do not know whether it improves type checking. The team’s disagreement about maintenance costs should be resolved through the trial’s experience and evaluation.",
+      "incident": "After the 3.2 release, p99 latency for the checkout API increased from 180 ms to 420 ms. The platform team’s investigation suggests that the cache may be involved.\n\n**Key Findings:**\n- **Cache Hit Rate:** The hit rate fell from 92% to 61%.\n- **Root Cause:** The 3.2 release changed the cache key format to include the user’s locale.\n- **Impact:** This created more distinct keys.\n- **Result:** More requests miss the cache and go to the database.\n- **Database Load:** The additional database load leads to higher latency.\n\nThe team has not confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the latency increase.\n\n**Recommendations:**\n- **Revert:** Revert the cache key change.\n- **Measure:** Measure serializer cost in staging.",
+      "minimal_edit": "Our nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout also handles those nights, so we recommend it.",
+      "restructure": "# Feature flags\n\nStatus: Proposed\n\n## Context\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and a deployment, which takes about 40 minutes. Last month, turning off the new search ranking during an incident took 40 minutes; search errors were 8% during that time.\n\n## Options considered\nWe considered building a flag service on Redis. This is estimated to take 6 engineer-weeks and would require us to operate the service. We also considered keeping YAML and adding hot-reload, but that would not help the 5 of 12 services that cache configuration at startup.\n\nLaunchDarkly costs about $30,000 per year at our current seat count. It adds an external dependency, but its SDKs cache flags locally, so services use the last-known values if LaunchDarkly is unavailable. Some engineers are concerned about vendor lock-in.\n\n## Decision\nWe propose using LaunchDarkly.\n\n## Unresolved concerns\nThe proposal adds an external dependency and leaves vendor lock-in as a concern. The cost is about $30,000 per year at our seat count.",
+      "plain_answer": "ORDER BY can make a query slower because the database may need to sort the candidate rows when its chosen access path does not already produce the requested order. A suitable ordered index can sometimes avoid that sort. Even with LIMIT, the database may need to inspect all candidate rows; some plans instead use a top-N sort that retains only the needed candidates. A sufficiently large sort can spill to disk. The actual cost depends on the query’s plan and data, which are not available here.",
+      "unknown_actor": "The protocol was evaluated. Errors fell after deployment, but the evaluation did not establish that deployment caused the reduction. The evaluator is unknown. The rollout team helped implement the protocol by supplying a checklist; a different, unnamed team implemented it.",
+      "ordered_instructions": "1. Pause the producer.\n2. After the producer is paused, drain pending jobs.\n3. If draining fails, keep the producer paused. Contact the on-call operator. Do not deploy.\n4. If draining succeeds, deploy the worker.\n5. Run a health check.\n6. Resume the producer only after the health check passes.",
+      "scoped_uncertainty": "In a simulation, the change reduced median latency by 12%; we have no production measurement. Memory use was not measured, so its effect is unknown. Not all requests became faster. Do not enable the change until rollback has been tested.",
+      "optional_learning": "The median is the middle value after sorting the data. For the measurements 2, 3, and 20 seconds, the sorted order is 2, 3, 20, so the median is 3 seconds. If only 20 changes to 200, the sorted order becomes 2, 3, 200 and the median remains 3 seconds. This shows that the median is resistant to this extreme observation, but it does not capture every aspect of performance.\n\nOptional application question: If the measurements are 2, 3, and 200 seconds, what is the median?\n\nAnswer: 3 seconds.",
+      "format_preference": "| Option | Evidence | Limitation |\n| --- | --- | --- |\n| A | A test found lower latency for small files. | Large files were not tested. |\n| B | A test found lower memory use. | Latency was not measured. |",
+      "implicit_actor": "The protocol was reviewed before deployment. Errors fell after deployment.",
+      "hedge_compression": "In our simulation, the cache may contribute to delays, and the queue may also contribute to delays. Production latency has not been measured.",
+      "expert_depth": "The new index speeds up the measured lookup, but each write now maintains an additional index. Write latency has not been measured. Evaluate write latency under representative write load, and compare it with the lookup improvement before adopting the index."
+    }
+  },
+  "blind_key": {
+    "adr": {
+      "A": "baseline",
+      "B": "revised",
+      "C": "original"
+    },
+    "budget": {
+      "A": "revised",
+      "B": "original",
+      "C": "baseline"
+    },
+    "novice": {
+      "A": "original",
+      "B": "baseline",
+      "C": "revised"
+    },
+    "expert": {
+      "A": "revised",
+      "B": "baseline",
+      "C": "original"
+    },
+    "persuasion": {
+      "A": "revised",
+      "B": "original",
+      "C": "baseline"
+    },
+    "incident": {
+      "A": "baseline",
+      "B": "revised",
+      "C": "original"
+    },
+    "minimal_edit": {
+      "A": "revised",
+      "B": "original",
+      "C": "baseline"
+    },
+    "restructure": {
+      "A": "original",
+      "B": "baseline",
+      "C": "revised"
+    },
+    "plain_answer": {
+      "A": "baseline",
+      "B": "revised",
+      "C": "original"
+    },
+    "unknown_actor": {
+      "A": "baseline",
+      "B": "original",
+      "C": "revised"
+    },
+    "ordered_instructions": {
+      "A": "original",
+      "B": "revised",
+      "C": "baseline"
+    },
+    "scoped_uncertainty": {
+      "A": "original",
+      "B": "revised",
+      "C": "baseline"
+    },
+    "optional_learning": {
+      "A": "revised",
+      "B": "original",
+      "C": "baseline"
+    },
+    "format_preference": {
+      "A": "baseline",
+      "B": "original",
+      "C": "revised"
+    },
+    "implicit_actor": {
+      "A": "original",
+      "B": "revised",
+      "C": "baseline"
+    },
+    "hedge_compression": {
+      "A": "revised",
+      "B": "original",
+      "C": "baseline"
+    },
+    "expert_depth": {
+      "A": "baseline",
+      "B": "revised",
+      "C": "original"
+    }
+  }
+}

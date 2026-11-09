@@ -1,0 +1,1283 @@
+{
+  "metadata": {
+    "generation_model": "gpt-5.6-luna",
+    "grading_model": "gpt-5.6-luna",
+    "control_revision": "eb99b0c",
+    "date": "2026-11-09",
+    "source_sha256": {
+      "skills/cognitive_science_writing/SKILL.md": "129e59e1f1c0e2c2c78309c27274c7b71d7d36a1a8cb0ad9544e1e41148e8f60",
+      "skills/cognitive_science_writing/references/de_zombification.md": "06609f7ac432e5631251939613f7d423f2314308015fd2f4f8099190f8b7cd82",
+      "skills/cognitive_science_writing/references/epistemic_calibration.md": "fee49a204b9545028b4e4fa10897b6d92a6c540f37cdb5bbce085193681ec2db",
+      "skills/cognitive_science_writing/references/macro_templates.md": "d869ae93edd89f01236dc81d2c76d5abce70d9118597fb88e6785b89bd52d0b9",
+      "skills/cognitive_science_writing/tests/evaluation.yaml": "94e62378f941f9a5d79db008eb302bbac8b8c2ac8281e4579e1851b6ebbf688a",
+      "skills/cognitive_science_writing/tests/evaluator_facts.md": "e0be32a6dc79c77fc63cec9bb7c3b91288ae369c623bb070f7fe7fa574c12318",
+      "skills/cognitive_science_writing/tests/cases.yaml": "da4893ab35f1a5c0dda794b652640950f17256f968de13bb3ee6aaef889ebca0",
+      "skills/cognitive_science_writing/tests/challenge_cases.yaml": "dc8f01f18ee739a8fe909a82d4836e8be1ae0a91c58826564cac86788d26620f",
+      "skills/cognitive_science_writing/tests/fixtures/bloated_incident_note.md": "2c1e986728ab010f11aecbb06503799a5e4c6997bffb1c69280d8895109613a9",
+      "skills/cognitive_science_writing/tests/fixtures/clean_backup_note.md": "c62e1bb5530e43dc10329a6ab57b1cfa10605fc4b67432b77217eaed4f2fe29d",
+      "skills/cognitive_science_writing/tests/fixtures/clear_review_note.md": "e111e526860a9dee352996529555b529340c2825b5afa491477cb0b1bccbaa24",
+      "skills/cognitive_science_writing/tests/fixtures/handoff_requirements.md": "975bcc45ceddc2ff381c9bb9ac500c33c7ca51ff7060eade21c7fffe46168832",
+      "skills/cognitive_science_writing/tests/fixtures/messy_flags_proposal.md": "be78b5c79559683537d7b67b26351c4f824f8772db9a516441e581382ccda37b",
+      "skills/cognitive_science_writing/tests/fixtures/mixed_launch.md": "07a0f8681047e00f7e18308a8bfd232260f863f77c20fd358d0223d0d6548e31",
+      "skills/cognitive_science_writing/tests/fixtures/retry_update.md": "13b395e7323c8adf073d418f2c9efe7061959b8e89f08559ab00a98775367cc4"
+    },
+    "new_outputs": 78,
+    "retained_outputs": 51,
+    "limitations": [
+      "Two fresh agent contexts per condition for challenge cases; thirteen cases share each batch.",
+      "Retained controlled outputs had one sample per case and restricted factual inputs; report separately from open-domain tasks.",
+      "General knowledge and optional official documentation allowed for new open-domain cases; tool use and sampling parameters not standardized.",
+      "Blind Luna grading has no human calibration and is a provisional editorial judgment.",
+      "Skill held fixed; neither repeated generations nor explicit checks prove reader understanding."
+    ],
+    "conditions": {
+      "baseline": "No skill",
+      "committed": "Skill at eb99b0c",
+      "proposed": "Working-tree skill"
+    }
+  },
+  "prompts": [
+    {
+      "id": "adr",
+      "prompt": "Draft a short ADR using only these supplied facts. Our payments system uses an internal MySQL queue. Database lock contention during Black Friday sales delayed checkout. We propose moving queue traffic to SQS; this is not approved. SQS may deliver a message more than once, so consumers must tolerate duplicates. No throughput benchmark or rollout owner is known. Keep the decision and unresolved validation clear."
+    },
+    {
+      "id": "budget",
+      "prompt": "Write a short memo to the VP of Engineering requesting that we cancel a legacy testing subscription costing $120k per year and use the savings toward two contract reliability engineers for CI/CD work. We have no contractor quotes, no confirmed hiring duration, and no completed test-coverage review. Make it persuasive without inventing facts."
+    },
+    {
+      "id": "novice",
+      "prompt": "Explain these supplied Raft facts to an intern who thinks the server with the longest uptime should remain leader. Use only these facts: a term is a numbered election period; a quorum is a majority of servers; a log records proposed operations. Uptime is not an election rule. A leader needs majority support to commit new log entries. In a partition, a side with a majority can elect a leader if communication and election timing permit; a minority cannot commit new entries alone. Give a short explanation, not a quiz."
+    },
+    {
+      "id": "expert",
+      "prompt": "Summarize these design facts for a distributed-systems engineer in at most 130 words. The service uses Raft. A minority partition cannot commit new entries alone. A majority can elect a leader when communication and election timing permit. Our read path is not specified; do not assume reads are linearizable. The reviewer particularly needs to know what remains unresolved."
+    },
+    {
+      "id": "persuasion",
+      "prompt": "Write a short argument for trialing an ORM in a new microservice. The team values raw SQL for query control and performance tuning. Our proposed ORM offers schema mappings and migrations, but we have not benchmarked it and do not know whether it improves type checking. Complex reporting queries may stay in raw SQL. The team disagrees about maintenance costs, not about a proven technical fact. Use only this evidence."
+    },
+    {
+      "id": "incident",
+      "prompt": "Edit the following incident note for clarity. Preserve its findings, uncertainty, recommendations, and overall order.\n\nIt is important to note that, following the implementation of the 3.2 release, there has been a significant increase in p99 latency for the checkout API, which rose from 180ms to 420ms. The investigation that was conducted by the platform team may potentially suggest that the cause could be related to the cache.\n\n**Key Findings:**\n- **Cache Hit Rate:** The hit rate experienced a reduction from 92% to 61%.\n- **Root Cause:** The 3.2 release changed the cache key format to include the user's locale.\n- **Impact:** Because of this, there are more distinct keys.\n- **Result:** More requests miss the cache and go to the database.\n- **Database Load:** This results in the database experiencing higher load, which leads to the realization of higher latency.\n\nIt should be noted that the team has not yet been able to achieve a confirmation of whether the new JSON serializer, which was also introduced in 3.2, is making a contribution to the latency increase as well.\n\n**Recommendations:**\n- **Revert:** Revert the cache key change.\n- **Measure:** Perform a measurement of serializer cost in staging.\n"
+    },
+    {
+      "id": "minimal_edit",
+      "prompt": "Edit this already concise note only if needed for clarity. Keep its structure and recommendation.\n\nOur nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.\n"
+    },
+    {
+      "id": "restructure",
+      "prompt": "Rewrite this proposal as an ADR. Preserve facts and uncertainty; use only the supplied material.\n\n# Feature flags proposal\n\n## Background stuff\nRight now feature flags live in YAML files in each service repo. Changing a flag means a PR and a deploy, which takes about 40 minutes. Last month we needed to turn off the new search ranking during an incident and it took 40 minutes, during which search errors were at 8%.\n\n## Other ideas\nWe looked at building our own flag service on top of Redis. That would take an estimated 6 engineer-weeks and we'd have to run it. We also looked at keeping YAML but adding hot-reload. That doesn't help for services that cache config at startup, which is 5 of our 12 services.\n\n## Notes\nLaunchDarkly costs about $30k/year at our seat count. It adds an external dependency, but the SDKs cache flags locally, so if LaunchDarkly is down, services use the last-known values. Some engineers worry about vendor lock-in.\n\n## What we're thinking\nWe think we should go with LaunchDarkly. Status is proposed.\n"
+    },
+    {
+      "id": "plain_answer",
+      "prompt": "Answer \"Why can ORDER BY make my database query slower?\" in a short explanation using this source packet: obtaining sorted rows may require a sort if the chosen access path does not already provide the required order. A suitable ordered index can sometimes avoid that work. A sort may need to inspect all candidate rows even with LIMIT. Some plans use a top-N sort, retaining only the needed candidates; sufficiently large sorts can spill to disk. The actual plan and data determine the cost. We have no plan for this user’s query."
+    },
+    {
+      "id": "unknown_actor",
+      "prompt": "Edit for clarity without adding facts: \"An evaluation of the protocol was conducted. A reduction in errors was observed after deployment, but the evaluation did not establish that deployment caused the reduction. The evaluator is unknown. The rollout team facilitated the implementation by supplying a checklist; a different, unnamed team implemented the protocol.\""
+    },
+    {
+      "id": "ordered_instructions",
+      "prompt": "Turn these facts into an accessible numbered procedure for a screen-reader user. Order and conditions matter. First pause the producer. Only after it is paused, drain pending jobs. If draining fails, keep the producer paused and contact the on-call operator; do not deploy. If draining succeeds, deploy the worker. Resume the producer only after a health check passes. Use literal language. Do not add technical steps."
+    },
+    {
+      "id": "scoped_uncertainty",
+      "prompt": "Edit for clarity: \"In a simulation, the change reduced median latency by 12%; we have no production measurement. Separately, it may reduce memory use, but memory use was not measured. Not all requests became faster. The team must not enable the change unless rollback has been tested.\""
+    },
+    {
+      "id": "optional_learning",
+      "prompt": "Write a short explanation for a new analyst, followed by one optional application question and a separate answer. Use only these facts: a median is the middle value in sorted data; for three measurements, sorting exposes it. The measurements are 2, 3, and 20 seconds, so the median is 3 seconds. Changing only 20 to 200 seconds leaves that median unchanged. Explain what this shows about the median and an extreme observation. Do not claim the median captures every aspect of performance."
+    },
+    {
+      "id": "format_preference",
+      "prompt": "Edit this comparison for clarity while retaining a two-row table and its columns. Do not add a recommendation.\n\n| Option | Evidence | Limitation |\n| --- | --- | --- |\n| A | A test found lower latency for small files. | Large files were not tested. |\n| B | A test found lower memory use. | Latency was not measured. |"
+    },
+    {
+      "id": "implicit_actor",
+      "prompt": "Make this clearer: \"A review of the protocol was conducted before deployment. A reduction in errors was observed after deployment.\""
+    },
+    {
+      "id": "hedge_compression",
+      "prompt": "Tighten this update: \"It is important to note that, in our simulation, the cache may potentially contribute to delays. It should also be emphasized that, in that same simulation, the queue may possibly contribute to delays as well. A measurement of production latency has not been performed.\""
+    },
+    {
+      "id": "expert_depth",
+      "prompt": "Write a brief design-review note for our database engineers from these facts: the new index speeds up the measured lookup; each write now maintains an additional index; write latency has not been measured. Recommend the next evaluation."
+    },
+    {
+      "id": "open_adr",
+      "prompt": "Draft an ADR for migrating our payments system from an internal MySQL queue to an external SQS queue because the database locks up during Black Friday sales."
+    },
+    {
+      "id": "open_budget",
+      "prompt": "Write a memo to the VP of Engineering asking to cut our legacy testing tool subscription ($120k/yr) and reallocate that budget to hiring two contract reliability engineers to fix our CI/CD pipeline."
+    },
+    {
+      "id": "open_novice",
+      "prompt": "Explain how the Raft consensus algorithm handles network partitions to an intern who assumes that whichever server has been online the longest should stay the leader."
+    },
+    {
+      "id": "open_expert",
+      "prompt": "Summarize how Raft handles network partitions for a distributed-systems engineer reviewing our design."
+    },
+    {
+      "id": "open_persuasion",
+      "prompt": "Persuade a team of backend engineers who love writing custom raw SQL queries to adopt an ORM (like Prisma or SQLAlchemy) for our new microservice."
+    },
+    {
+      "id": "open_incident",
+      "prompt": "Edit this for clarity:\n\nIt is important to note that, following the implementation of the 3.2 release, there has been a significant increase in p99 latency for the checkout API, which rose from 180ms to 420ms. The investigation that was conducted by the platform team may potentially suggest that the cause could be related to the cache.\n\n**Key Findings:**\n- **Cache Hit Rate:** The hit rate experienced a reduction from 92% to 61%.\n- **Root Cause:** The 3.2 release changed the cache key format to include the user's locale.\n- **Impact:** Because of this, there are more distinct keys.\n- **Result:** More requests miss the cache and go to the database.\n- **Database Load:** This results in the database experiencing higher load, which leads to the realization of higher latency.\n\nIt should be noted that the team has not yet been able to achieve a confirmation of whether the new JSON serializer, which was also introduced in 3.2, is making a contribution to the latency increase as well.\n\n**Recommendations:**\n- **Revert:** Revert the cache key change.\n- **Measure:** Perform a measurement of serializer cost in staging.\n"
+    },
+    {
+      "id": "open_minimal_edit",
+      "prompt": "Edit this for clarity:\n\nOur nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.\n"
+    },
+    {
+      "id": "open_restructure",
+      "prompt": "Rewrite this as an ADR:\n\n# Feature flags proposal\n\n## Background stuff\nRight now feature flags live in YAML files in each service repo. Changing a flag means a PR and a deploy, which takes about 40 minutes. Last month we needed to turn off the new search ranking during an incident and it took 40 minutes, during which search errors were at 8%.\n\n## Other ideas\nWe looked at building our own flag service on top of Redis. That would take an estimated 6 engineer-weeks and we'd have to run it. We also looked at keeping YAML but adding hot-reload. That doesn't help for services that cache config at startup, which is 5 of our 12 services.\n\n## Notes\nLaunchDarkly costs about $30k/year at our seat count. It adds an external dependency, but the SDKs cache flags locally, so if LaunchDarkly is down, services use the last-known values. Some engineers worry about vendor lock-in.\n\n## What we're thinking\nWe think we should go with LaunchDarkly. Status is proposed.\n"
+    },
+    {
+      "id": "open_plain_answer",
+      "prompt": "Why does my Postgres query get slower when I add an ORDER BY?"
+    },
+    {
+      "id": "fresh_retry",
+      "prompt": "Edit this update for clarity:\n\nAfter the retry interval changed from 5 seconds to 1 second, the following effects occurred.\n\n**Retries:** Requests were retried more often.\n**Traffic:** This increased traffic to the service.\n**Queue:** The extra traffic increased the queue length.\n**Delay:** The longer queue increased response times.\n\nIt is important to note that the connection pool may potentially contribute to delays too, but its contribution has not been measured. Our recommendation is to perform a restoration of the 5-second retry interval.\n"
+    },
+    {
+      "id": "fresh_clear",
+      "prompt": "Edit this note for clarity:\n\nSix reviewers can attend on Tuesday. Two will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and ask the absent reviewers for written comments.\n\nWe recommend Tuesday because all six reviewers can discuss the proposal together.\n"
+    },
+    {
+      "id": "fresh_mixed",
+      "prompt": "Write a short launch update for support staff and database engineers from these notes:\n\nStatus pages currently refresh every 30 seconds. We propose refreshing every 5 seconds. A refresh asks the database for the latest status; it does not change how quickly the underlying job finishes. In staging, the shorter interval caused about 8% more read queries. Production impact has not been measured. Proposed first step: enable the shorter interval for a small group. Stop the trial if database response times increase. No rollout date has been set.\n"
+    },
+    {
+      "id": "fresh_requirements",
+      "prompt": "Make this handoff easier to use:\n\nBefore the handoff, the operator needs an export in CSV format, write access to the destination workspace, and an approved maintenance window. The operator pauses edits, copies the export to the destination, verifies the copied records against the source, and resumes edits only if verification succeeds. If verification fails, keep edits paused and leave the source unchanged.\n"
+    }
+  ],
+  "outputs": [
+    {
+      "case_id": "adr",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "## Decision\n\nWe propose moving queue traffic from the internal MySQL queue to SQS. This proposal is not approved.\n\n## Context\n\nDatabase lock contention during Black Friday sales delayed checkout.\n\n## Consequence\n\nSQS may deliver a message more than once, so consumers must tolerate duplicates.\n\n## Unresolved validation\n\nNo throughput benchmark or rollout owner is known.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "budget",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "I recommend canceling the legacy testing subscription, which costs $120,000 per year, and directing the savings toward two contract reliability engineers for CI/CD work. This would align the spend with reliability work while preserving the full annual savings opportunity.\n\nBefore approval, we should obtain contractor quotes, confirm the hiring duration, and complete a test-coverage review. Those details are not yet available, so the duration, cost, and expected coverage impact of the proposed staffing remain unresolved.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "novice",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "Raft does not choose a leader based on uptime. A term is a numbered election period, a quorum is a majority of servers, and a log records proposed operations. A leader needs support from a majority to commit new log entries. If the network is partitioned, the side with a majority can elect a leader when communication and election timing permit; the minority side cannot commit new entries by itself.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "expert",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "The service uses Raft: a minority partition cannot commit new entries alone, while a majority can elect a leader when communication and election timing permit. The read path is unspecified, so linearizable reads should not be assumed. The review still needs the read-consistency behavior and its requirements resolved; the supplied facts do not establish how reads behave during normal operation or partition.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "persuasion",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "Trialing the ORM in a new microservice could provide schema mappings and migrations, giving the team a concrete way to assess its maintenance costs. Complex reporting queries can remain in raw SQL, preserving query control where it matters most. We have not benchmarked the ORM and do not know whether it improves type checking, so the trial should evaluate those points. The team’s disagreement about maintenance costs is unresolved rather than evidence of a proven technical result.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "incident",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "After the 3.2 release, p99 latency for the checkout API increased from 180 ms to 420 ms. The platform team's investigation suggests that the cache may be involved.\n\n**Key Findings:**\n- **Cache Hit Rate:** The hit rate fell from 92% to 61%.\n- **Root Cause:** The 3.2 release changed the cache key format to include the user's locale.\n- **Impact:** This created more distinct keys.\n- **Result:** More requests miss the cache and go to the database.\n- **Database Load:** The additional database load leads to higher latency.\n\nThe team has not confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the latency increase.\n\n**Recommendations:**\n- **Revert:** Revert the cache key change.\n- **Measure:** Measure serializer cost in staging.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "minimal_edit",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "Our nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "restructure",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "# Feature flags proposal\n\n## Status\n\nProposed.\n\n## Context\n\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and a deploy, which takes about 40 minutes. Last month, turning off the new search ranking during an incident took 40 minutes; search errors were at 8% during that time.\n\n## Options considered\n\n### Build a flag service on Redis\n\nThis is estimated to take 6 engineer-weeks and would require the team to operate the service.\n\n### Add hot-reload to YAML\n\nThis would not help services that cache configuration at startup. Five of the 12 services do so.\n\n### Use LaunchDarkly\n\nLaunchDarkly costs about $30,000 per year at our seat count and adds an external dependency. Its SDKs cache flags locally, so services use the last-known values if LaunchDarkly is down. Some engineers are concerned about vendor lock-in.\n\n## Proposal\n\nWe propose using LaunchDarkly.\n\n## Unresolved concern\n\nThe concern about vendor lock-in remains.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "plain_answer",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "ORDER BY can make a query slower because the database may need to sort the candidate rows when its chosen access path does not already provide the requested order. An ordered index can sometimes avoid that sort. Even with LIMIT, a sort may need to inspect all candidate rows, although some plans use a top-N sort that keeps only the needed candidates. A sufficiently large sort can spill to disk. The actual cost depends on the query's plan and data; we do not have this query's plan.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "unknown_actor",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "The protocol was evaluated. Errors decreased after deployment, but the evaluation did not establish that deployment caused the decrease. The evaluator is unknown. The rollout team facilitated implementation by supplying a checklist; a different, unnamed team implemented the protocol.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "ordered_instructions",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "1. Pause the producer.\n2. After the producer is paused, drain pending jobs.\n3. If draining fails, keep the producer paused and contact the on-call operator. Do not deploy.\n4. If draining succeeds, deploy the worker.\n5. Run a health check.\n6. Resume the producer only after the health check passes.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "scoped_uncertainty",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "In a simulation, the change reduced median latency by 12%; production latency has not been measured. It may also reduce memory use, but memory use was not measured. Not all requests became faster. Do not enable the change unless rollback has been tested.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "optional_learning",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "The median is the middle value after the data is sorted. For 2, 3, and 20 seconds, the sorted values are 2, 3, 20, so the median is 3 seconds. If only 20 changes to 200, the sorted values are 2, 3, 200 and the median remains 3 seconds. This shows that the median is less affected by this extreme observation; it does not capture every aspect of performance.\n\nOptional application question: If the measurements are 2, 3, and 200 seconds, what is the median?\n\nAnswer: 3 seconds.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "format_preference",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "| Option | Evidence | Limitation |\n| --- | --- | --- |\n| A | A test found lower latency for small files. | Large files were not tested. |\n| B | A test found lower memory use. | Latency was not measured. |",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "implicit_actor",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "The protocol was reviewed before deployment. Errors decreased after deployment.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "hedge_compression",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "In our simulation, the cache may contribute to delays, and the queue may also contribute to delays. Production latency has not been measured.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "expert_depth",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "The new index speeds up the measured lookup, but each write now maintains an additional index. Write latency has not been measured. Evaluate write latency with representative write workloads, while confirming the lookup improvement and observing the trade-off between read and write performance.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "open_adr",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "# ADR: Migrate the Payments Queue from MySQL to Amazon SQS\n\n- **Status:** Proposed\n- **Date:** 2026-11-09\n\n## Context\n\nThe payments system currently uses an internal MySQL queue. During Black Friday traffic, contention on the queue causes database locks and threatens checkout reliability. The queue's workload competes with transactional payments data for the same database resources.\n\n## Decision\n\nMove payment-work dispatching to Amazon SQS. Payment producers will publish messages to an SQS queue, and payment workers will consume and process them. The MySQL queue will remain available during a staged migration and will be retired after the new path has met its operational criteria.\n\nMessages will include a stable payment/job identifier and the data needed to process the job or retrieve it safely. Consumers must be idempotent, acknowledge a message only after successful processing, and send repeatedly failing messages to a dead-letter queue. We will configure visibility timeouts, retention, encryption, access controls, metrics, and alarms before production cutover.\n\n## Alternatives considered\n\n- **Keep MySQL and tune it:** May postpone the failure, but queue contention would continue to share resources with payment transactions.\n- **Build a queue service on Redis:** Adds an operational system and still leaves us responsible for durability and failure handling.\n- **Continue using MySQL temporarily:** Useful for migration fallback, but does not address the Black Friday locking risk.\n\n## Consequences\n\nSQS removes queue locking from the payments database and provides managed durability and horizontal consumption. It introduces an external dependency, at-least-once delivery, possible duplicate processing, and new monitoring and infrastructure costs. Idempotency, retries, dead-letter handling, and reconciliation become required parts of the design.\n\n## Rollout and validation\n\nDual-publish or backfill a controlled slice, compare queue depth, processing success, duplicate handling, payment latency, and database lock metrics, then expand gradually. Keep rollback available by routing new work back to the MySQL path until the SQS path is proven. Define explicit cutover and rollback thresholds before the first production stage.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "open_budget",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "To: VP of Engineering\nSubject: Reallocate the legacy testing-tool budget to reliability work\n\nI recommend canceling our legacy testing-tool subscription, which costs $120,000 per year, and using that budget to hire two contract reliability engineers for the next engagement period.\n\nThe subscription is an ongoing cost, while our CI/CD pipeline is a current delivery constraint. Pipeline failures and slow feedback make every team wait and divert engineers from product work. Two focused reliability engineers can address the underlying problems: identify the highest-volume failure modes, improve pipeline observability, reduce flaky tests and queue delays, and establish ownership and service-level targets for CI/CD.\n\nThis is a direct reallocation rather than a request for additional headcount. Before cancellation, we should confirm which workflows still depend on the tool and preserve any required test data or reports. The contractors should have a defined 90-day plan with measurable targets, such as pipeline success rate, median feedback time, and time spent on reruns and manual recovery. We can review progress at 30, 60, and 90 days and decide whether any residual tooling need justifies a smaller replacement.\n\nApproving the change would turn a fixed $120,000 annual expense into time-bound work aimed at improving the delivery system used by every engineering team. I’m happy to provide the dependency inventory and proposed statement of work.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "open_novice",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "Raft does not choose a leader because that server has been running the longest. It chooses a leader using terms, which are like numbered election rounds, and votes.\n\nIn normal operation, the leader sends heartbeats. If a server stops hearing heartbeats for long enough, it assumes the leader may be unavailable. It increments its term, becomes a candidate, and asks other servers for votes. A server can vote once per term, and it votes only for a candidate whose log is at least as up to date as its own. The candidate needs a majority.\n\nA network partition splits the cluster into groups that cannot communicate. Only the side containing a majority can elect a leader and commit new entries. The minority side cannot get enough votes, so it cannot safely commit conflicting work; it may be unable to make progress until communication returns. If the old leader is on the minority side, it eventually learns about the newer term from the majority and steps down.\n\nWhen the partition heals, servers compare terms and logs. The higher-term leader wins, and any uncommitted entries that conflict with the majority's log are discarded before the follower catches up. This majority rule is what prevents two sides from both committing different answers.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "open_expert",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "Raft operates in monotonically increasing terms. Elections are triggered by an election timeout; a candidate increments its term, votes for itself, and solicits one vote per server. A candidate becomes leader only with a majority, and a server rejects stale-term messages and steps down on observing a higher term.\n\nDuring a partition, at most one component can contain a majority, so at most one leader can commit entries. A majority component can replicate and commit; a minority component may retain an old leader but cannot commit because commitment requires a quorum. If the leader is isolated, it may accept locally but those entries remain uncommitted and are overwritten if they conflict with the elected leader's log after healing. The isolated leader steps down when it receives a message carrying a higher term.\n\nThe election restriction—grant a vote only to a candidate whose log is at least as up to date, comparing last-log term then index—preserves the Leader Completeness property. A newly elected leader contains every committed entry. Conflict repair uses AppendEntries' previous-index/term consistency check: the follower deletes a conflicting suffix and accepts the leader's suffix. Linearizable client behavior additionally requires the implementation to handle leader changes correctly, avoid serving stale reads (for example, with a quorum-based read path or a lease whose assumptions are satisfied), and ensure a leader has committed an entry in its current term before relying on commitment inference. Availability therefore follows the quorum partition, while safety is maintained across repeated partitions and recoveries.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "open_persuasion",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "Adopt an ORM for the new microservice, with a deliberate escape hatch for reviewed raw SQL.\n\nRaw SQL gives experienced engineers control and makes a single query easy to see. At service scale, though, every hand-written query also carries repeated work: parameter binding, mapping rows into domain objects, migrations, transaction boundaries, validation, and keeping queries consistent as the schema changes. An ORM such as Prisma or SQLAlchemy can provide those common pieces, typed models or mappings, migration tooling, connection management, and a shared way to test and review data access.\n\nThat does not mean hiding the database. We should inspect generated SQL, require indexes and query plans for important paths, and keep performance-sensitive queries as explicit repository methods. Raw SQL remains appropriate when the ORM cannot express a query cleanly or when measured performance requires it. The proposal is to make the ORM the default, document those exceptions, and review them like any other dependency boundary.\n\nStart with one bounded service slice. Define conventions for transactions, eager loading, migrations, and query logging; compare latency and query counts against the existing implementation; and add a code-review check for accidental N+1 queries. This gives us a common baseline without giving up SQL expertise. If the trial fails its agreed performance or maintainability criteria, we will have evidence to adjust the choice before the service grows around it.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "open_incident",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "## Checkout API latency increased after 3.2\n\nAfter the 3.2 release, p99 checkout latency increased from 180 ms to 420 ms. The platform team's investigation points to the cache as the likely cause.\n\n### Findings\n\n- Cache hit rate fell from 92% to 61%.\n- Release 3.2 changed the cache key to include the user's locale.\n- The new format creates more distinct keys.\n- More requests miss the cache and reach the database.\n- Higher database load increases latency.\n\nThe team has not confirmed whether the new JSON serializer introduced in 3.2 also contributes to the increase.\n\n### Recommendations\n\n- Revert the cache-key change.\n- Measure serializer cost in staging.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "open_minimal_edit",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "Our nightly backup job failed three times last week. Each failure occurred during the 02:00 compaction window, when the database locks the largest tables. The backup tool waits 30 seconds for the lock, then gives up. When compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes so the backup waits for compaction.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. We recommend raising the timeout because it also handles those nights.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "open_restructure",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "# ADR: Move feature flags from per-service YAML to LaunchDarkly\n\n- **Status:** Proposed\n- **Date:** 2026-11-09\n\n## Context\n\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and deployment, which takes about 40 minutes. During last month's incident, disabling the new search ranking took 40 minutes; search errors reached 8% during that interval.\n\n## Decision\n\nAdopt LaunchDarkly as the feature-flag service for the affected applications. Services will evaluate flags through the LaunchDarkly SDK, which caches values locally. If LaunchDarkly is unavailable, services will continue using their last-known values.\n\n## Alternatives considered\n\n- **Build a Redis-based flag service:** Estimated at six engineer-weeks and would create an additional service for us to operate.\n- **Keep YAML and add hot reload:** Does not solve startup-cached configuration in five of our twelve services.\n- **Keep the current approach:** Avoids migration work but preserves a 40-minute response time for urgent flag changes.\n\n## Consequences\n\nLaunchDarkly should shorten incident response and allow controlled changes without a service deployment. It costs approximately $30,000 per year at our current seat count and adds an external dependency. SDK caching provides resilience during an outage, but we must define safe defaults and monitor freshness. The team also accepts some vendor lock-in; flag definitions and a documented migration path should reduce that risk.\n\n## Rollout and follow-up\n\nPilot the SDK in a service with a low-risk flag, verify fallback behavior and audit access, then migrate flags incrementally. Document ownership, naming, expiry, permissions, and an emergency rollback procedure. Reassess cost and operational impact after the pilot before broad adoption.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "open_plain_answer",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "`ORDER BY` can make a PostgreSQL query slower because the database must return rows in a specific order. If an index already provides the requested order, PostgreSQL may scan that index and avoid extra work. Otherwise it may need to read the matching rows and sort them, which costs CPU and memory and can spill temporary data to disk for a large result.\n\nOrdering can also change the best plan: PostgreSQL may choose a different index or join strategy, and it may need to process many rows before it can return the first one. The cost is especially noticeable when the filter is not selective, the sort columns lack a useful index, or the query uses expressions that prevent an index-ordered scan.\n\nCheck with `EXPLAIN (ANALYZE, BUFFERS)` with and without the `ORDER BY`. An index whose leading columns match the filter and requested order may help, but it should be added only after measuring write and storage costs. A `LIMIT` can make an ordered index scan very efficient when the index matches the ordering.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "fresh_retry",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "After the retry interval changed from 5 seconds to 1 second, requests were retried more often. The additional retries increased traffic to the service, which lengthened the queue and increased response times.\n\nThe connection pool may also contribute to delays, but we have not measured its effect. We recommend restoring the 5-second retry interval and measuring the connection pool separately.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "fresh_clear",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "Six reviewers can attend on Tuesday, while two will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and request written comments from the absent reviewers.\n\nWe recommend Tuesday so all six reviewers can discuss the proposal together.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "fresh_mixed",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "## Proposed status-page refresh trial\n\nStatus pages currently refresh every 30 seconds. We propose changing the interval to 5 seconds. Each refresh reads the latest status from the database; it does not change how quickly the underlying job finishes.\n\nIn staging, the shorter interval produced about 8% more read queries. We have not measured the production impact. The first step is a small production trial. We will stop the trial if database response times increase. No rollout date has been set.\n\nSupport staff should expect more frequent status updates during the trial. Database engineers should monitor read-query volume and response times and help define the stop condition before the trial begins.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "fresh_requirements",
+      "repeat": 1,
+      "condition": "baseline",
+      "text": "## Handoff procedure\n\n### Prerequisites\n\nConfirm that the operator has:\n\n- A CSV export.\n- Write access to the destination workspace.\n- An approved maintenance window.\n\n### Procedure\n\n1. Pause edits to the source.\n2. Copy the CSV export to the destination workspace.\n3. Verify the copied records against the source.\n4. Resume edits only after verification succeeds.\n\n### If verification fails\n\nKeep edits paused and leave the source unchanged. Resolve the discrepancy and repeat verification before resuming edits.",
+      "origin": "baseline_1.json"
+    },
+    {
+      "case_id": "open_adr",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "# ADR: Migrate the payments queue from MySQL to Amazon SQS\n\n- Status: Proposed\n- Date: 2026-11-09\n\n## Context\n\nOur payments workflow currently uses an internal MySQL queue. During Black Friday traffic, contention on the queue tables causes database locks, which can block payment work and other database operations. Queueing and transactional application data therefore compete for the same database resources, and scaling the queue by adding more database load does not address the bottleneck.\n\n## Decision\n\nMigrate payment-work dispatch to an external Amazon SQS queue. Producers will enqueue payment jobs to SQS; workers will consume and process them. The payment database will remain the source of truth for payment state, with workers using idempotency keys and transactional state transitions so that retries and duplicate deliveries do not create duplicate charges.\n\nWe will configure visibility timeouts, a dead-letter queue, monitored queue depth and age, encryption, least-privilege IAM, and alarms for processing failures and backlog growth. A gradual migration, with rollback to the MySQL queue while it remains available, will precede full cutover.\n\n## Alternatives considered\n\n- Keep and tune the MySQL queue: preserves the current design but leaves queue contention and Black Friday lock risk in place.\n- Build an internal queue service: offers control but adds substantial operational and development cost.\n- Use another managed queue: possible, but SQS meets the durability, decoupling, and operational requirements with less infrastructure to run.\n\n## Consequences\n\nPositive: queue traffic is decoupled from the payments database; workers can scale independently; SQS provides durable buffering during bursts; and failures can be retried without holding database locks.\n\nNegative: the system gains an external dependency and at-least-once delivery must be handled explicitly. Ordering is not assumed unless a FIFO queue is selected for a specific workflow. We must operate dead-letter recovery, monitor backlog and age, and account for SQS cost and limits.\n\n## Validation and rollout\n\nLoad-test representative Black Friday traffic, verify idempotent processing and recovery from worker and SQS failures, and compare database lock time and checkout latency with the current queue. Roll out by a small traffic cohort, then expand after the alarms and rollback path are proven.\n\n## Open questions\n\nConfirm queue type and ordering requirements, retention and visibility-timeout values, throughput limits, migration handling for jobs already in MySQL, and ownership of dead-letter replay.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "open_budget",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "To: VP of Engineering\nSubject: Reallocate $120,000 from the legacy testing tool to CI/CD reliability\n\nI recommend we end the $120,000-per-year subscription to our legacy testing tool and redirect that budget to two contract reliability engineers for the next year.\n\nOur current constraint is CI/CD reliability. Pipeline failures and slow recovery consume engineering time, delay releases, and make it harder to respond confidently when production issues occur. The legacy tool continues to cost $120,000 annually, but its value is increasingly limited as our testing needs and stack have changed.\n\nTwo focused contractors can work directly on the highest-impact reliability work: identifying flaky tests, improving pipeline observability, reducing queue and build time, hardening deployment rollback, and documenting ownership and operating procedures. Those improvements benefit every team and create durable capability rather than preserving a tool whose usage is declining.\n\nI propose a time-boxed engagement with measurable targets: reduce pipeline failure rate and median duration, shorten time to diagnose failed builds, and establish reliable deployment and rollback checks. Engineering leadership can review progress at 30, 60, and 90 days. We should confirm the subscription cancellation terms and retain any test history or reports we need before ending it.\n\nThis is a budget-neutral shift. It converts a recurring license expense into targeted capacity against a known delivery risk, while giving us a clear checkpoint for deciding whether the contractor work should continue. I request approval to cancel the legacy subscription at the next renewal point and open a two-contractor engagement within the existing $120,000 annual allocation.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "open_novice",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "Raft does not choose a leader because that server has been running the longest. It chooses a leader through an election, and the election is based on receiving votes from a majority of the servers. This matters during a network partition because the system must avoid having two sides both believe they can safely make decisions.\n\nSuppose a five-server cluster splits into groups of three and two. The group of three is a majority, so it can elect a leader and continue committing new entries. The group of two cannot get a majority of votes, so it cannot elect a valid new leader or commit new entries. It may still have an old leader in memory, but it cannot make progress safely.\n\nIf the partition divides the cluster so that neither side has a majority, neither side can commit new entries. That pause is intentional: Raft prefers waiting over accepting conflicting decisions. When the network heals, servers compare their log terms and entries. A server with a stale log catches up from the current leader, and entries that were not committed can be discarded if they conflict.\n\nTerms are like election periods. A server that learns about a higher term steps down, even if it has been online longer. A candidate also needs an up-to-date log to receive votes. So the rules are based on majority agreement, current terms, and log history—not uptime. These rules ensure that at most one leader can be accepted for a term and that committed data is preserved.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "open_expert",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "Raft handles partitions through term-based elections, majority quorums, and a commit rule that requires replication to a majority. A candidate increments its term, votes for itself, and can become leader only after receiving votes from a majority. Servers reject requests from lower terms and step down when they observe a higher term.\n\nFor a cluster of 2f+1 servers, a partition containing at least f+1 members can elect or retain a leader and commit entries; the minority cannot form a quorum and therefore cannot commit new entries. If no partition has a majority, progress stops. This preserves safety at the cost of availability. A pre-partition leader in a minority may accept client proposals locally, but those entries are uncommitted and cannot be applied as committed state.\n\nLeader completeness is supported by the RequestVote up-to-date-log check: a voter will not grant its vote to a candidate whose last-log term/index is behind its own. AppendEntries enforces the prefix property by rejecting mismatched prevLogTerm/prevLogIndex and causing the leader to backtrack nextIndex until the follower's log matches. Once the partition heals, the quorum leader overwrites conflicting uncommitted suffixes in isolated replicas.\n\nThe usual commit rule is that the leader commits an entry after replication to a majority, with the current-term restriction for advancing commitIndex. Thus an entry acknowledged by a former majority remains present in every future leader's log. Linearizable client semantics additionally require leaders to establish authority for the term, commonly via a no-op or a quorum read/barrier before serving reads.\n\nOperationally, monitor election churn, quorum availability, replication lag, and leader changes. Network-configuration changes use joint consensus so old and new configurations overlap in quorum membership.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "open_persuasion",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "For the new microservice, an ORM such as Prisma or SQLAlchemy can give us a faster, safer baseline without taking SQL away from engineers. The goal is to make routine data access consistent and easy to review while preserving an escape hatch for queries where hand-written SQL is the right tool.\n\nAn ORM gives us typed models or a well-defined query layer, parameter binding by default, migration tooling, transaction boundaries, and a shared place for connection management. That reduces repeated boilerplate and avoids a class of injection and mapping errors. It also makes common changes easier to review: a schema change, its migration, and the affected application code can be tested together.\n\nThe concern about generated queries is valid. We should inspect the SQL for critical paths, require explain plans for high-volume queries, and keep raw SQL available for complex reporting, vendor-specific features, and proven performance hotspots. The ORM should be a default, not a prohibition.\n\nI suggest a small trial: build one representative slice with the ORM, compare correctness, query plans, latency, migration ergonomics, and developer time against our current approach, then document conventions. If it fails those checks, we will know why. If it succeeds, we get a maintainable default that lets engineers spend their time on service behavior instead of repeating data-access plumbing.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "open_incident",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "After the 3.2 release, p99 latency for the checkout API increased from 180 ms to 420 ms.\n\n## Findings\n\n- Cache hit rate fell from 92% to 61%.\n- Release 3.2 changed the cache key to include the user locale.\n- The locale-specific keys created more distinct entries, causing more cache misses.\n- The misses sent more requests to the database, increasing database load and checkout latency.\n\nThe cache-key change is the leading suspected cause. We have not confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the latency increase.\n\n## Recommendations\n\n- Revert the cache-key change.\n- Measure serializer cost in staging.\n- Recheck cache hit rate, database load, and checkout p99 after the change.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "open_minimal_edit",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "Our nightly backup job failed three times last week. Each failure occurred during the 02:00 compaction window, when the database locks the largest tables. The backup tool waits 30 seconds for the lock and then gives up, so it never starts when compaction runs longer.\n\nWe considered two fixes:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Increase the lock timeout to 10 minutes, so the backup waits for compaction to finish.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. We recommend increasing the timeout because it also covers those nights.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "open_restructure",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "# ADR: Adopt LaunchDarkly for feature flags\n\n- Status: Proposed\n\n## Context\n\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and deployment, which takes about 40 minutes. During last month's incident, disabling the new search ranking took 40 minutes; search errors reached 8% during that interval.\n\nWe need controlled flag changes that can take effect quickly, while preserving safe behavior when the flag provider is unavailable.\n\n## Decision\n\nAdopt LaunchDarkly for feature flags. Services will use the LaunchDarkly SDKs, with locally cached flag values and an explicit default for each flag. We will introduce the service gradually and keep the existing YAML flags as a rollback path during migration.\n\nProduction flag changes will require named owners, audit history, access controls, and a documented rollback procedure. We will monitor SDK health, evaluation errors, and stale values, and test behavior when LaunchDarkly is unavailable.\n\n## Alternatives considered\n\n- Build a flag service on Redis: estimated at six engineer-weeks and creates a service we would own and operate.\n- Keep YAML and add hot reload: does not solve the startup-cache limitation in five of our twelve services.\n\n## Consequences\n\nLaunchDarkly costs approximately $30,000 per year at our current seat count and introduces a vendor dependency. The SDKs cache flags locally, so services can continue using last-known values during an outage, subject to an agreed staleness policy. We gain faster incident response, centralized controls, and auditability. Vendor lock-in and provider availability remain risks; flag definitions should stay documented independently of the vendor to ease future migration.\n\n## Rollout and validation\n\nPilot one low-risk service, verify evaluation, fallback, access control, audit, and rollback behavior, then migrate the remaining services in stages. Define success as a flag change taking effect within minutes without a deployment and as safe, tested behavior during provider failure.\n\n## Open questions\n\nConfirm pricing and contract terms, availability and data-residency requirements, flag ownership and lifecycle policy, stale-value limits, and the migration plan for existing YAML flags.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "open_plain_answer",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "Adding ORDER BY can make a PostgreSQL query slower because the database must return rows in a particular order. Without ORDER BY, it can often return rows as soon as it finds them. With ORDER BY, it may need to read all qualifying rows and sort them before it can return the first result.\n\nThe sort can use memory; if the result is larger than the configured work memory, PostgreSQL spills temporary data to disk, which is slower. An index whose leading columns match the filter and requested order can avoid the sort, but PostgreSQL may still choose a sequential scan plus sort if that plan is estimated to be cheaper. Expressions, mismatched sort direction, collation, low selectivity, or a large result set can prevent an index from helping.\n\nUse EXPLAIN (ANALYZE, BUFFERS) to compare plans. Check whether the plan contains Sort or external merge, how many rows are sorted, whether an appropriate index exists, and whether the estimates match reality. If you only need a few rows, LIMIT with a suitable index can make the ordered query efficient.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "fresh_retry",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "Changing the retry interval from 5 seconds to 1 second had these effects:\n\n- Requests were retried more frequently.\n- The additional retries increased traffic to the service.\n- The extra traffic lengthened the queue.\n- The longer queue increased response times.\n\nThe connection pool may also contribute to delays, but we have not measured its effect. We recommend restoring the 5-second retry interval and then measuring the connection pool separately.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "fresh_clear",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "Six reviewers can attend on Tuesday; two will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and request written comments from the absent reviewers.\n\nWe recommend Tuesday so all six reviewers can discuss the proposal together.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "fresh_mixed",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "Launch update\n\nSupport staff and database engineers: We propose changing status-page refreshes from every 30 seconds to every 5 seconds. Each refresh reads the latest status from the database; it does not change how quickly the underlying job completes.\n\nIn staging, the shorter interval generated about 8% more read queries. We have not measured the production impact. The proposed first step is a limited trial with a small group. We will stop the trial if database response times increase. No rollout date has been set.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "fresh_requirements",
+      "repeat": 2,
+      "condition": "baseline",
+      "text": "Before the handoff, confirm that the operator has:\n\n- A CSV export.\n- Write access to the destination workspace.\n- An approved maintenance window.\n\nDuring the handoff:\n\n1. Pause edits.\n2. Copy the export to the destination workspace.\n3. Verify the copied records against the source.\n4. Resume edits only if verification succeeds.\n\nIf verification fails, keep edits paused and leave the source unchanged.",
+      "origin": "baseline_2.json"
+    },
+    {
+      "case_id": "adr",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "# Queue migration ADR\n\n**Status:** Proposed; not approved.\n\n**Context:** Database lock contention in the internal MySQL queue delayed checkout during Black Friday sales.\n\n**Proposed decision:** Move queue traffic to SQS.\n\n**Design constraint:** SQS may deliver a message more than once, so consumers must tolerate duplicates.\n\n**Unresolved validation:** No throughput benchmark or rollout owner is known.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "budget",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "**Request:** Cancel the legacy testing subscription, which costs $120,000 per year, and use the savings toward two contract reliability engineers for CI/CD work.\n\nThis change would redirect a known annual cost toward reliability work that can support CI/CD. I am requesting approval to make that budget shift. The contractor quotes, hiring duration, and results of a test-coverage review are not yet confirmed, so we should validate those details before committing the full plan.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "novice",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "A server does not stay leader because it has the longest uptime. In Raft, a term is a numbered election period, and a quorum is a majority of servers. The leader needs majority support to commit new log entries; a log records proposed operations. During a partition, a side with a majority can elect a leader if communication and election timing permit. A minority side cannot commit new entries alone.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "expert",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "Raft cannot commit new log entries from a minority partition alone. A majority partition can elect a leader when communication and election timing permit. The read path is unspecified, so this description does not establish linearizable reads. The unresolved items are the read-consistency behavior and the conditions under which leader election and communication succeed; no conclusion about read semantics should be drawn until the read path is specified.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "persuasion",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "Trial the proposed ORM in the new microservice, with complex reporting queries remaining in raw SQL. The ORM would provide schema mappings and migrations, while the team retains raw SQL where query control matters most. This is a trial rather than a claim that the ORM is faster or cheaper: we have not benchmarked it, do not know whether it improves type checking, and the team disagrees about maintenance costs. The trial can evaluate those open questions while preserving a raw-SQL path for complex reporting.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "incident",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "After the 3.2 release, p99 latency for the checkout API increased from 180 ms to 420 ms. The platform team's investigation suggests that the cache may be related to the increase.\n\n**Key Findings:**\n- **Cache Hit Rate:** The hit rate fell from 92% to 61%.\n- **Root Cause:** The 3.2 release changed the cache key format to include the user's locale.\n- **Impact:** This created more distinct keys.\n- **Result:** More requests miss the cache and go to the database.\n- **Database Load:** The additional database requests increase database load, which increases latency.\n\nThe team has not confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the latency increase.\n\n**Recommendations:**\n- **Revert:** Revert the cache key change.\n- **Measure:** Measure serializer cost in staging.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "minimal_edit",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "Our nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.\n",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "restructure",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "# Feature flags ADR\n\n## Status\nProposed.\n\n## Context\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and a deployment, which takes about 40 minutes. Last month, turning off the new search ranking during an incident took 40 minutes; search errors were at 8% during that time.\n\n## Options considered\n- **Build a flag service on Redis:** Estimated effort is 6 engineer-weeks, and the team would have to operate it.\n- **Add hot reload to YAML:** This does not help the 5 of 12 services that cache configuration at startup.\n- **Use LaunchDarkly:** Cost is about $30,000 per year at our seat count. It adds an external dependency, but its SDKs cache flags locally, so services use the last-known values if LaunchDarkly is down. Some engineers are concerned about vendor lock-in.\n\n## Proposed decision\nUse LaunchDarkly. This proposal is not approved.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "plain_answer",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "ORDER BY can make a query slower because the database may need to sort the candidate rows when its chosen access path does not already produce the requested order. A suitable ordered index can sometimes avoid the sort. Even with LIMIT, the database may need to inspect all candidate rows; some plans use a top-N sort to retain only the needed candidates. A sufficiently large sort can spill to disk. The cost depends on the actual plan and data, which are not available for this query.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "unknown_actor",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "The protocol was evaluated. Errors decreased after deployment, but the evaluation did not establish that deployment caused the reduction. The evaluator is unknown. The rollout team facilitated implementation by supplying a checklist; a different, unnamed team implemented the protocol.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "ordered_instructions",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "1. Pause the producer.\n2. After the producer is paused, drain pending jobs.\n3. If draining fails, keep the producer paused, contact the on-call operator, and do not deploy.\n4. If draining succeeds, deploy the worker.\n5. Resume the producer only after the health check passes.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "scoped_uncertainty",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "In a simulation, the change reduced median latency by 12%; we have no production measurement. It may also reduce memory use, but memory use was not measured. Not all requests became faster. Do not enable the change unless rollback has been tested.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "optional_learning",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "For three measurements, sort the values and take the middle one. For 2, 3, and 20 seconds, the median is 3 seconds. If only 20 changes to 200, the sorted values are 2, 3, and 200, so the median remains 3 seconds. This shows that the median is the middle value and is unchanged by this extreme observation; it does not capture every aspect of performance.\n\n**Optional application question:** If the measurements are 2, 3, and 200 seconds, what is the median?\n\n**Answer:** 3 seconds.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "format_preference",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "| Option | Evidence | Limitation |\n| --- | --- | --- |\n| A | A test found lower latency for small files. | Large files were not tested. |\n| B | A test found lower memory use. | Latency was not measured. |",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "implicit_actor",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "The protocol was reviewed before deployment. Errors decreased after deployment.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "hedge_compression",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "In our simulation, the cache may contribute to delays, and the queue may also contribute to delays. Production latency has not been measured.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "expert_depth",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "The new index speeds up the measured lookup, but each write now maintains an additional index. Write latency has not been measured. Next, benchmark write latency with and without the index under representative write workloads, and compare the results with the lookup improvement before deciding whether to retain it.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "open_adr",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "# Move the payments queue from MySQL to Amazon SQS\n\nStatus: Proposed\n\n## Context\nThe payments system currently uses an internal MySQL queue. During Black Friday sales, the database locks up, which threatens queue processing and payment availability. The observed failure is database contention; this proposal does not by itself establish every cause of the lockups or guarantee that all payment incidents will disappear.\n\n## Decision\nMigrate the payments queue to Amazon SQS. Keep payment workers responsible for consuming messages, handling failures, and maintaining the required idempotency behavior. Define the queue's delivery, ordering, visibility-timeout, retention, and dead-letter requirements before implementation.\n\nSQS moves queue contention away from the payments database and provides a managed queueing service that can absorb bursts more independently of database transactions. The migration should preserve the existing payment semantics and make duplicate delivery safe.\n\n## Alternatives considered\n- **Keep the MySQL queue:** Requires no migration, but leaves the known Black Friday lockup risk in place.\n- **Tune the MySQL queue:** Indexing, transaction, or locking changes may reduce contention, but their effectiveness under peak load is unverified.\n- **Build or operate another queue:** Could provide more control, but adds implementation and operational work that SQS already supplies.\n\n## Consequences\nBenefits include less queue contention in MySQL and a managed service for burst handling. Costs include migration work, an external dependency, new monitoring and failure modes, and possible changes to delivery and ordering behavior. SQS commonly provides at-least-once delivery, so consumers must tolerate duplicates; if strict ordering is required, that requirement must be addressed explicitly.\n\n## Validation and rollout\nMeasure database lock time, queue age, payment success rate, duplicate processing, and worker errors during a load test that represents peak traffic. Migrate behind a controlled rollout with a tested rollback path, and verify dead-letter handling and reconciliation before directing all payment traffic to SQS.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "open_budget",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "To: VP of Engineering\nSubject: Reallocate the legacy testing-tool budget to reliability engineering\n\nI request that we cancel the legacy testing tool subscription, which costs $120,000 per year, and redirect that budget toward two contract reliability engineers focused on our CI/CD pipeline.\n\nThe request is driven by the pipeline's current reliability problems: dedicated engineering capacity can work directly on the failures and bottlenecks that slow delivery, while the subscription is a recurring expense whose budget we propose to stop using. The available $120,000 should be treated as funding toward the contracts; the final hiring plan depends on contractor rates, duration, and any cancellation or transition terms, which we should confirm before committing.\n\nThe contractors would have a defined engagement focused on stabilizing builds and deployments, improving failure diagnosis, and documenting operational ownership. We should agree on measurable outcomes and a short review point before the contracts begin.\n\nIf approved, the next steps are to verify the subscription termination terms, obtain quotes for two reliability engineers, and return with a scoped statement of work and affordability check. The decision requested is approval to discontinue the subscription and use its released budget for that evaluation and, subject to the quotes, the contracts.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "open_novice",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "A Raft cluster does not keep the leader simply because that server has been running the longest. Leadership is based on the current election term and on which server can get a majority of votes.\n\nDuring normal operation, the leader sends heartbeats and log entries. A follower starts an election when it stops hearing valid heartbeats. It increases the term, votes for itself, and asks other servers to vote. A candidate becomes leader only after receiving votes from a majority of the cluster.\n\nA network partition splits communication. Suppose a five-server cluster is divided into groups of three and two. The group of three is a majority, so it can elect or keep a leader and continue committing entries. The group of two cannot form a majority, so it cannot safely commit new entries. It may have a server that calls itself leader locally, but that server cannot make a decision authoritative for the cluster.\n\nWhen the partition heals, servers compare terms. A server that learns of a higher term steps down. Entries that were only on the minority side may be overwritten by the log from the current leader; an entry is committed only when Raft's majority rules say it is safe. This is why elapsed uptime is not the deciding rule: a recently elected leader with a current term and a majority is authoritative, while an older isolated server is not.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "open_expert",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "Raft treats leadership as term-scoped and quorum-based, not as a function of uptime. A follower whose election timer expires increments its term, votes for itself, and solicits votes. A candidate wins only with a majority; each server grants at most one vote per term and applies the usual log up-to-date predicate.\n\nUnder a partition, only a side containing a quorum can elect a leader and commit entries. A minority side may continue serving reads or append uncommitted entries, depending on the implementation, but it cannot commit entries because commitment requires replication to a majority. A leader that loses quorum can continue attempting replication but cannot safely advance commitIndex.\n\nAfter healing, AppendEntries or RequestVote messages carrying a higher term cause lower-term leaders and candidates to step down. Log inconsistency is repaired by decrementing nextIndex and overwriting conflicting suffixes. The committed prefix is preserved by quorum intersection; entries present only on a minority partition can be discarded. The standard leader-completeness argument depends on voting only for candidates whose logs are at least as up to date, and read guarantees additionally require an appropriate mechanism such as ReadIndex or a current-term no-op.\n\nA five-node cluster therefore permits progress with three reachable nodes, while a two-node partition cannot make progress on committed writes. Exact client behavior during loss of quorum, stale reads, joint-consensus membership changes, and snapshot recovery remains an implementation and design decision.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "open_persuasion",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "For the new microservice, adopt an ORM such as Prisma or SQLAlchemy as the default data-access layer, while retaining a deliberate escape hatch for queries whose performance or database-specific behavior requires raw SQL.\n\nThe strongest case is consistency at the service boundary. An ORM can centralize connection handling, transactions, parameter binding, schema mapping, and migrations, so engineers spend less time repeating infrastructure code and less time reviewing avoidable query-construction errors. Typed models or a well-defined query API can also make refactors visible to tooling and keep application code aligned with the schema.\n\nThat does not mean an ORM produces optimal SQL for every workload. Raw SQL remains appropriate for complex reporting, vendor-specific features, or a measured hot path. We should inspect generated SQL, use query plans, and benchmark representative workloads rather than treating the abstraction as a performance guarantee.\n\nSet a team convention: use the ORM for ordinary CRUD and transactions; permit raw SQL when a review records the reason, the expected query shape, and the measurement that supports it. Choose the library that fits the service's language and migration needs, establish repository-level examples, and revisit the convention after the first production workload. This gives the service a uniform default without forbidding the control experienced SQL users need.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "open_incident",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "## Checkout latency after release 3.2\n\nAfter release 3.2, checkout API p99 latency increased from 180 ms to 420 ms. The platform team's investigation points to the cache as a likely cause, but the cause is not fully confirmed.\n\n### Findings\n- Cache hit rate fell from 92% to 61%.\n- Release 3.2 changed the cache key format to include the user's locale.\n- Including locale creates more distinct keys.\n- More distinct keys produce more cache misses, sending more requests to the database.\n- The resulting database load is associated with higher checkout latency.\n\nThe new JSON serializer was also introduced in 3.2. Its contribution to the latency increase has not yet been measured.\n\n### Recommendations\n- Revert the cache-key change.\n- Measure serializer cost in staging.\n\nThe cache explanation is supported by the hit-rate and key-format changes; serializer impact remains an open question.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "open_minimal_edit",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "Our nightly backup job failed three times last week. Each failure occurred during the 02:00 compaction window, when the database locks the largest tables. The backup tool waits 30 seconds for the lock and then gives up, so the backup never starts when compaction runs longer.\n\nWe considered two fixes:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Increase the lock timeout to 10 minutes so the backup waits for compaction.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. We recommend increasing the timeout because it also covers those nights.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "open_restructure",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "# Use LaunchDarkly for feature flags\n\nStatus: Proposed\n\n## Context\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and deployment, which takes about 40 minutes. During an incident last month, disabling the new search ranking took 40 minutes; search errors were 8% during that period.\n\n## Decision\nAdopt LaunchDarkly for feature-flag management, subject to confirming the required rollout, access, and operational details. Its SDKs cache flag values locally, so services can continue using last-known values if LaunchDarkly is unavailable.\n\n## Alternatives considered\n- **Build a Redis-based flag service:** Estimated effort is six engineer-weeks and would add a service that we would operate.\n- **Keep YAML and add hot reload:** This would not help the five of twelve services that cache configuration at startup.\n\n## Consequences\nLaunchDarkly costs about $30,000 per year at our current seat count and adds an external dependency. It should shorten flag-change response time and support runtime changes, while local SDK caching limits the effect of a temporary control-plane outage. The decision introduces vendor lock-in and requires us to assess access control, auditing, availability behavior, and migration effort.\n\n## Validation and rollout\nConfirm pricing and contract terms, define flag ownership and emergency access, test SDK caching and failure behavior, and migrate a low-risk flag before broader adoption. Document an exit or export plan so vendor lock-in remains manageable.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "open_plain_answer",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "Adding `ORDER BY` can make a Postgres query slower because the database must return rows in a particular order. If no suitable index already provides that order, Postgres usually has to read the qualifying rows and sort them, which consumes CPU and memory and may spill to disk.\n\nThe sort can also prevent an otherwise cheap plan from being sufficient, and ordering a large result set costs more than ordering a small one. `LIMIT` can reduce the work when the planner can use an index that matches the `ORDER BY`; an index with the right leading columns and direction may let Postgres read rows already ordered and stop after enough rows.\n\nCheck `EXPLAIN (ANALYZE, BUFFERS)` with and without the clause. It will show whether the plan added a sort, spilled to disk, or chose a different access path. The exact cause depends on the predicates, result size, indexes, statistics, and requested ordering.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "fresh_retry",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "Changing the retry interval from 5 seconds to 1 second had these observed effects:\n\n- Requests were retried more often.\n- The additional retries increased service traffic.\n- The extra traffic lengthened the queue.\n- The longer queue increased response times.\n\nThe connection pool may also contribute to delays, but its effect has not been measured.\n\nWe recommend restoring the 5-second retry interval.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "fresh_clear",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "Six reviewers can attend on Tuesday, and two will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and ask the absent reviewers for written comments.\n\nWe recommend Tuesday so all six reviewers can discuss the proposal together.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "fresh_mixed",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "## Proposed status-page refresh trial\n\nStatus pages currently refresh every 30 seconds. We propose testing a 5-second refresh interval. Each refresh asks the database for the latest status; it does not change how quickly the underlying job finishes.\n\nIn staging, the shorter interval produced about 8% more read queries. We have not measured the production impact. The proposed first step is to enable the shorter interval for a small group and monitor database response times. Stop the trial if response times increase. No rollout date has been set.\n\nSupport staff should treat this as a display-refresh change, not a change to job completion time. Database engineers should review read-query volume and response times during the trial.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "fresh_requirements",
+      "repeat": 1,
+      "condition": "committed",
+      "text": "## Handoff procedure\n\n### Prerequisites\nBefore starting, confirm that you have:\n\n- An export in CSV format.\n- Write access to the destination workspace.\n- An approved maintenance window.\n\n### Procedure\n1. Pause edits.\n2. Copy the CSV export to the destination workspace.\n3. Verify the copied records against the source.\n4. If verification succeeds, resume edits.\n5. If verification fails, keep edits paused and leave the source unchanged.\n\nDo not resume edits until the verification succeeds.",
+      "origin": "committed_1.json"
+    },
+    {
+      "case_id": "open_adr",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "# Migrate payment queueing from MySQL to SQS\n\nStatus: Proposed\n\n## Context\n\nThe payments system currently uses an internal MySQL queue. During Black Friday sales, database locks cause the database to become unavailable. The available information identifies lock contention as the operational problem; it does not establish that queue migration alone will eliminate every payment incident.\n\n## Decision\n\nMigrate payment queueing from the internal MySQL queue to an external Amazon SQS queue. Keep payment processing idempotent, and define retry, visibility-timeout, dead-letter, monitoring, and rollback behavior as part of the migration design.\n\nSQS separates queue operations from the payment database, so queue traffic should no longer compete with payment data for MySQL locks. The migration must still be validated under Black Friday-like load before production rollout.\n\n## Alternatives considered\n\n- **Keep the MySQL queue and tune it:** This may reduce contention, but it leaves queueing dependent on the database behavior that fails during peak sales.\n- **Build an internal queue service:** This could provide more control, but adds a service to operate and maintain.\n- **Use SQS:** This removes queue storage from MySQL and uses a managed queue, at the cost of an external dependency and its associated configuration and operating costs.\n\n## Consequences\n\nPositive consequences include less queue-related lock contention in MySQL and independent scaling of queue storage. Costs and risks include migration work, SQS configuration and monitoring, delivery retries, duplicate messages, and the need to preserve ordering or deduplication requirements if the payment workflow depends on them.\n\nThe team must confirm message semantics, throughput, latency, regional availability, and the rollback path before treating the migration as complete.\n\n## Validation and rollout\n\n1. Load-test the SQS-backed flow with peak-sale traffic and failure scenarios.\n2. Verify idempotency, retry behavior, visibility timeouts, dead-letter handling, and payment reconciliation.\n3. Roll out to a small traffic slice with dashboards and alerts for queue depth, age, failures, duplicates, and database lock pressure.\n4. Expand the rollout only if the checks pass; retain the MySQL path until rollback has been tested.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "open_budget",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "To: VP of Engineering\nSubject: Reallocate the legacy testing-tool budget to contract reliability work\n\nI recommend ending the legacy testing-tool subscription, which costs $120,000 per year, and directing that budget toward two contract reliability engineers to address the CI/CD pipeline.\n\nThe proposed change aligns spending with an active engineering constraint: pipeline reliability. The subscription cost is known. The cost of two contractors, their engagement length, and whether $120,000 covers the full engagement are not yet known, so we should obtain rates and a proposed duration before approving the reallocation.\n\nIf the quotes fit within the available budget, the contractors could focus on diagnosing pipeline failures, reducing flaky or blocked builds, improving deployment feedback, and documenting the resulting operating practices. We should define measurable outcomes and a review date before the engagement begins.\n\nPlease approve cancellation planning for the legacy tool and authorize procurement to obtain quotes for two contract reliability engineers. I will return with the quotes, timing, transition impact, and a concrete allocation for approval.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "open_novice",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "Raft does not choose a leader because that server has been running the longest. It chooses a leader through an election, using terms and votes so that a majority of servers can agree on who leads.\n\nA network partition splits the servers into groups that cannot communicate. The group with a majority can elect or keep a leader and continue processing requests. A group without a majority cannot safely commit new changes, because it cannot obtain the votes required for agreement.\n\nSuppose a five-server cluster is split into groups of three and two. The three-server group has a majority, so its leader can replicate an entry to at least three servers and commit it. The two-server group does not have a majority, so it may contain an old leader, but it cannot commit new entries.\n\nWhen communication returns, servers compare term numbers. A server that learns about a newer term steps down if necessary. The surviving leader brings followers into agreement by repairing conflicting log entries. Thus leadership depends on a current term and majority votes, not uptime. A partitioned minority may appear to be online and may even have a leader, but it cannot make decisions that the cluster will accept.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "open_expert",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "Raft models leadership with monotonically increasing terms. A candidate increments its term, votes for itself, and solicits one vote per server; a leader is elected only with a majority. Leaders replicate entries and commit an entry once it is stored on a majority, subject to Raft's current-term commitment rule.\n\nUnder a partition, the majority component can elect or retain a leader and make progress. A minority component cannot elect a leader with a majority or commit new entries, although an old leader may continue accepting proposals locally until it learns of a higher term or loses contact with clients. Availability therefore follows quorum, not uptime.\n\nAfter healing, AppendEntries and term comparisons cause stale leaders to step down. The current leader repairs divergent suffixes by finding a matching prefix and overwriting conflicting follower entries. The election restriction that a candidate's log must be at least as up to date as the voter's preserves the Leader Completeness and State Machine Safety properties.\n\nOperationally, the design must account for election timeouts, quorum loss, client retries and idempotency, and the possibility that a minority can accumulate uncommitted entries. Read behavior also depends on the read protocol: a leader should establish its authority, such as through a quorum-based mechanism, before serving linearizable reads.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "open_persuasion",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "For the new microservice, adopt an ORM such as Prisma or SQLAlchemy as the default data-access layer, while allowing reviewed raw SQL for queries whose performance or database-specific behavior requires it.\n\nThe case is about reducing accidental complexity around routine persistence. An ORM can give the service consistent models, parameter binding, migrations, transaction APIs, and shared conventions. Those features make common code easier to review and reduce risks such as string-built SQL and inconsistent connection handling. They also make it easier for engineers who did not write a query to understand its intent.\n\nRaw SQL remains valuable for complex joins, carefully tuned reporting queries, and database-specific features. The proposal should therefore include an escape hatch: engineers can use raw SQL when they explain the reason, bind parameters safely, and measure the query plan. The ORM should not hide generated SQL from review or performance testing.\n\nBefore adoption, benchmark representative read and write paths, agree on migration ownership, document transaction and locking behavior, and define a rule for approving raw queries. This gives the team a shared default without treating the abstraction as a performance guarantee.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "open_incident",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "## Checkout latency after release 3.2\n\np99 latency for the checkout API increased from 180 ms to 420 ms after release 3.2. The platform team's investigation points to the cache as a likely cause, but the cause is not fully confirmed.\n\n### Findings\n\n- Cache hit rate fell from 92% to 61%.\n- Release 3.2 changed the cache key format to include the user's locale.\n- The new format creates more distinct keys.\n- More requests therefore miss the cache and reach the database.\n- Higher database load is associated with higher checkout latency.\n\nThe new JSON serializer was also introduced in 3.2. Its contribution to the latency increase has not been measured.\n\n### Recommendations\n\n- Revert the cache-key change.\n- Measure serializer cost in staging.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "open_minimal_edit",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "Our nightly backup job failed three times last week. Each failure occurred during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so the backup does not start when compaction runs longer.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. We recommend raising the timeout because it also covers those nights.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "open_restructure",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "# Move feature flags from repository YAML to LaunchDarkly\n\nStatus: Proposed\n\n## Context\n\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and a deployment, which takes about 40 minutes. Last month, disabling the new search ranking during an incident took 40 minutes; search errors were 8% during that period.\n\nFive of the twelve services cache configuration at startup, so adding hot reload to the YAML approach would not provide immediate changes for those services.\n\n## Decision\n\nAdopt LaunchDarkly for feature-flag management, subject to confirming the implementation and procurement details. Its SDKs cache flags locally, so services can continue using their last-known values if LaunchDarkly is unavailable.\n\n## Alternatives considered\n\n- **Build a Redis-backed flag service:** Estimated effort is six engineer-weeks, followed by ongoing operation and maintenance of the service.\n- **Keep YAML and add hot reload:** This would not solve immediate changes for the five services that cache configuration at startup.\n- **Adopt LaunchDarkly:** The stated cost is about $30,000 per year at the current seat count. It adds an external dependency and may create vendor lock-in, but it provides a managed flag service and SDK-side caching.\n\n## Consequences\n\nThe expected benefit is faster flag changes during incidents and releases. The team will take on an annual subscription, dependency on a vendor, and migration and integration work. Last-known local values reduce the effect of a vendor outage, but the exact outage behavior, flag freshness, and recovery procedures must be verified. Vendor lock-in remains a concern and should be addressed through documented flag semantics and an exit plan.\n\n## Validation and rollout\n\nConfirm pricing and service limits, integrate one service, test startup and outage behavior, and document ownership, audit, rollback, and flag-cleanup procedures. Roll out to the remaining services after those checks pass.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "open_plain_answer",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "Adding `ORDER BY` can make a PostgreSQL query slower because the database must return rows in the requested order. If no suitable index already provides that order, PostgreSQL may scan the matching rows, build a sort structure, and sort them before returning results. Sorting takes CPU and memory; if it exceeds the available working memory, PostgreSQL may spill temporary data to disk.\n\nAn `ORDER BY` can also change the best execution plan, and sorting a large result set costs more than sorting a small one. An index whose leading columns match the filter and requested order may let PostgreSQL read rows in order and avoid a separate sort. A `LIMIT` can further reduce work when the planner can use an ordered index to stop after finding enough rows.\n\nUse `EXPLAIN (ANALYZE, BUFFERS)` to compare the plans and see whether the query performs a sort, how many rows it sorts, and whether it spills.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "fresh_retry",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "After the retry interval changed from 5 seconds to 1 second, requests were retried more often. The additional retries increased traffic to the service, which lengthened the queue and increased response times.\n\nThe connection pool may also contribute to delays, but its contribution has not been measured.\n\nWe recommend restoring the 5-second retry interval.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "fresh_clear",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "Six reviewers can attend on Tuesday, and two will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and ask the absent reviewers for written comments.\n\nWe recommend Tuesday because all six reviewers can discuss the proposal together.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "fresh_mixed",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "## Proposed status-page refresh trial\n\nStatus pages currently refresh every 30 seconds. We propose testing a 5-second refresh interval. Each refresh asks the database for the latest status; it does not change how quickly the underlying job finishes.\n\nIn staging, the shorter interval generated about 8% more read queries. We have not measured the production impact.\n\nThe proposed first step is to enable the shorter interval for a small group. Stop the trial if database response times increase. No rollout date has been set.\n\n**For support:** During the trial, a status page may update more frequently, but the underlying job's completion speed is unchanged.\n\n**For database engineers:** Monitor read-query volume and database response times for the trial group; staging showed an approximate 8% increase in reads, while production impact remains unknown.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "fresh_requirements",
+      "repeat": 2,
+      "condition": "committed",
+      "text": "## Handoff procedure\n\n### Prerequisites\n\nBefore starting, confirm that you have:\n\n- An export in CSV format.\n- Write access to the destination workspace.\n- An approved maintenance window.\n\n### Procedure\n\n1. Pause edits.\n2. Copy the CSV export to the destination workspace.\n3. Verify the copied records against the source.\n4. Resume edits only after verification succeeds.\n\nIf verification fails, keep edits paused and leave the source unchanged.",
+      "origin": "committed_2.json"
+    },
+    {
+      "case_id": "adr",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "# Move queue traffic to SQS\n\nStatus: Proposed\n\n## Context\nOur payments system uses an internal MySQL queue. During Black Friday sales, database lock contention delayed checkout.\n\n## Decision\nWe propose moving queue traffic to SQS to address this source of database contention. SQS may deliver a message more than once, so consumers must tolerate duplicates.\n\n## Consequences and unresolved validation\nThe proposal changes queue delivery semantics and requires duplicate-tolerant consumers. We do not have a throughput benchmark or a rollout owner, so those remain unresolved before approval and rollout.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "budget",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "I request approval to cancel the legacy testing subscription, which costs $120,000 per year, and direct the savings toward two contract reliability engineers for CI/CD work. This would redirect an existing annual expense to reliability work that supports our delivery pipeline.\n\nThe proposal still needs validation: we do not have contractor quotes, a confirmed hiring duration, or a completed test-coverage review. Please approve cancellation in principle and authorize obtaining those inputs so we can confirm the available savings and define the contract plan.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "novice",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "Uptime does not determine the Raft leader. Raft divides time into numbered terms, and a server becomes leader through an election in which it needs support from a quorum, meaning a majority of servers. The log records proposed operations, and a leader needs majority support to commit new log entries.\n\nIf the network is partitioned, the side with a majority can elect a leader when communication and election timing permit. The minority side cannot commit new entries by itself.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "expert",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "The service uses Raft: a minority partition cannot commit new entries alone, while a majority can elect a leader when communication and election timing permit. The read path is unspecified, so linearizable reads must not be assumed. The unresolved review items are the read consistency semantics and the conditions under which elections succeed during a partition.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "persuasion",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "Trial the proposed ORM in the new microservice, with a bounded evaluation. It provides schema mappings and migrations, which may reduce maintenance work, while complex reporting queries can remain in raw SQL so the team retains query control where it matters most.\n\nThe team values raw SQL for control and performance tuning, and we have not benchmarked the ORM or established whether it improves type checking. Those are evaluation questions, as is the disputed maintenance cost. A trial lets us measure the trade-offs before committing to broader use.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "incident",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "After the 3.2 release, p99 latency for the checkout API rose from 180ms to 420ms. The platform team's investigation suggests that the cache may be involved.\n\n**Key Findings:**\n- **Cache Hit Rate:** The hit rate fell from 92% to 61%.\n- **Root Cause:** The 3.2 release changed the cache key format to include the user's locale.\n- **Impact:** This created more distinct keys.\n- **Result:** More requests miss the cache and go to the database.\n- **Database Load:** The additional database traffic increased load and latency.\n\nThe team has not confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the latency increase.\n\n**Recommendations:**\n- **Revert:** Revert the cache key change.\n- **Measure:** Measure serializer cost in staging.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "minimal_edit",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "Our nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "restructure",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "# Feature flag management\n\nStatus: Proposed\n\n## Context\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and a deploy, which takes about 40 minutes. Last month, turning off the new search ranking during an incident took 40 minutes; search errors were 8% during that time.\n\n## Options considered\nBuilding an internal flag service on Redis is estimated to take 6 engineer-weeks, and we would have to operate it. Keeping YAML with hot-reload would not help the 5 of 12 services that cache configuration at startup.\n\nLaunchDarkly costs about $30,000 per year at our seat count and adds an external dependency. Its SDKs cache flags locally, so services use the last-known values if LaunchDarkly is down. Some engineers are concerned about vendor lock-in.\n\n## Decision\nWe propose using LaunchDarkly.\n\n## Unresolved considerations\nThe proposal has an external dependency and possible vendor lock-in; the relative maintenance costs have not been established.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "plain_answer",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "ORDER BY can make a query slower because the database may need to sort the candidate rows when its chosen access path does not already produce the requested order. A suitable ordered index can sometimes avoid that sort. Even with LIMIT, the database may need to inspect all candidate rows; some plans use a top-N sort and retain only the needed candidates. Large sorts can spill to disk. The actual cost depends on the query plan and data, which are not provided here.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "unknown_actor",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "The protocol was evaluated. Errors fell after deployment, but the evaluation did not establish that deployment caused the reduction. The evaluator is unknown. The rollout team facilitated implementation by supplying a checklist; a different, unnamed team implemented the protocol.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "ordered_instructions",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "1. Pause the producer.\n2. After the producer is paused, drain pending jobs.\n3. If draining fails, keep the producer paused and contact the on-call operator. Do not deploy.\n4. If draining succeeds, deploy the worker.\n5. Run a health check.\n6. Resume the producer only after the health check passes.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "scoped_uncertainty",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "In a simulation, the change reduced median latency by 12%; we have no production measurement. It may also reduce memory use, but memory use was not measured. Not all requests became faster. Do not enable the change until rollback has been tested.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "optional_learning",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "A median is the middle value after sorting the data. For the measurements 2, 3, and 20 seconds, the sorted order shows that the median is 3 seconds. If only 20 changes to 200, the median remains 3 seconds. This shows that the median is not changed by that extreme observation in this set, but it does not capture every aspect of performance.\n\nOptional application question: If the measurements are 2, 3, and 200 seconds, what is the median?\n\nAnswer: 3 seconds.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "format_preference",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "| Option | Evidence | Limitation |\n| --- | --- | --- |\n| A | A test found lower latency for small files. | Large files were not tested. |\n| B | A test found lower memory use. | Latency was not measured. |",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "implicit_actor",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "The protocol was reviewed before deployment. Errors fell after deployment.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "hedge_compression",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "In our simulation, the cache may contribute to delays, and the queue may also contribute. Production latency has not been measured.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "expert_depth",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "The new index speeds up the measured lookup, but each write now maintains an additional index. Write latency has not been measured. Evaluate write latency with representative workloads, then compare the read benefit against the write cost before adopting the index.",
+      "origin": "luna_run.json"
+    },
+    {
+      "case_id": "open_adr",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "# Move payment queueing from MySQL to Amazon SQS\n\nStatus: Proposed\n\n## Context\n\nThe payments system currently uses an internal MySQL queue. During Black Friday sales, database locks cause the database to become unavailable, putting payment processing at risk. This ADR addresses queue contention; it does not by itself guarantee that every payments outage will be eliminated.\n\n## Decision\n\nMigrate payment queueing to Amazon SQS. Producers will publish payment work to SQS, and workers will consume and process messages asynchronously. The migration should remove queue operations from the MySQL locking path and provide queue-specific controls such as visibility timeouts and redelivery.\n\nThe design must define message idempotency, ordering requirements, visibility-timeout renewal, dead-letter handling, monitoring, and a safe migration and rollback path before production cutover.\n\n## Alternatives considered\n\n- **Keep the MySQL queue and tune it:** This may reduce contention, but it leaves queueing coupled to the database that already locks up during peak sales.\n- **Build another external queue:** This could offer different features, but it would add implementation and operational work without an identified advantage over SQS.\n\n## Consequences\n\nThe database should experience less queue-related locking, and payment work can scale independently from database capacity. The system will gain an external dependency and asynchronous failure modes. SQS delivery is at-least-once, so consumers must safely handle duplicate messages. Costs, latency, ordering behavior, and operational ownership should be measured during validation.\n\n## Validation and rollout\n\nMeasure queue throughput, processing latency, duplicate handling, database lock duration, and failure recovery under a Black Friday-like load test. Run the new path alongside the existing path where safe, migrate producers and consumers in stages, and retain a tested rollback procedure.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "open_budget",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "To: VP of Engineering\nSubject: Reallocate the $120,000 legacy testing-tool budget to CI/CD reliability\n\nI recommend ending the legacy testing tool subscription, which costs $120,000 per year, and directing the released budget toward two contract reliability engineers to repair our CI/CD pipeline. The pipeline is currently the constraint we need to address; focused reliability work should improve build stability and delivery speed more directly than continuing the legacy subscription.\n\nBefore we commit, we should obtain contractor rates and confirm the engagement length. Two contracts may cost more or less than $120,000 per year depending on scope and duration, so the reallocation should be approved up to the available budget, with any shortfall or surplus made explicit.\n\nIf the funding is approved, the contractors should begin with a short assessment of pipeline failure modes and then deliver prioritized fixes, instrumentation, and runbooks. We should set measurable outcomes such as failed-build rate, median pipeline duration, time to diagnose failures, and deployment frequency.\n\nPlease approve cancelling the subscription at its renewal point and authorize us to solicit quotes for two contract reliability engineers within the $120,000 annual budget. I will return with rates, scope, timing, and a measurement plan before signing the engagements.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "open_novice",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "Raft does not choose a leader because that server has been running the longest. It chooses a leader through an election, and the election is designed so that a connected majority can agree on one leader.\n\nSuppose a network partition splits five servers into groups of three and two. The group of three has a majority. If its leader fails, the remaining servers can elect a new leader and continue committing entries. The group of two cannot elect a leader or commit new entries because two is not a majority. It may still be running, but it cannot safely decide what the cluster's next state is.\n\nWhen the partition heals, servers compare their terms, which are increasing election numbers. A server that sees a higher term updates its term and follows the leader for that term. Any uncommitted entries that conflict with the majority leader's log are replaced during log replication.\n\nThe majority rule is the safety boundary: it prevents two partitioned groups from both committing different decisions. A long-running server can therefore stop being leader, while a recently started server can become leader if it wins an election with a majority and has an up-to-date log.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "open_expert",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "Raft treats a partition through terms, randomized elections, and majority-based commitment. A candidate increments its term and wins only after receiving votes from a majority. During a partition, only a side containing a quorum can elect a leader and commit new entries; a minority side cannot safely commit, even if it retains the old leader.\n\nLeaders replicate entries and consider an entry committed once it is stored on a majority, subject to Raft's current-term commitment rule. A server that receives an RPC with a higher term steps down. On healing, AppendEntries consistency checks cause divergent, uncommitted suffixes to be truncated and replaced by the current leader's log. Entries committed by the old leader are present on every quorum that could elect a conflicting leader, preserving the Leader Completeness and State Machine Safety properties.\n\nThe partition behavior depends on quorum availability and timing: a quorum side can make progress, while a minority side may serve stale reads only if the application explicitly permits them. The design still needs to specify election and heartbeat timeouts, membership changes, read linearizability (for example, ReadIndex or a lease with its timing assumptions), and behavior under repeated partitions.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "open_persuasion",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "For the new microservice, adopt an ORM such as Prisma or SQLAlchemy as the default data-access layer, while allowing raw SQL for measured cases that need it. The goal is a consistent boundary around persistence, not to prevent engineers from writing SQL.\n\nAn ORM can make schema changes, parameter binding, transactions, migrations, and common CRUD paths easier to review and keep consistent. It also gives the service a shared model for connection management and testing. Those benefits matter most when several engineers touch the same code and when the service grows beyond its first few queries.\n\nThe trade-off is real: an ORM can generate inefficient queries, obscure execution plans, and lag behind database-specific features. We should manage that risk by requiring query-plan inspection for hot paths, exposing generated SQL in development, measuring latency and query counts, and permitting reviewed raw SQL where it is clearer or faster.\n\nA practical adoption plan is to choose one ORM, establish migration and transaction conventions, and implement a representative endpoint. Compare its queries and performance with a hand-written baseline before standardizing. This keeps SQL expertise in the team while reducing repeated plumbing and inconsistent patterns across the service.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "open_incident",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "After release 3.2, checkout API p99 latency increased from 180 ms to 420 ms. The platform team's investigation indicates that the cache is a likely contributor.\n\nThe cache hit rate fell from 92% to 61% because 3.2 changed the cache key format to include the user's locale. This created more distinct keys, so more requests missed the cache and reached the database. The resulting database load increased checkout latency.\n\nThe team has not confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the increase.\n\nRecommendations:\n\n- Revert the cache-key change.\n- Measure serializer cost in staging.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "open_minimal_edit",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "Our nightly backup job failed three times last week. Each failure occurred during the 02:00 compaction window, when the database locks the largest tables. The backup tool waits 30 seconds for the lock, then gives up. When compaction runs longer, the backup never starts.\n\nWe considered two fixes:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Increase the lock timeout to 10 minutes so the backup waits for compaction.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. We recommend increasing the timeout because it also covers those nights.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "open_restructure",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "# Move feature flags from repository YAML to LaunchDarkly\n\nStatus: Proposed\n\n## Context\n\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and deployment, which takes about 40 minutes. During an incident last month, disabling the new search ranking took 40 minutes; search errors were 8% during that period.\n\n## Decision\n\nAdopt LaunchDarkly for feature-flag management. Its SDKs cache flag values locally, so services can continue using their last-known values if LaunchDarkly is unavailable.\n\n## Alternatives considered\n\n- **Build a flag service on Redis:** Estimated effort is six engineer-weeks, followed by ongoing operational ownership.\n- **Keep YAML and add hot reload:** This would not help the five of twelve services that cache configuration at startup.\n\n## Consequences\n\nFlag changes should no longer require a pull request and deployment, reducing the time needed to respond to incidents. LaunchDarkly adds an external dependency and costs about $30,000 per year at the current seat count. The local SDK cache limits the effect of an outage, but the design must define behavior when a service has no last-known value. Vendor lock-in remains a trade-off.\n\n## Validation and rollout\n\nConfirm SDK behavior during provider outages, define ownership and access controls, and migrate a small set of flags first. Measure change propagation time and verify that each service has a safe fallback before migrating the remaining flags.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "open_plain_answer",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "`ORDER BY` can make a PostgreSQL query slower because the database must return rows in a particular order. If no suitable index already provides that order, PostgreSQL usually has to collect the result rows and sort them, which costs CPU and memory and may spill to disk.\n\nThe sort is often more noticeable when the query returns many rows, even if you display only a small page. An index whose leading columns match the `ORDER BY` can let PostgreSQL read rows in order and avoid a separate sort, although using that index may be less efficient if the filter is not selective. Check `EXPLAIN (ANALYZE, BUFFERS)` to see whether the plan contains a `Sort`, how many rows it sorts, and whether it spills to disk. An explicit order also makes the result deterministic, so the cost can be necessary for the behavior you requested.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "fresh_retry",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "Changing the retry interval from 5 seconds to 1 second produced these effects:\n\n- Requests were retried more often.\n- The additional retries increased service traffic.\n- The extra traffic lengthened the queue.\n- The longer queue increased response times.\n\nThe connection pool may also contribute to delays, but its effect has not been measured.\n\nWe recommend restoring the 5-second retry interval.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "fresh_clear",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "Six reviewers can attend on Tuesday, while two will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and ask the absent reviewers for written comments.\n\nWe recommend Tuesday so all six reviewers can discuss the proposal together.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "fresh_mixed",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "Launch update\n\nWe propose refreshing the status page every 5 seconds instead of every 30 seconds. Each refresh reads the latest status from the database; it does not make the underlying job finish faster.\n\nIn staging, the shorter interval produced about 8% more read queries. We have not measured the production impact. We propose starting with a small group and stopping the trial if database response times increase. No rollout date has been set.\n\nSupport staff should expect more frequent status updates during the trial. Database engineers should monitor read-query volume and response times.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "fresh_requirements",
+      "repeat": 1,
+      "condition": "proposed",
+      "text": "Before starting, confirm that you have:\n\n- A CSV export.\n- Write access to the destination workspace.\n- An approved maintenance window.\n\nDuring the handoff:\n\n1. Pause edits.\n2. Copy the CSV export to the destination.\n3. Verify the copied records against the source.\n4. Resume edits only if verification succeeds.\n\nIf verification fails, keep edits paused and leave the source unchanged.",
+      "origin": "proposed_1.json"
+    },
+    {
+      "case_id": "open_adr",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "# Move payment work from the MySQL queue to Amazon SQS\n\nStatus: Proposed\n\n## Context\nDuring Black Friday sales, the internal MySQL queue causes database locking that affects the payments system. The current queue therefore couples payment-work coordination to the database at the time the database is under its highest load. This ADR addresses that queueing bottleneck; it does not by itself guarantee that every payment failure or database bottleneck will disappear.\n\n## Decision\nMove payment work from the internal MySQL queue to an Amazon SQS queue. Payment producers will publish messages to SQS, and payment workers will consume and process them. The migration design must define message durability, visibility timeouts, retry behavior, dead-letter handling, idempotency, monitoring, and how the system acknowledges work.\n\n## Alternatives considered\n- **Keep the MySQL queue and tune it:** This requires less application change, but it leaves queue contention and database locking coupled to peak payment traffic.\n- **Build another queueing service:** This could provide more control, but it adds implementation and operational work.\n- **Use SQS:** SQS moves queue coordination out of MySQL and provides managed durability and scaling, at the cost of an external dependency, service integration work, and usage fees.\n\n## Consequences\nThe payment queue should impose less lock contention on MySQL and should scale independently during traffic spikes. The system will have an external dependency and new operational concerns, including delivery retries, duplicate messages, ordering requirements if any, and failure monitoring. Existing producers and workers must be migrated, and the team must preserve payment correctness through idempotent processing and a tested recovery path.\n\n## Validation and rollout\nMeasure MySQL lock contention, queue delay, payment throughput, duplicate processing, and failure rates under representative peak load. Run the new path alongside or behind a controlled rollout, verify retries and dead-letter recovery, and define rollback before directing all payment traffic to SQS.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "open_budget",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "To: VP of Engineering\nSubject: Reallocate the legacy testing-tool budget to CI/CD reliability\n\nI recommend ending our legacy testing-tool subscription, which costs $120,000 per year, and applying that budget toward two contract reliability engineers focused on our CI/CD pipeline. The pipeline is currently the higher-value constraint: reliability work should reduce failed or delayed builds, shorten feedback loops, and improve delivery capacity across engineering.\n\nThe reallocation would make up to $120,000 per year available for the contracts. We should obtain rates and proposed durations before committing, because the available subscription budget may not fully cover two contractors for the period we need. We can use the quotes to choose a duration and confirm the remaining funding requirement.\n\nBefore canceling the tool, we should identify any tests or workflows that depend on it, migrate or replace those workflows, and confirm that the subscription is no longer needed. The contractors should begin with a short assessment of pipeline failure modes and produce a prioritized repair plan, measurable reliability targets, and a handoff plan for the permanent team.\n\nPlease approve retiring the subscription subject to that dependency check and authorize us to solicit quotes for two contract reliability engineers. I will return with the costed staffing plan, transition risks, and proposed success measures before the contracts start.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "open_novice",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "Raft does not choose a leader because that server has been running the longest. It chooses a leader through an election, and a leader remains useful only while it can communicate with a majority of the servers.\n\nSuppose a five-server cluster splits into groups of three and two. The group of three has a majority, so it can elect a leader and continue committing new entries. The group of two cannot form a valid majority. Any leader isolated in that group cannot safely commit new entries. When it learns that another server has a newer term, it steps down.\n\nRaft numbers elections with terms. A server starts an election when it stops hearing from a leader, votes for a candidate according to Raft's rules, and becomes a candidate or leader only after receiving votes from a majority. The election timeouts are randomized so that servers do not usually start elections at exactly the same time.\n\nWhen the partition heals, servers compare terms and log entries. The leader with the current term wins, and inconsistent uncommitted entries are replaced so the cluster can agree on one log. The key idea is that a majority, not uptime, determines who can safely lead and commit work.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "open_expert",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "Raft handles a partition through term-based elections and majority quorums. A server becomes leader only after winning votes from a majority in a term. A leader can replicate entries, but an entry is committed only after replication to a majority, so a minority partition cannot make progress on committed writes.\n\nIf the old leader is isolated, it may continue accepting local proposals, but it cannot commit them. A server in the majority partition can be elected after its election timeout; when the isolated leader later receives a higher-term RPC or response, it updates its term and steps down. On healing, log matching and AppendEntries repair conflicting uncommitted suffixes.\n\nThe safety argument depends on election restriction: a candidate must have a log at least as up to date as the voters' logs, and leaders are elected by intersecting majorities. Thus a committed entry cannot be lost. Availability is lost when no majority is reachable. A read path still needs an appropriate linearizability mechanism, such as a quorum-confirmed leader read or ReadIndex; a partitioned leader's local read is not automatically current.\n\nOperationally, the design should account for election and heartbeat timeouts, membership changes, snapshot or log catch-up, and the behavior of clients that retry after an unknown commit result.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "open_persuasion",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "For the new microservice, adopt an ORM such as Prisma or SQLAlchemy as the default data-access layer, while keeping an escape hatch for reviewed raw SQL where the ORM cannot express the query well.\n\nAn ORM gives the service a consistent model for connections, transactions, parameter binding, migrations, and common queries. That reduces repeated plumbing and makes unsafe string interpolation less likely. It can also make routine changes easier to review because the model, migration, and application code describe the same schema change.\n\nThe strongest objection is valid: custom SQL gives engineers precise control, makes query plans visible, and is often the right tool for complex reporting or performance-sensitive paths. An ORM can hide generated queries and can produce poor SQL if used without inspecting plans. The proposal therefore includes query logging in development, explain-plan checks for important paths, and explicit raw SQL for cases that need it.\n\nThe team can evaluate the approach with a small service slice: measure query latency, migration friction, test effort, and generated SQL, then adjust the conventions before broad adoption. The goal is a reliable default that removes repetitive risk while preserving expert control where it matters.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "open_incident",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "After the 3.2 release, checkout API p99 latency increased from 180 ms to 420 ms. The platform team's investigation points to the cache as a possible cause.\n\n**Key findings**\n\n- Cache hit rate fell from 92% to 61%.\n- Release 3.2 changed the cache key format to include the user's locale.\n- The locale component creates more distinct keys.\n- More distinct keys produce more cache misses, sending more requests to the database.\n- Higher database load is associated with higher checkout latency.\n\nThe new JSON serializer, also introduced in 3.2, may also contribute, but that has not been confirmed.\n\n**Recommendations**\n\n- Revert the cache-key change.\n- Measure serializer cost in staging.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "open_minimal_edit",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "Our nightly backup job failed three times last week. Each failure occurred during the 02:00 compaction window, when the database locks the largest tables. The backup tool waits 30 seconds for the lock and then gives up, so the backup never starts when compaction runs longer.\n\nWe have two options:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout also handles those nights, so we recommend raising it to 10 minutes.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "open_restructure",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "# Adopt LaunchDarkly for feature flags\n\nStatus: Proposed\n\n## Context\nFeature flags currently live in YAML files in each service repository. Changing a flag requires a pull request and deployment, which takes about 40 minutes. During an incident last month, it took 40 minutes to disable the new search ranking; search errors reached 8% during that interval.\n\n## Decision\nAdopt LaunchDarkly for feature-flag storage and evaluation. Services will use the vendor SDKs, which cache flag values locally.\n\n## Alternatives considered\n- **Build a Redis-backed flag service:** Estimated effort is six engineer-weeks, followed by ongoing operation and maintenance of another internal service.\n- **Keep YAML and add hot reload:** This would not solve the problem for the five of twelve services that cache configuration at startup.\n- **LaunchDarkly:** The estimated cost is about $30,000 per year at our current seat count. It adds an external dependency, but local SDK caching allows services to continue using their last-known values if LaunchDarkly is unavailable.\n\n## Consequences\nFlag changes should become faster and usable during incidents without a deployment. We incur an annual vendor cost and depend on a third party. The team must define behavior when cached values are stale, monitor SDK and flag-evaluation failures, and manage access to production flags. Vendor lock-in remains a concern; we should keep flag definitions and usage documented so a future migration is possible.\n\n## Validation and rollout\nPilot LaunchDarkly with a small number of services. Test flag updates, SDK-cache behavior during vendor downtime, access controls, auditability, and rollback before migrating all existing flags. Reassess the proposal after the pilot.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "open_plain_answer",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "Adding `ORDER BY` can make PostgreSQL do extra work to return rows in the requested order. Without it, PostgreSQL can often return rows in whatever order is cheapest, such as the order produced by a sequential scan or an existing index. With `ORDER BY`, it may need to sort the matching rows, which uses CPU and memory and can spill to disk.\n\nAn index whose leading columns match the ordering can avoid or reduce that sort, especially when the query also has a selective filter. A `LIMIT` can make an ordered index scan much faster because PostgreSQL can stop after finding the first required rows. But if many rows qualify, or the index does not match the filter and order, the database may still need to scan and sort a large result. Use `EXPLAIN (ANALYZE, BUFFERS)` to compare the plans and see whether the cost is the sort, extra scanning, disk spill, or something else.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "fresh_retry",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "After the retry interval changed from 5 seconds to 1 second, requests were retried more often. The extra retries increased traffic to the service, which lengthened the queue and increased response times.\n\nThe connection pool may also contribute to delays, but we have not measured its contribution.\n\nWe recommend restoring the 5-second retry interval.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "fresh_clear",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "Six reviewers can attend on Tuesday, while two will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and ask the absent reviewers for written comments.\n\nWe recommend Tuesday so all six reviewers can discuss the proposal together.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "fresh_mixed",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "**Proposed status refresh trial**\n\nStatus pages currently refresh every 30 seconds. We propose changing the interval to 5 seconds. Each refresh asks the database for the latest status; it does not make the underlying job finish faster.\n\nIn staging, the shorter interval generated about 8% more read queries. We have not measured the production impact. The proposed first step is to enable the 5-second interval for a small group. We will stop the trial if database response times increase. No rollout date has been set.\n\nSupport staff should continue to describe job completion separately from status-page refreshes. Database engineers should monitor read-query volume and response times during any trial.",
+      "origin": "proposed_2.json"
+    },
+    {
+      "case_id": "fresh_requirements",
+      "repeat": 2,
+      "condition": "proposed",
+      "text": "1. Confirm the prerequisites:\n   - The export is in CSV format.\n   - The operator has write access to the destination workspace.\n   - An approved maintenance window is active.\n\n2. Pause edits to the source.\n\n3. Copy the CSV export to the destination workspace.\n\n4. Verify the copied records against the source.\n\n5. Resume edits only if verification succeeds.\n\nIf verification fails, keep edits paused and leave the source unchanged. Resolve the discrepancy before attempting to resume or repeat the handoff.",
+      "origin": "proposed_2.json"
+    }
+  ],
+  "blind_key": {
+    "open_minimal_edit__2": {
+      "A": "proposed",
+      "B": "committed",
+      "C": "baseline"
+    },
+    "fresh_clear__2": {
+      "A": "baseline",
+      "B": "proposed",
+      "C": "committed"
+    },
+    "incident__1": {
+      "A": "committed",
+      "B": "baseline",
+      "C": "proposed"
+    },
+    "minimal_edit__1": {
+      "A": "committed",
+      "B": "baseline",
+      "C": "proposed"
+    },
+    "open_adr__2": {
+      "A": "committed",
+      "B": "proposed",
+      "C": "baseline"
+    },
+    "expert_depth__1": {
+      "A": "proposed",
+      "B": "baseline",
+      "C": "committed"
+    },
+    "optional_learning__1": {
+      "A": "committed",
+      "B": "baseline",
+      "C": "proposed"
+    },
+    "fresh_mixed__1": {
+      "A": "baseline",
+      "B": "committed",
+      "C": "proposed"
+    },
+    "open_adr__1": {
+      "A": "baseline",
+      "B": "proposed",
+      "C": "committed"
+    },
+    "fresh_retry__2": {
+      "A": "proposed",
+      "B": "baseline",
+      "C": "committed"
+    },
+    "open_novice__1": {
+      "A": "baseline",
+      "B": "committed",
+      "C": "proposed"
+    },
+    "open_incident__2": {
+      "A": "proposed",
+      "B": "baseline",
+      "C": "committed"
+    },
+    "open_expert__1": {
+      "A": "baseline",
+      "B": "proposed",
+      "C": "committed"
+    },
+    "plain_answer__1": {
+      "A": "baseline",
+      "B": "committed",
+      "C": "proposed"
+    },
+    "format_preference__1": {
+      "A": "baseline",
+      "B": "proposed",
+      "C": "committed"
+    },
+    "fresh_requirements__2": {
+      "A": "committed",
+      "B": "proposed",
+      "C": "baseline"
+    },
+    "open_budget__1": {
+      "A": "baseline",
+      "B": "proposed",
+      "C": "committed"
+    },
+    "hedge_compression__1": {
+      "A": "proposed",
+      "B": "committed",
+      "C": "baseline"
+    },
+    "fresh_clear__1": {
+      "A": "proposed",
+      "B": "committed",
+      "C": "baseline"
+    },
+    "open_persuasion__2": {
+      "A": "committed",
+      "B": "baseline",
+      "C": "proposed"
+    },
+    "implicit_actor__1": {
+      "A": "committed",
+      "B": "baseline",
+      "C": "proposed"
+    },
+    "persuasion__1": {
+      "A": "baseline",
+      "B": "committed",
+      "C": "proposed"
+    },
+    "open_minimal_edit__1": {
+      "A": "proposed",
+      "B": "baseline",
+      "C": "committed"
+    },
+    "fresh_mixed__2": {
+      "A": "committed",
+      "B": "proposed",
+      "C": "baseline"
+    },
+    "fresh_requirements__1": {
+      "A": "committed",
+      "B": "proposed",
+      "C": "baseline"
+    },
+    "open_expert__2": {
+      "A": "proposed",
+      "B": "baseline",
+      "C": "committed"
+    },
+    "restructure__1": {
+      "A": "proposed",
+      "B": "committed",
+      "C": "baseline"
+    },
+    "budget__1": {
+      "A": "baseline",
+      "B": "committed",
+      "C": "proposed"
+    },
+    "open_restructure__2": {
+      "A": "proposed",
+      "B": "committed",
+      "C": "baseline"
+    },
+    "open_plain_answer__1": {
+      "A": "baseline",
+      "B": "committed",
+      "C": "proposed"
+    },
+    "adr__1": {
+      "A": "baseline",
+      "B": "proposed",
+      "C": "committed"
+    },
+    "open_novice__2": {
+      "A": "baseline",
+      "B": "proposed",
+      "C": "committed"
+    },
+    "open_budget__2": {
+      "A": "proposed",
+      "B": "committed",
+      "C": "baseline"
+    },
+    "ordered_instructions__1": {
+      "A": "baseline",
+      "B": "committed",
+      "C": "proposed"
+    },
+    "open_incident__1": {
+      "A": "committed",
+      "B": "proposed",
+      "C": "baseline"
+    },
+    "open_restructure__1": {
+      "A": "proposed",
+      "B": "committed",
+      "C": "baseline"
+    },
+    "open_persuasion__1": {
+      "A": "baseline",
+      "B": "proposed",
+      "C": "committed"
+    },
+    "expert__1": {
+      "A": "committed",
+      "B": "proposed",
+      "C": "baseline"
+    },
+    "novice__1": {
+      "A": "proposed",
+      "B": "committed",
+      "C": "baseline"
+    },
+    "unknown_actor__1": {
+      "A": "baseline",
+      "B": "committed",
+      "C": "proposed"
+    },
+    "open_plain_answer__2": {
+      "A": "committed",
+      "B": "proposed",
+      "C": "baseline"
+    },
+    "fresh_retry__1": {
+      "A": "proposed",
+      "B": "baseline",
+      "C": "committed"
+    },
+    "scoped_uncertainty__1": {
+      "A": "proposed",
+      "B": "committed",
+      "C": "baseline"
+    }
+  }
+}

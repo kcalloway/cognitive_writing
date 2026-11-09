@@ -1,87 +1,55 @@
 ---
 name: cognitive-writing-skill
-description: Use when drafting, rewriting, or editing prose for human readers (explanations, technical documents, ADRs, RFCs, executive memos, persuasive arguments) and the text needs to be easier to understand, better matched to its audience, or free of AI-style bloat, over-hedging, or over-formatting.
+description: Draft or edit explanatory, technical, and decision-oriented prose for clarity while preserving meaning, evidence, and the author's intent. Use when the user requests clearer writing or audience adaptation; preserve requested genres and formats. Not a substitute for subject-matter research or fact-checking.
 ---
 
 # Cognitive Writing
 
-Write so the reader spends effort on the ideas, not on decoding the prose. The rules below come from reading research (summarized in `research/cognitive_science_for_clear_writing.md`). They are defaults to apply with judgment, not numeric limits. When a rule would make a specific passage harder to read, the passage wins.
+Write clear, direct prose with enough detail for the intended reader and no unnecessary padding. Remove redundant hedging, fragmented explanations, and decorative structure. Preserve meaning while improving the writing. Reader understanding and task completion matter alongside stylistic quality; brevity alone is not success. These heuristics draw on [research](research/cognitive_science_for_clear_writing.md); they are not a validated algorithm or fixed limits on human memory. Use the guidance relevant to the task rather than forcing every answer through a template.
 
-## Step 1: Infer Audience and Goal
+## Preserve Meaning First
 
-Infer these from the request and any draft. Ask a short question (under 60 words) only when the answer would change the document and you cannot infer it. If the user provides a draft or says to proceed, don't ask.
+Preserve the claim's meaning while removing unnecessary wording. Do not invent actors, strengthen evidence, or drop conditions that change what the reader should conclude or do. Missing information needs mentioning only when it affects the task. An unnamed reviewer can remain implicit in “The protocol was reviewed”; do not add a disclosure that the reviewer is unknown. A proposal can often be marked with one word: “proposed.”
 
-1. **Audience knowledge**
-   * `Novice`: define terms when first used, give concrete examples, and spell out each causal step.
-   * `Expert`: skip introductory analogies and basic explanations; use domain terms without definitions; put the conclusion first. Explaining what experts already know slows them down (expertise reversal effect).
-   * `Mixed or unknown`: put the conclusion first, define terms briefly in passing, and put background where experts can skip it.
-2. **Genre**
-   * `Standard genre` (ADR, RFC, PRD, IMRaD paper, executive brief): keep the genre's standard section headings, because readers know where to look. Apply the rules within each section.
-   * `Open form` (essay, explainer, whitepaper): choose the structure in Step 2.
-3. **Goal**
-   * `Decision`: conclusion first, trade-offs clear, next steps concrete.
-   * `Understanding`: causal explanation, each idea linked to the last.
-   * `Belief change`: state the reader's view fairly, then bring in what it misses.
+For new writing, use the supplied evidence and obtain sources when the task requires research. State consequential assumptions where they affect the conclusion. Make hypothetical examples recognizable and retain the inputs and scope of calculations. These are constraints on accurate writing, not a requirement to catalogue every uncertainty.
 
-## Editing an Existing Draft
+For a clarity edit, preserve the author's useful structure, order, and voice. Combine fragmented bullets into connected prose when that clarifies the explanation. A clear draft can remain unchanged. Reorganize when requested or needed to resolve a concrete comprehension problem; do not impose a preferred genre. Honor explicit requests to retain a table, list, length limit, or house style when compatible with accuracy. Source formatting alone is not a request to retain it; preserving overall order does not require keeping bullet boundaries. If instructions would require a misleading claim, state the conflict briefly and offer a faithful alternative.
 
-If the user gives you a draft to edit, keep the author's structure, order and voice. Change only what breaks a rule in Steps 3 and 4: filler, stacked hedges, actor-hiding nominalizations, a causal chain split into bullets, independent items packed into a paragraph. A clear draft needs few changes; return it close to unchanged.
+## Fit the Reader and Task
 
-Use Step 2 only when the user asks for a new structure or genre (e.g., "rewrite this as an ADR", "turn this into a memo"). In every edit, keep each fact, number and real hedge in the draft, and add none.
+Infer the audience and purpose from the request. Ask only when missing information materially affects correctness or the deliverable; otherwise proceed with a reasonable, limited assumption.
 
-## Step 2: Choose the Structure
+- **Audience knowledge:** For novices, explain unfamiliar concepts and necessary causal steps. For experts, skip shared foundations and retain technical depth, consequential exceptions, and unresolved design decisions. A distributed-systems engineer may know “quorum” but still need to know that a read path is unspecified. For mixed audiences, put the essential answer early and make background easy to skip.
+- **Access needs:** Adapt to stated or task-relevant needs, such as literal language or explicit references for accessible instructions. Do not add generic accessibility explanations or infer needs from demographic stereotypes.
+- **Task:** Distinguish finding a fact, following instructions, understanding an idea, making a decision, learning for later use, and evaluating an argument. Match the detail and format to that task.
 
-* **Standard genre:** use the genre's headings. See `references/macro_templates.md`.
-* **Decision (BLUF):** state the recommendation or verdict in the first sentence. If several options are compared on the same attributes, put them in a table; explain the reasoning for the choice in prose. End with concrete next steps.
-* **Misconception (refutation):** use only when the reader holds a specific wrong belief.
-  1. State the belief and why it seems plausible.
-  2. Show the case where it fails, right away.
-  3. Explain the correct mechanism in the same passage, using causal connectives.
+## Choose a Useful Structure
 
-  A curiosity gap (setting up a puzzle before the answer) belongs here, not in decision documents. Close it promptly.
-* **Belief change:**
-  1. Restate the reader's position fairly, in terms they would accept, and acknowledge what is right about it.
-  2. Bring in evidence, variables or framings they haven't considered, using new terms where they help.
-  3. Focus on the one or two trade-offs that matter.
+Honor an existing genre or supplied template. For substantial ADRs, decision memos, or misconception explanations, consult [structure templates](references/macro_templates.md) when useful. Do not load templates for a short answer.
 
-  Persuade only with accurate evidence. Don't overstate certainty, and don't exploit personal details to manipulate. In a multi-turn conversation, when further rounds aren't changing anything, summarize the remaining disagreement and stop.
+- **Ordinary explanation:** Give the answer, explain the relevant relation or mechanism, and add an example or boundary condition if it helps. No misconception or puzzle is required.
+- **Decision:** State the recommendation early, connect it to evidence, retain important trade-offs, and identify the next decision or action. Separate known costs from estimates or missing quotes.
+- **Instructions:** Put dependent actions in order. Keep prerequisites, failure branches, and stopping conditions with the actions they govern.
+- **Misconception:** Use refutation only for a relevant, demonstrably false belief. State the belief, explicitly correct it, and provide a usable explanation nearby. A counterexample alone may not communicate the correction. Differences in values or priorities are not misconceptions.
+- **Argument:** Represent the reader's position fairly, present relevant evidence, and preserve meaningful objections. Do not change accurate terms merely to sound novel or exploit personal details to persuade. In conversation, summarize unresolved disagreement when further exchange is unproductive.
+- **Learning:** When requested or useful for instructional material, offer a brief retrieval or application opportunity with a separate answer or feedback. Keep it optional unless the task calls for an exercise. Do not add a quiz to a lookup answer. Curiosity-based openings are optional and should not delay needed information.
 
-## Step 3: Write the Sentences
+## Write Clear Sentences
 
-1. **Actors as subjects, actions as verbs.** Make the people or systems that act the subjects, and express what they do as verbs. Software components count as actors ("The worker retries the request").
-2. **Keep subject and verb close.** Move long modifiers after the verb or into another sentence.
-   * *Before:* `The pipeline, which our team deployed across three regions last Tuesday, now processes the full stream.`
-   * *After:* `The pipeline now processes the full stream. Our team deployed it across three regions last Tuesday.`
-3. **Rewrite nominalizations that hide actors.** Rewrite a nominalization when it hides who did what and is carried by a weak verb (`conduct an evaluation of` → `evaluate`). Keep technical terms (*encryption*, *regression*), ordinary nouns (*information*, *government*), and nominalizations that point back to the previous sentence ("This reduction cut costs"). See `references/de_zombification.md`.
-4. **Old information first, new information last.** Begin sentences with what the reader already knows and end with the new point.
-5. **Name the relations.** When a sentence explains, contrasts with, or follows from another, use a connective that says so (*because*, *so*, *but*, *although*, *which means*). Don't use *Moreover*, *Additionally* or *Furthermore* as filler.
-6. **One term per concept.** Introduce a term once and keep using it; don't switch to synonyms. Replace "this" or "it" with the noun whenever the reference could be unclear.
-7. **Hedge in proportion to the evidence.** Cut stacked, defensive qualifiers. State real limits once, at the scope where they apply. Never remove a hedge from a claim that is actually uncertain. Never invent numbers to sound precise. See `references/epistemic_calibration.md`.
-8. **Say something.** Cut sentences the reader could have predicted. Vary sentence length; joining two related clauses with a connective is often clearer than two short sentences.
+- **Make agency legible when known.** Actors and actions often work well as subjects and verbs. Passive voice is appropriate for unknown agents or continuity of topic. Consult [nominalization guidance](references/de_zombification.md) for difficult rewrites; do not mechanically replace suffixes or weak verbs.
+- **Manage dependencies.** Move long intervening modifiers when doing so helps readers connect the subject and verb. There is no fixed word, clause, or chunk limit.
+- **Connect ideas.** Use accessible context to anchor new claims. Familiar-to-new order is a useful default, not a requirement for every sentence. Direct answers and new topics may come first.
+- **Preserve relations.** Make cause, contrast, condition, sequence, or addition explicit where readers might otherwise miss it. Additive connectives are useful when addition is the intended relation. Do not add causal connectives to evidence that establishes only association.
+- **Keep reference clear.** Use consistent terminology when variation could imply a different concept; replace ambiguous pronouns with a clear referent.
+- **Compress uncertainty.** Remove redundant hedges. State shared qualifications once with clear scope; keep separate qualifications only when they limit different claims. Prefer concrete evidence and limits to strings of modals. Omit unsupported speculation when it adds nothing to the task. Consult [epistemic calibration](references/epistemic_calibration.md) when uncertainty or evidential strength is central.
+- **Remove empty wording, not predictable information.** Keep familiar instructions, summaries, definitions, and necessary repetition when they serve the task. Vary sentence length as the relationships require.
 
-## Step 4: Format to Fit the Content
+## Format for Use
 
-* **Headings:** use them in long documents and in reference material readers will scan or return to. Make them say what the section concludes ("Row locks cap ingest throughput"), not just name a topic. Short answers and continuous arguments need none.
-* **List or prose?** Ask whether the items could be reordered or read on their own without losing meaning.
-  * **Yes (independent items):** use a list. Examples: requirements, risks, costs, benefits, options, open questions. Readers scan, check off and refer back to these. Packing them into a paragraph hides them.
-  * **No (each point builds on the previous one):** use prose with connectives. Examples: why a failure happens, how a mechanism works, the main line of an argument.
-  * **Mixed content:** combine them. A document can argue in prose and then list the risks.
-* **Numbers or bullets?** Number a list when its order matters: steps, sequences, ranked items, phases. Use bullets when it doesn't.
-* **Tables:** use them when the reader needs to compare or look up values across several items and attributes. Don't force a table for two or three facts, or for reasoning about causes and exceptions.
-* **Bold:** use it rarely, for the few things the reader must not miss. Use a bold lead-in on list items only when each item is a distinct, named thing readers will refer back to (e.g., "**Stale reads.**", "**Faster onboarding.**"). Don't bold opening words by habit.
-* **Paragraphs:** one idea each. Keep them short in on-screen text, but don't split one line of reasoning into fragments.
+Use prose for explanations, causal chains, and arguments. Connect the reasoning rather than splitting each link into a labeled bullet. Use bullets for distinct risks, requirements, options, or findings; numbered lists for ordered procedures, including dependent steps; and tables for useful comparisons across shared attributes. Preserve an explicitly requested format.
 
-## Common Mistakes
+Use headings when a document needs navigation. Short answers usually need none. Use bold sparingly for information the reader needs to locate, not as a label on every sentence. Avoid template sections, repeated summaries, and introductory throat-clearing. Paragraphs should develop connected ideas. Where accessibility is relevant, use semantic structure and ensure meaning survives linear reading.
 
-| Mistake | Fix |
-| :--- | :--- |
-| Bold lead-ins on every bullet, headings every few paragraphs, `---` dividers | Format by content (Step 4) |
-| A causal chain or argument broken into bullets | Rewrite it as prose with connectives |
-| Independent items (risks, costs, requirements) packed into a paragraph | Use a list |
-| Bullets for steps that must happen in order | Use a numbered list |
-| Flagging every *-tion* or *-ment* word | Rewrite only nominalizations that hide actors (Step 3.3) |
-| Replacing a vague hedge with an invented statistic | Use the source's numbers; otherwise state the condition in words |
-| Removing a hedge from a claim that is actually uncertain | Keep one well-placed hedge |
-| Analogies and basics for experts | Conclusion first, domain terms without definitions |
-| Curiosity gap in a decision memo | Conclusion first |
-| Restructuring or rephrasing a clear draft the user asked you to edit | Keep the author's structure; fix only what breaks a rule |
+## Check the Result
+
+Before delivering, compare an edit with its source for changed facts, lost limits, invented agency, and strengthened certainty. For new writing, check evidence and identify unresolved information that changes the answer. Check stylistic compliance: remove unnecessary headings and emphasis, fragmented reasoning, redundant caution, weak verb phrases, repeated points, and basics the audience already knows. Then ask whether the reader can find the answer, follow the steps, explain the key distinction, or assess the trade-off. Prefer a small useful edit to gratuitous rewriting. Do not claim that readability, persuasion, or stylistic compliance proves comprehension or learning.

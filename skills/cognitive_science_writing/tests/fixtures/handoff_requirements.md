@@ -1,0 +1,1 @@
+Before the handoff, the operator needs an export in CSV format, write access to the destination workspace, and an approved maintenance window. The operator pauses edits, copies the export to the destination, verifies the copied records against the source, and resumes edits only if verification succeeds. If verification fails, keep edits paused and leave the source unchanged.

@@ -1,35 +1,22 @@
 # Epistemic Calibration
 
-Hedge in proportion to the evidence. Cut **defensive filler**, which signals caution without saying anything. Keep **calibrated qualifiers**, which say exactly where a claim holds and where it stops holding. Calibration serves accuracy first. On r/ChangeMyView, persuasive replies also contained more hedges than unsuccessful ones, a correlation consistent with hedges reducing reactance (Tan et al. 2016).
+Express the evidence directly and compress the qualifications. Remove redundant hedges; do not replace them with stronger claims. Shared qualifications belong once where their scope is clear. Separate qualifications are useful only when they limit different claims.
 
-## Defensive Filler (Cut)
+## Keep What Changes the Meaning
 
-* **What it is:** wording that avoids committing to a claim without stating any limit on it.
-* **Markers:** *"It is important to remember that"*, *"under certain conditions it may potentially be observed that"*, *"one could conceivably argue that"*, stacked modals (*"might potentially tend to"*).
-* **Cost:** the reader has to work through qualifiers that carry no information.
+A simulation result is not a production result. An unmeasured outcome is not evidence of no effect. Retain conditions and negation that change what the reader should conclude or do. Mention missing information only when it affects the task; do not list every unknown.
 
-## Calibrated Qualifiers (Keep)
-
-* **What it is:** a qualifier that states a condition, a trade-off or the strength of the evidence.
-* **Markers:** *"Under high write loads, …"*, *"This assumes X; if Y occurs, Z breaks down."*, *"The data fit two explanations."*
-* **Benefit:** the reader learns where the claim applies, and the author's credibility survives counterexamples.
-
-## Rules
-
-1. **State limits once, at the right level.** If a condition applies to a whole section, state it at the start of the section rather than hedging every sentence.
-2. **Never invent numbers.** Replace a vague hedge with a specific condition. Use figures only when they come from the source or the user; otherwise describe the condition in words.
-3. **Never remove a real hedge.** If the evidence is mixed, preliminary or contested, say so once and plainly.
-4. **One modal at most.** Use one modal or a stated likelihood, never a stack ("might potentially").
-5. **Respond to objections fairly.** State the reasonable logic behind the reader's concern before giving the counter-evidence.
+Prefer evidence and concrete limits to speculative possibilities. In new writing, omit unsupported speculation that adds nothing. When editing, preserve a material possibility or limitation, but do not preserve every hedge used to express it. A passive sentence can accurately leave an actor unnamed without announcing that the actor is unknown.
 
 ## Examples
 
-Figures in square brackets are placeholders: fill them only from real data.
-
-| Topic | Defensive filler | Calibrated |
+| Source | Clearer wording | Why |
 | :--- | :--- | :--- |
-| **Reliability** | `It should be carefully noted that, under various operating conditions, our infrastructure could potentially experience intermittent disruptions.` | `Our infrastructure stays available under normal load but drops connections during cross-region failovers.` |
-| **Tool deprecation** | `One might possibly want to consider the potential drawbacks of continuing to utilize Jenkins.` | `Jenkins served our monolith well, but it has no native Kubernetes support, which slows container delivery.` |
-| **Model accuracy** | `It may tentatively be suggested that the classifier demonstrates a tendency toward performance variability.` | `The classifier scores [X]% on the benchmark but drops to [Y]% on noisy production data.` |
-| **Answering a belief** | `While your perspective is certainly valid in many respects, it could perhaps be argued that an alternative view might exist.` | `That intuition holds when memory is cheap, but it breaks down once write contention saturates the CPU.` |
-| **Real uncertainty** | `This will fix the leak.` (overconfident) | `This probably fixes the leak; we haven't reproduced it under production traffic yet.` |
+| `It is important to note that the cause has not yet been confirmed.` | `The cause is unconfirmed.` | Removes filler. |
+| `The investigation may potentially suggest that the cache could contribute.` | `The cache may contribute.` | Compresses uncertainty without upgrading it to “likely.” |
+| `A reduction in errors was observed after deployment.` | `Errors fell after deployment.` | Preserves sequence without adding causation or an unsolicited disclaimer. |
+| `Errors fell after deployment; causation was not established.` | `Errors fell after deployment; the cause is unconfirmed.` | Retains a causal limit explicitly supplied by the source. |
+| `In simulation, median latency fell 12%. Memory use may also fall, but was not measured.` | `In simulation, median latency fell 12%. Memory use was not measured.` | States the evidence and limit directly instead of repeating speculation. |
+| `The change must not be enabled unless rollback has been tested.` | `Do not enable the change until rollback has been tested.` | Preserves the prerequisite. |
+
+For decisions, distinguish observations, recommendations, and consequential open questions concisely. “Proposed” can mark status; a missing contractor quote matters to affordability. Avoid attaching the same caution to the recommendation, rationale, and conclusion.

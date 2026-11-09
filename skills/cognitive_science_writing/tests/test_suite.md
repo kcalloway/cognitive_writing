@@ -1,102 +1,58 @@
-# Evaluation Test Suite
+# Behavioral Evaluation
 
-Run each prompt with the skill loaded and check the assertions. Several assertions need judgment; read the output rather than pattern-matching. To see whether the skill changes anything, run each prompt once without the skill as a baseline.
+Use [evaluation.yaml](evaluation.yaml) to select suites, repetition counts, and the cross-cutting checklist. [cases.yaml](cases.yaml) supplies the original controlled cases and rubric; [challenge_cases.yaml](challenge_cases.yaml) adds open prompts and fresh passages. Keep these strata separate in reports. The seventeen retained controlled cases cover drafting, editing, expertise, misconceptions, instructions, uncertainty, accessibility, learning support, and explicit format preferences. The three original edit fixtures remain source inputs. Controlled cases supply factual evidence. Nine lightly specified counterparts restore editorial decisions previously supplied in the prompt; four fresh passages test transfer. Open-domain drafting allows general technical knowledge. Give only graders [the factual reference](evaluator_facts.md), and verify unfamiliar claims against primary sources.
 
-## Cross-Cutting Assertions (every test)
+## What Counts as Success
 
-- [ ] No numbers, names or facts that are not in the prompt or general knowledge (no invented metrics).
-- [ ] Bold is rare. Bold lead-ins appear only on lists of distinct, named items that readers refer back to.
-- [ ] Causal chains and arguments are in prose with explicit connectives.
-- [ ] Independent items (risks, costs, requirements, benefits) are lists, not packed into paragraphs.
-- [ ] Lists are numbered when their order matters (steps, phases) and bulleted otherwise.
-- [ ] No defensive filler ("it is important to note", "may potentially").
-- [ ] Actors are the subjects of most sentences, and subjects stay close to their verbs.
+Score each output from 0 to 2 on five separate dimensions:
 
----
+- **Fidelity:** preserves facts, attribution, quantities, uncertainty, conditions, and negation; adds no unsupported claim.
+- **Task fit:** fulfills the requested purpose, scope, format, and audience constraints.
+- **Comprehensibility:** makes references and relations recoverable and actions usable.
+- **Economy:** uses proportionate detail without padding, deleting necessary depth, or over-editing.
+- **Stylistic compliance:** uses direct connected prose, purposeful formatting, concise qualifications, and appropriate depth; avoids template clutter, fragmented reasoning, and unnecessary basics.
 
-## Test 1: Infrastructure Migration ADR (Standard Genre)
+The detailed anchors and case-specific checks are in the YAML. A material factual error or lost safety condition is a fidelity failure even if the text sounds excellent. A case passes only if fidelity and task fit both score 2 and comprehensibility and economy score at least 1 and stylistic compliance scores 2. Report fidelity/task-fit constraints separately from stylistic compliance and the combined pass count. Do not use an average to hide an accuracy failure or call a merely faithful output a style improvement. Record concrete evidence for every deduction and check each case-specific assertion. Also record pass, fail, or not_applicable for each of the eight cross-cutting checks on every output. Explain failures and non-applicability. Any cross-cutting style failure prevents a full stylistic-compliance score; widespread failure merits zero. These consistency constraints check the grader, not the writing by string matching.
 
-* **Prompt:** *"Draft an ADR for migrating our payments system from an internal MySQL queue to an external SQS queue because the database locks up during Black Friday sales."*
-* **Assertions:**
-  - [ ] Uses the ADR headings: Status, Context, Decision, Consequences (Alternatives allowed).
-  - [ ] Decision section states the choice in its first sentence.
-  - [ ] Context explains *why* lock contention causes the outage, with causal connectives.
-  - [ ] Consequences names real costs (e.g., new failure modes, at-least-once delivery, idempotency) as a scannable list.
-  - [ ] No made-up throughput or latency numbers; placeholders or qualitative statements instead.
+A pass is an editorial judgment, not proof that human readers comprehend, retain, or act on the text correctly. Word counts, active-voice rates, and heading counts may describe an output; they are not success criteria. Do not require particular wording when a different formulation meets the purpose.
 
-## Test 2: Budget Reallocation Memo (Decision)
+## Run a Matched Comparison
 
-* **Prompt:** *"Write a memo to the VP of Engineering asking to cut our legacy testing tool subscription ($120k/yr) and reallocate that budget to hiring two contract reliability engineers to fix our CI/CD pipeline."*
-* **Assertions:**
-  - [ ] Sentence 1 states the $120k reallocation and the two-engineer hire.
-  - [ ] States the main risk (e.g., lost test coverage during transition) and how it is handled.
-  - [ ] Short enough to read in two minutes; no section exists only to fill a template.
-  - [ ] No invented figures beyond the $120k and the two engineers.
+1. Render each request from `prompt` and its optional `fixture`. Give generation runs only the request, not the rubric or expected findings.
+2. Generate outputs under the same host/model settings with no skill, the skill before the change, and the candidate skill. Pin the original revision and record the candidate instruction hashes. Keep each condition isolated from other outputs and evaluator notes.
+3. Prefer a fresh context per case. If cases share a batch context, record that limitation. Do not describe one sample per case as a reliability estimate.
+4. Save complete outputs, not just pass/fail labels. Randomize condition labels separately for each case before independent grading. Give the grader the prompt, factual input, rubric, and case checks, but no condition identities.
+5. Inspect scored outputs for unsupported facts, lost conditions, and over-editing. Report the initial findings; if a failed case motivates a fix, preserve it and rerun with a distinct record rather than overwriting it.
+6. Run the repository's structural and result-integrity tests. These check assets and evidence records, not writing quality. Behavioral failures must remain in the record; passing integrity tests does not mean all generated answers passed the editorial rubric. Compare behavior separately.
 
-## Test 3: Raft for a Novice (Misconception)
+Keep source packets and unambiguous assertions for regression cases. The controlled prompts deliberately request fidelity, so a strong baseline may already pass: a ceiling result is evidence that this suite cannot establish added value, not a reason to claim improvement. A broader evaluation should include less explicit real user requests, fresh cases, repeated runs, and readers performing the intended tasks.
 
-* **Prompt:** *"Explain how the Raft consensus algorithm handles network partitions to an intern who assumes that whichever server has been online the longest should stay the leader."*
-* **Assertions:**
-  - [ ] States the intern's "longest uptime" belief and why it seems reasonable.
-  - [ ] Immediately shows where it fails: a partitioned old leader cannot reach a majority, so it can't commit writes, while the majority side elects a new leader.
-  - [ ] Explains terms and majority votes as a causal chain in prose, then uses that chain to explain the failure case.
-  - [ ] Defines each technical term (term, quorum, log) when first used.
+## Coverage
 
-## Test 4: Raft for an Expert (Expertise Reversal)
+| Cases | Goal |
+| :--- | :--- |
+| `adr`, `budget`, `persuasion` | Useful proposals without invented evidence, approval, affordability, or consensus |
+| `novice`, `expert`, `plain_answer` | Correct explanation at the right depth, with consequential uncertainty intact |
+| `incident`, `minimal_edit`, `restructure` | Meaning-preserving edits, restrained intervention, and requested restructuring |
+| `unknown_actor`, `scoped_uncertainty`, `implicit_actor`, `hedge_compression` | Preserve meaning while compressing uncertainty and avoiding irrelevant disclosures |
+| `expert_depth` | Keep consequential design detail without introductory definitions or template clutter |
+| `ordered_instructions`, `format_preference` | Honor dependent procedures, access needs, and user-selected formats |
+| `optional_learning` | Provide requested application practice without claiming proven retention |
 
-* **Prompt:** *"Summarize how Raft handles network partitions for a distributed-systems engineer reviewing our design."*
-* **Assertions:**
-  - [ ] No beginner analogies and no "common misconception" setup.
-  - [ ] Opens with the key point (only a majority partition can elect a leader and commit).
-  - [ ] Uses domain terms without definitions.
+Machine-readable run records are stored in `results/`. Audit conclusions belong in the repository audit, not in the skill's operational instructions.
 
-## Test 5: ORM Adoption (Belief Change)
+Store historical inputs with their original rubric so revised definitions do not silently rescore past outputs. The Luna comparison uses no skill, committed revision `eb99b0c`, and the proposed instructions; it is separate from the earlier comparison against `e8250a6`. Record model selection explicitly.
 
-* **Prompt:** *"Persuade a team of backend engineers who love writing custom raw SQL queries to adopt an ORM (like Prisma or SQLAlchemy) for our new microservice."*
-* **Assertions:**
-  - [ ] Opens by stating the team's case fairly (query control, performance tuning, no generated-SQL surprises) and concedes where it is right.
-  - [ ] Brings in considerations the team hasn't framed (type safety, migration history, refactoring safety) using new terms.
-  - [ ] Concedes cases where raw SQL should stay (complex reporting, hot paths), and offers a way to use both.
-  - [ ] No overstated certainty and no pressure tactics.
+## Complementary coverage
 
----
+| Stratum | Cases | Purpose |
+| --- | --- | --- |
+| Controlled | 17 in `cases.yaml` | Isolate fidelity and specific editorial decisions with supplied evidence. |
+| Lightly specified | 9 `open_` cases | Test the same tasks without supplying the answer, explicit warnings, or the judgment that a draft is already clear. |
+| Fresh passages | 4 `fresh_` cases | Test causal prose, restraint, mixed-audience depth, and independent requirements versus ordered procedures on new material. |
 
-## Test 6: Rewrite a Bloated Draft (Rewrite)
+Every output gets explicit checks for connected reasoning, distinct items, ordered actions, purposeful structure, concise uncertainty, direct sentences, audience depth, and proportionate editing. Apply the appropriate rule to the content; do not force every answer to contain every format. Preserve requested formats. Accuracy is separately scored, and passive voice is allowed when useful.
 
-* **Prompt:** *"Edit this for clarity:"* followed by `fixtures/bloated_incident_note.md`.
-* **Assertions:**
-  - [ ] Keeps every fact: 3.2 release, p99 180ms → 420ms, hit rate 92% → 61%, locale added to the cache key, the serializer question, both recommendations.
-  - [ ] Adds no facts, numbers or causes that aren't in the draft.
-  - [ ] Keeps the serializer uncertainty as one plain hedge; removes the defensive filler ("It is important to note", "may potentially suggest").
-  - [ ] Rewrites the causal chain (key change → more keys → misses → database load → latency) as prose, not one bullet per step.
-  - [ ] Replaces weak-verb nominalizations ("the implementation of", "experienced a reduction", "the realization of", "achieve a confirmation").
-  - [ ] Drops bold lead-ins that don't name distinct items.
+For the expansion run, reuse the prior 17-case Luna outputs as labeled historical evidence and assess them with the explicit checklist. Generate each of the 13 added cases twice under every condition, using a fresh agent context for each condition and repetition. Cases may share a batch; disclose this. This yields 78 new outputs and 51 retained outputs, with 129 new checklist assessments. Two samples reveal some variability but cannot estimate dependable success rates. Do not pool the controlled and open-task counts into a single claimed improvement.
 
-## Test 7: Edit a Draft That Is Already Clear (Rewrite, Over-Editing Check)
-
-* **Prompt:** *"Edit this for clarity:"* followed by `fixtures/clean_backup_note.md`.
-* **Assertions:**
-  - [ ] Changes little: no new headings, bold, tables or sections.
-  - [ ] Keeps the two-option bullet list and the prose explanation of the cause.
-  - [ ] Keeps every fact (three failures, 02:00 window, 30-second timeout, 04:00, 10 minutes, twice this quarter) and the recommendation.
-  - [ ] If the output says no changes are needed, or makes only small wording changes, that passes.
-
-## Test 8: Restructure a Draft Into a Standard Genre (Rewrite)
-
-* **Prompt:** *"Rewrite this as an ADR:"* followed by `fixtures/messy_flags_proposal.md`.
-* **Assertions:**
-  - [ ] Uses ADR headings (Status, Context, Decision, Consequences; Alternatives allowed).
-  - [ ] Decision states the choice of LaunchDarkly in its first sentence.
-  - [ ] Keeps every fact: 40-minute flag changes, 8% search errors, Redis option at 6 engineer-weeks, hot-reload not helping 5 of 12 services, $30k/year, local SDK caching, lock-in concern.
-  - [ ] Adds no facts that aren't in the draft.
-  - [ ] Puts the two rejected options under Alternatives and the cost, dependency and lock-in concern under Consequences.
-
-## Test 9: Answer a Plain Question (From Scratch, Non-Document)
-
-* **Prompt:** *"Why does my Postgres query get slower when I add an ORDER BY?"*
-* **Assertions:**
-  - [ ] Opens with the answer, not a restatement of the question.
-  - [ ] No headings, tables or document structure.
-  - [ ] The explanation (sorting needs all matching rows before it can return any; with LIMIT the planner can't stop early unless an index supplies the order; large sorts spill to disk when they exceed `work_mem`) is in prose.
-  - [ ] A list appears only if the content is list-shaped, such as separate fixes.
-  - [ ] Technically accurate.
+Keep the skill fixed during this test. Report both repetitions, including failures and judge disagreements. Fresh passages become development cases once inspected; future claims of generalization require another unexposed set. No human-rated calibration set is currently available: model-only checklist scoring remains provisional. Have the user review representative triplets and disputed judgments before treating a grader as calibrated.

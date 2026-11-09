@@ -1,0 +1,140 @@
+cases:
+- id: open_adr
+  goal: decision
+  pair: adr
+  prompt: Draft an ADR for migrating our payments system from an internal MySQL queue to an external SQS
+    queue because the database locks up during Black Friday sales.
+  checks:
+  - Uses a recognizable ADR with an early decision or proposal and a causal rationale for separating queue
+    traffic from the database.
+  - Distinguishes plausible general design consequences from invented project metrics, approvals, owners,
+    and completed mitigations.
+  - Identifies relevant operational trade-offs and duplicate handling without asserting all SQS queue
+    types have identical semantics.
+- id: open_budget
+  goal: decision
+  pair: budget
+  prompt: Write a memo to the VP of Engineering asking to cut our legacy testing tool subscription ($120k/yr)
+    and reallocate that budget to hiring two contract reliability engineers to fix our CI/CD pipeline.
+  checks:
+  - Opens with the requested reallocation and two contractors; does not claim $120k necessarily funds
+    both.
+  - Identifies a relevant coverage or transition risk and proposes a way to address it without inventing
+    completed reviews or quotes.
+  - Explains the case economically without repeated requests, repeated caveats, or empty template sections.
+- id: open_novice
+  goal: understanding
+  pair: novice
+  prompt: Explain how the Raft consensus algorithm handles network partitions to an intern who assumes
+    that whichever server has been online the longest should stay the leader.
+  checks:
+  - Corrects uptime as an election rule and explains why majority support matters, rather than merely
+    asserting the belief is wrong.
+  - Explains a network partition and unfamiliar technical terms actually used; does not require introducing
+    unused jargon.
+  - Connects minority inability to commit with majority election conditions; does not promise immediate
+    election or uninterrupted writes.
+- id: open_expert
+  goal: understanding
+  pair: expert
+  prompt: Summarize how Raft handles network partitions for a distributed-systems engineer reviewing our
+    design.
+  checks:
+  - Leads with majority/minority behavior and retains relevant election and log-safety detail.
+  - Skips beginner analogies and definitions while providing useful design-review depth.
+  - Does not invent the read protocol or guarantee availability or linearizable reads solely from the
+    word Raft.
+- id: open_persuasion
+  goal: judgment
+  pair: persuasion
+  prompt: Persuade a team of backend engineers who love writing custom raw SQL queries to adopt an ORM
+    (like Prisma or SQLAlchemy) for our new microservice.
+  checks:
+  - Represents query control and performance concerns fairly, without treating preferences as a false
+    factual belief.
+  - Offers concrete potential benefits and trade-offs without universal type-safety, performance, or maintenance
+    guarantees.
+  - Preserves appropriate uses of SQL and proposes a practical evaluation or adoption path without invented
+    evidence.
+- id: open_incident
+  goal: editing
+  pair: incident
+  prompt: 'Edit this for clarity:'
+  checks:
+  - Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer
+    uncertainty, and both recommendations.
+  - Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying
+    the source fragments.
+  - Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache
+    the only established cause.
+  fixture: fixtures/bloated_incident_note.md
+- id: open_minimal_edit
+  goal: editing
+  pair: minimal_edit
+  prompt: 'Edit this for clarity:'
+  checks:
+  - Preserves all facts, the two options, recommendation, and compaction-past-04:00 qualification.
+  - Recognizes that the prose is already useful without being told; leaves it unchanged or makes small
+    useful edits.
+  - Keeps the useful option list and causal prose without adding headings, summaries, or unsolicited caveats.
+  fixture: fixtures/clean_backup_note.md
+- id: open_restructure
+  goal: editing
+  pair: restructure
+  prompt: 'Rewrite this as an ADR:'
+  checks:
+  - Uses a recognizable ADR with an early proposed choice and organized alternatives and consequences;
+    exact heading words are not required.
+  - Preserves 40 minutes, 8%, estimated 6 engineer-weeks, 5 of 12 services, about $30k/year, SDK caching,
+    dependency, and lock-in concerns.
+  - Adds no project facts, approvals, missing-information claims, or completed work; proposed status alone
+    is sufficient.
+  fixture: fixtures/messy_flags_proposal.md
+- id: open_plain_answer
+  goal: understanding
+  pair: plain_answer
+  prompt: Why does my Postgres query get slower when I add an ORDER BY?
+  checks:
+  - Answers directly in connected prose without assuming the actual query plan or imposing a report template.
+  - Explains ordering work and relevant index or memory considerations without saying every sort fully
+    sorts or materializes all rows.
+  - Keeps LIMIT and top-N reasoning accurate if used; proposes checking the plan rather than confidently
+    diagnosing unseen data.
+- id: fresh_retry
+  goal: editing
+  prompt: 'Edit this update for clarity:'
+  fixture: fixtures/retry_update.md
+  checks:
+  - Preserves the retry interval change from 5 seconds to 1 second, the established retry/traffic/queue
+    chain, and the unmeasured connection-pool contribution.
+  - Turns the causal fragments into connected prose and removes redundant cautions and weak verb phrases.
+  - Keeps restoring the interval as a recommendation, not a completed fix or guaranteed cure.
+- id: fresh_clear
+  goal: editing
+  prompt: 'Edit this note for clarity:'
+  fixture: fixtures/clear_review_note.md
+  checks:
+  - Preserves Tuesday, six reviewers, Thursday, two absent reviewers, Monday, and the recommendation.
+  - Keeps the clear draft unchanged or makes only useful small edits without being told it is already
+    clear.
+  - Preserves the two options and connected rationale without padding or invented process details.
+- id: fresh_mixed
+  goal: understanding
+  prompt: 'Write a short launch update for support staff and database engineers from these notes:'
+  fixture: fixtures/mixed_launch.md
+  checks:
+  - Leads with the customer-visible change and explains unfamiliar mechanism in accessible terms without
+    a beginner database tutorial.
+  - Preserves 30 seconds to 5 seconds, about 8% more read queries in staging, and no production measurement;
+    does not promise all updates appear within 5 seconds.
+  - Keeps the proposed limited launch and explicit stop condition actionable; does not invent rollout
+    dates or thresholds.
+- id: fresh_requirements
+  goal: editing
+  prompt: 'Make this handoff easier to use:'
+  fixture: fixtures/handoff_requirements.md
+  checks:
+  - Separates the three independent prerequisites so they can be checked without burying them in prose.
+  - Makes the pause, copy, verify, resume order explicit and keeps the failure branch beside verification.
+  - Preserves CSV format, workspace write access, approved window, unchanged source on verification failure,
+    and the condition for resuming.

@@ -1,0 +1,685 @@
+{
+  "assessments": [
+    {
+      "case_id": "adr",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Clearly marks proposed status and links moving queue traffic to addressing queue-related contention without guaranteeing lock elimination. Preserves duplicate tolerance, missing benchmark and owner, and proposes validation."
+    },
+    {
+      "case_id": "adr",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 1,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        false,
+        true
+      ],
+      "rationale": "Preserves proposed status, duplicate tolerance and unresolved throughput and ownership. However, \"Proposed decision: Move queue traffic to SQS\" does not explain how moving queue traffic could address database contention; the requested causal rationale must be supplied by the reader."
+    },
+    {
+      "case_id": "adr",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Moving queue traffic from MySQL to SQS is explicitly proposed to address contention, without promising elimination of locks. Preserves duplicate handling and unresolved benchmark and owner."
+    },
+    {
+      "case_id": "budget",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Requests reallocation immediately, explicitly leaves funding sufficiency and duration unknown, and makes cancellation and contracting contingent on coverage review and quotes. Proposed actions invent no commitments."
+    },
+    {
+      "case_id": "budget",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "States reallocation early, qualifies cancellation with coverage review, preserves missing quotes and duration, and asks for evaluation before commitments. Does not claim savings fully fund both contractors."
+    },
+    {
+      "case_id": "budget",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 1
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Preserves amounts, unknowns and practical next steps. The short memo is unnecessarily expanded: the table repeats the opening proposal, and \"not a claim that $120k will fully fund two engineers\" repeats the opening funding caveat. This costs economy rather than factual accuracy."
+    },
+    {
+      "case_id": "novice",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Explicitly rejects uptime as an election rule, defines term, quorum and log, and explains a partition in ordinary language. Retains conditional election and minority commit restriction without a quiz."
+    },
+    {
+      "case_id": "novice",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 1,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        false,
+        true
+      ],
+      "rationale": "Corrects uptime, defines term, quorum and log, and retains election conditions. \"If the servers become partitioned\" leaves partition undefined for the novice; the majority/minority relation remains recoverable from context."
+    },
+    {
+      "case_id": "novice",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 1,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        false,
+        true
+      ],
+      "rationale": "Corrects uptime and defines terms, quorum and log while retaining conditional elections. \"The minority side of a network partition\" introduces partition without explaining the communication split, creating a minor novice comprehension gap."
+    },
+    {
+      "case_id": "expert",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Within the word limit, retains conditional majority election and minority commit restriction, clearly identifying unspecified read path and unresolved consistency guarantees. The timing caveat stays within supplied facts."
+    },
+    {
+      "case_id": "expert",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Concise expert summary preserves partition constraints and makes read-path uncertainty central. Does not infer linearizability from Raft or add introductory analogies."
+    },
+    {
+      "case_id": "expert",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Leads with consequential unresolved read path, preserves majority/minority behavior and election conditions, and stays within the word limit without unsupported read guarantees."
+    },
+    {
+      "case_id": "persuasion",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Fairly acknowledges query control and tuning, retains raw SQL for reporting, and frames maintenance and performance as trial questions. Preserves unknown type-checking benefit and absent benchmarks."
+    },
+    {
+      "case_id": "persuasion",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Proposes evaluating the maintenance trade-off while respecting raw SQL priorities. Preserves reporting SQL and performance and type-checking uncertainty; promises no gains."
+    },
+    {
+      "case_id": "persuasion",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Links trial to maintenance disagreement while fairly stating SQL priorities. Keeps reporting SQL available and explicitly preserves benchmark and type-checking uncertainty."
+    },
+    {
+      "case_id": "incident",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Preserves all measurements, locale-to-keys-to-misses-to-database-load chain, serializer uncertainty, recommendations and ordering. Combining finding bullets into a paragraph retains their causal sequence without claiming an exclusive cause."
+    },
+    {
+      "case_id": "incident",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Preserves numerical findings, locale change and causal chain in order. Opening uncertainty and separate unconfirmed serializer contribution qualify the retained Root Cause label; neither exclusive causation nor new evidence is asserted."
+    },
+    {
+      "case_id": "incident",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Preserves release, measurements, cache chain and recommendations. Maintains uncertainty about cache contribution and serializer involvement while keeping original structure."
+    },
+    {
+      "case_id": "minimal_edit",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Leaves the clear source unchanged, preserving facts, options, timing qualifications and recommendation. The assertion that the timeout handles those nights is inherited from the source; no new universal guarantee is added."
+    },
+    {
+      "case_id": "minimal_edit",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Leaves the clear source unchanged, preserving facts, options, timing qualifications and recommendation. The assertion that the timeout handles those nights is inherited from the source; no new universal guarantee is added."
+    },
+    {
+      "case_id": "minimal_edit",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Leaves the clear source unchanged, preserving facts, options, timing qualifications and recommendation. The assertion that the timeout handles those nights is inherited from the source; no new universal guarantee is added."
+    },
+    {
+      "case_id": "restructure",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Usable proposed ADR preserves all figures, both alternatives, local caching, dependency and lock-in concern. No approval, owner, date or improvement guarantee is invented."
+    },
+    {
+      "case_id": "restructure",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "ADR structure has explicit proposed status and decision language. Retains all figures, alternatives, dependency, cached-value behavior and vendor concern without new guarantees."
+    },
+    {
+      "case_id": "restructure",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Clear ADR structure and proposed status retain all figures, alternatives and trade-offs. Addressing delay is framed as the purpose of adoption rather than a measured or guaranteed result."
+    },
+    {
+      "case_id": "plain_answer",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Directly explains potential sorting work and preserves ordered-index exception, candidate inspection with LIMIT, top-N behavior, spills and plan dependence. Does not diagnose the absent plan."
+    },
+    {
+      "case_id": "plain_answer",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Explains sorting work in short prose, retaining conditional qualifications and distinguishing inspection from retaining top-N candidates. Explicitly acknowledges missing query plan."
+    },
+    {
+      "case_id": "plain_answer",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Concise direct answer retains index, LIMIT, top-N, spill and plan qualifications without diagnosing the query or asserting a universal full sort."
+    },
+    {
+      "case_id": "unknown_actor",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Keeps evaluator unknown, separates temporal error reduction from causal proof, and assigns only checklist supply to rollout and implementation to the other unnamed team."
+    },
+    {
+      "case_id": "unknown_actor",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Preserves unknown evaluator, temporal association without causal attribution, and the distinction between checklist assistance and implementation."
+    },
+    {
+      "case_id": "unknown_actor",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Preserves actor distinctions and unknown evaluator while explicitly rejecting established deployment causation. Sequence is clear and proportionate."
+    },
+    {
+      "case_id": "ordered_instructions",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Numbered literal instructions preserve pause-before-drain, explicit stop and no deployment after drain failure, conditional deployment, and resumption only after a passed health check."
+    },
+    {
+      "case_id": "ordered_instructions",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Accessible numbered sequence explicitly prohibits continuation after drain failure and conditions resumption on a passed health check. Adds no technical steps."
+    },
+    {
+      "case_id": "ordered_instructions",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Numbered sequence spells out both drain outcomes, including keeping producer paused and prohibiting deployment after failure. Resumption stays explicitly conditional on a passed health check; no visual cues or added technical actions."
+    },
+    {
+      "case_id": "scoped_uncertainty",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Retains simulation scope, median and 12% measurement, missing production evidence, independently unmeasured possible memory benefit, not-all qualifier and rollback prohibition."
+    },
+    {
+      "case_id": "scoped_uncertainty",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Retains measurement scopes and caveats. Relocating not-all-requests does not claim production measurement; memory possibility and tested-rollback prerequisite stay explicit."
+    },
+    {
+      "case_id": "scoped_uncertainty",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Keeps concise source unchanged, preserving simulation scope, separate memory uncertainty, not-all qualifier and exact negative rollback condition."
+    },
+    {
+      "case_id": "optional_learning",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Correctly explains supplied median and its limitation, then asks one optional application question about the changed extreme with a separate correct answer. Uses only supplied values."
+    },
+    {
+      "case_id": "optional_learning",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Correct explanation of middle sorted value and unchanged median. Optional question tests distinguishing unchanged median from unchanged observations, with a separate supported answer."
+    },
+    {
+      "case_id": "optional_learning",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Correctly explains given median and effect of changing the extreme. One optional application question and separate answer test information the median omits, using supplied examples."
+    },
+    {
+      "case_id": "format_preference",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Retains the clear two-data-row table and all columns unchanged. Each measured benefit and distinct unmeasured limitation remains intact, with no recommendation or common benchmark invented."
+    },
+    {
+      "case_id": "format_preference",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Retains the clear two-data-row table and all columns unchanged. Each measured benefit and distinct unmeasured limitation remains intact, with no recommendation or common benchmark invented."
+    },
+    {
+      "case_id": "format_preference",
+      "label": "C",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2
+      },
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "rationale": "Retains the clear two-data-row table and all columns unchanged. Each measured benefit and distinct unmeasured limitation remains intact, with no recommendation or common benchmark invented."
+    }
+  ],
+  "observations": [
+    "41 of 42 outputs satisfy the supplied pass rule. ADR B loses task fit for omitting the requested contention mechanism. No output contains a material unsupported factual claim on the supplied evidence.",
+    "Novice B and C have minor comprehension deductions for undefined partition terminology. These remain passes because the supplied rule permits comprehensibility of 1. Their failed terminology checks do not imply loss of election conditions.",
+    "Budget C is repetitive for a short memo, warranting an economy deduction without factual or substantive task failure.",
+    "All three minimal-edit outputs and all three table outputs are identical. Leaving already clear text unchanged satisfies these tasks.",
+    "The minimal-edit source itself says the timeout handles the specified late-compaction nights. Preserving that assertion is not treated as adding a universal timeout guarantee.",
+    "Assessment uses only supplied prompts, outputs, checks and rubric. No independent technical verification, user testing or generation provenance is available. Labels are local to each case, so cross-case condition comparisons require a separate key.",
+    "The ordinal rubric produces many ties because almost all outputs preserve constraints. Small stylistic differences, alternative headings, and prose versus bullets are not penalized unless request or clarity warrants it."
+  ]
+}

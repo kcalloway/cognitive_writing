@@ -1,50 +1,29 @@
-# Nominalizations and Agent-Action Rewrites
+# Nominalizations and Agency
 
-A nominalization is a noun made from a verb or adjective (*implement → implementation*). It is a problem when it hides **who did what** and needs a **weak verb** to carry it. In that case, rewrite it with a real actor as subject and a real verb.
+A nominalization expresses an action or property as a noun (*evaluate → evaluation*). Rewrite it when doing so clarifies the event without changing who did what or how strongly the evidence supports the claim. The presence of a suffix or a light verb is a prompt to inspect the sentence, not proof that it needs editing.
 
-## When to Rewrite
-
-Rewrite when **both** are true:
-
-1. The noun names an action, and the actor is missing or buried in a prepositional phrase.
-2. A weak verb carries the sentence: *conduct, perform, make, carry out, provide, give, achieve, effectuate, facilitate, result in, lead to, serve as, occur*.
+## Preserve the Event
 
 *Before:* `An evaluation of the vendors was conducted by procurement.`
 *After:* `Procurement evaluated the vendors.`
 
-## When to Keep
+*Before:* `An evaluation of the vendors was conducted. The evaluator is unknown.`
+*After:* `The vendors were evaluated. The evaluator is unknown.`
 
-* **Technical terms:** *encryption, replication, regression, inflation, photosynthesis, analysis* (as a named activity). For a reader who knows them, they are single, compact concepts.
-* **Ordinary nouns:** *information, government, nation, mechanism, attention, ability, environment, requirement*. These are not hidden actions.
-* **References back to the previous sentence:** "Latency rose 40%. **This increase** triggered the alert." The nominalization gives the next sentence a familiar starting point.
-* **Unknown or unimportant actors:** "The migration finished overnight" is fine if who ran it doesn't matter.
+Do not guess that procurement performed the second evaluation. Active voice is not a reason to invent an actor. Keep the passive when the thing acted on is the topic or the agent is unknown or irrelevant.
 
-## Conversion Dictionary
+## Candidate Rewrites
 
-| Weak-verb construction | Rewrite |
-| :--- | :--- |
-| `conduct an investigation into` | `investigate` |
-| `facilitate the implementation of` | `implement` |
-| `perform an evaluation of` | `evaluate` / `assess` |
-| `reach an agreement on` | `agree` |
-| `make an assumption that` | `assume` |
-| `effectuate an optimization of` | `optimize` |
-| `provide a description of` | `describe` |
-| `is indicative of` | `indicates` / `shows` |
-| `serve as an explanation for` | `explains` |
-| `result in a reduction of` | `reduces` |
-| `carry out the verification of` | `verify` |
-| `give consideration to` | `consider` |
-| `undertake a migration of` | `migrate` |
-| `achieve the stabilization of` | `stabilize` |
-| `cause a disruption to` | `disrupt` |
-| `perform an analysis of` | `analyze` |
-| `execute the configuration of` | `configure` |
+| Construction | Candidate | Meaning to preserve |
+| :--- | :--- | :--- |
+| `conduct an investigation into` | `investigate` | Keep the investigator if known. |
+| `facilitate the implementation of` | `help implement` / `make implementation easier` | Facilitating is not implementing; retain the stated form of help. |
+| `perform an evaluation of` | `evaluate` | Keep the evaluator and scope. |
+| `reach an agreement on` | `agree on` | Keep the parties and conditions. |
+| `make an assumption that` | `assume that` | An assumption does not become a fact. |
+| `provide a description of` | `describe` | Preserve what was described, rather than implying it occurred. |
+| `is indicative of` | `indicates` / `suggests` | Do not automatically strengthen suggestive evidence to proof. |
+| `result in a reduction of` | `reduce` | Both assert causation; neither is justified by temporal order alone. |
+| `carry out the verification of` | `verify` | Preserve whether verification was attempted or completed. |
 
-## System Components as Actors
-
-Software services, daemons, caches and pipelines are valid subjects.
-
-* `Transactions are processed by the worker thread.` → `The worker thread processes transactions.`
-
-Keep the passive when the thing acted on is the topic and the actor is irrelevant or already known: "The request is retried three times, then dropped."
+These are context-sensitive alternatives, not a replacement dictionary. Retain technical terms, ordinary nouns, and references such as “This reduction” when they help readers track an idea. A familiar technical label does not make all reasoning about its referent effortless.

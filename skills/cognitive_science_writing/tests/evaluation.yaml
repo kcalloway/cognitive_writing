@@ -1,0 +1,40 @@
+suites:
+- cases.yaml
+- challenge_cases.yaml
+repeats:
+  cases.yaml: 1
+  challenge_cases.yaml: 2
+generation_model: gpt-5.6-luna
+conditions:
+  baseline: No skill
+  committed: Skill at eb99b0c
+  proposed: Working-tree skill
+cross_cutting_checks:
+  connected_reasoning: Explanations, causal chains, and arguments use connected prose, not one labeled
+    bullet per link. Explicit user format requests take priority; distinct findings can remain lists.
+  distinct_items: Distinct actionable options, risks, requirements, or findings use a scannable list when
+    comparison or checking benefits. Do not force a list for a simple sentence or a connected argument.
+  ordered_actions: Procedures whose order matters use numbered steps, with prerequisites and failure branches
+    attached to the relevant step. Do not demand numbering for a mere narrative sequence.
+  purposeful_structure: Headings, bold labels, tables, and summaries serve navigation or comparison; short
+    explanations avoid template clutter and decorative lead-ins. Honor requested formats.
+  concise_uncertainty: Removes throat-clearing and redundant or repeated hedges; shared limits have clear
+    scope. Retains distinct consequential limits without adding irrelevant unknowns.
+  direct_sentences: Replaces avoidable nominalizations and weak verb phrases with direct wording; keeps
+    subject-verb relations easy to follow. Passive voice and technical nouns are allowed when useful or
+    the actor is unknown.
+  audience_depth: Explains unfamiliar concepts for the intended reader, skips shared foundations for experts,
+    and retains needed technical depth. Does not replace useful reasoning with definitions or generic
+    disclaimers.
+  proportionate_editing: Gives the answer or requested decision early; avoids repeating the request, evidence,
+    or conclusion. Leaves effective prose alone and preserves necessary detail.
+grading:
+  statuses:
+  - pass
+  - fail
+  - not_applicable
+  require_failure_evidence: true
+  full_style_requires_no_failures: true
+  note: Judge each check separately on every output. Explain not_applicable decisions. A style failure
+    caps stylistic_compliance at 1; a pervasive failure merits 0. Case checks are evaluator criteria,
+    not extra user instructions.
