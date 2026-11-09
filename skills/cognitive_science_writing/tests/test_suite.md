@@ -5,7 +5,7 @@ Run each prompt with the skill loaded and check the assertions. Several assertio
 ## Cross-Cutting Assertions (every test)
 
 - [ ] No numbers, names or facts that are not in the prompt or general knowledge (no invented metrics).
-- [ ] Bold is rare. Bullets do not all start with bold lead-ins.
+- [ ] Bold is rare. Bold lead-ins appear only on lists of distinct, named items that readers refer back to.
 - [ ] Causal chains and arguments are in prose with explicit connectives.
 - [ ] Independent items (risks, costs, requirements, benefits) are lists, not packed into paragraphs.
 - [ ] Lists are numbered when their order matters (steps, phases) and bulleted otherwise.

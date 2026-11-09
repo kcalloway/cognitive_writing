@@ -23,6 +23,12 @@ Infer these from the request and any draft. Ask a short question (under 60 words
    * `Understanding`: causal explanation, each idea linked to the last.
    * `Belief change`: state the reader's view fairly, then bring in what it misses.
 
+## Editing an Existing Draft
+
+If the user gives you a draft to edit, keep the author's structure, order and voice. Change only what breaks a rule in Steps 3 and 4: filler, stacked hedges, actor-hiding nominalizations, a causal chain split into bullets, independent items packed into a paragraph. A clear draft needs few changes; return it close to unchanged.
+
+Use Step 2 only when the user asks for a new structure or genre (e.g., "rewrite this as an ADR", "turn this into a memo"). In every edit, keep each fact, number and real hedge in the draft, and add none.
+
 ## Step 2: Choose the Structure
 
 * **Standard genre:** use the genre's headings. See `references/macro_templates.md`.
@@ -78,3 +84,4 @@ Infer these from the request and any draft. Ask a short question (under 60 words
 | Removing a hedge from a claim that is actually uncertain | Keep one well-placed hedge |
 | Analogies and basics for experts | Conclusion first, domain terms without definitions |
 | Curiosity gap in a decision memo | Conclusion first |
+| Restructuring or rephrasing a clear draft the user asked you to edit | Keep the author's structure; fix only what breaks a rule |
