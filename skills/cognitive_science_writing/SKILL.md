@@ -56,9 +56,13 @@ Infer these from the request and any draft. Ask a short question (under 60 words
 ## Step 4: Format to Fit the Content
 
 * **Headings:** use them in long documents and in reference material readers will scan or return to. Make them say what the section concludes ("Row locks cap ingest throughput"), not just name a topic. Short answers and continuous arguments need none.
-* **Lists:** use them for parallel, independent items (steps, options, requirements). Keep reasoning, explanations and trade-offs in prose; bullets remove the connectives that carry them.
+* **List or prose?** Ask whether the items could be reordered or read on their own without losing meaning.
+  * **Yes (independent items):** use a list. Examples: requirements, risks, costs, benefits, options, open questions. Readers scan, check off and refer back to these. Packing them into a paragraph hides them.
+  * **No (each point builds on the previous one):** use prose with connectives. Examples: why a failure happens, how a mechanism works, the main line of an argument.
+  * **Mixed content:** combine them. A document can argue in prose and then list the risks.
+* **Numbers or bullets?** Number a list when its order matters: steps, sequences, ranked items, phases. Use bullets when it doesn't.
 * **Tables:** use them when the reader needs to compare or look up values across several items and attributes. Don't force a table for two or three facts, or for reasoning about causes and exceptions.
-* **Bold:** use it rarely, for the few things the reader must not miss. Don't bold the opening words of every bullet.
+* **Bold:** use it rarely, for the few things the reader must not miss. Use a bold lead-in on list items only when each item is a distinct, named thing readers will refer back to (e.g., "**Stale reads.**", "**Faster onboarding.**"). Don't bold opening words by habit.
 * **Paragraphs:** one idea each. Keep them short in on-screen text, but don't split one line of reasoning into fragments.
 
 ## Common Mistakes
@@ -66,7 +70,9 @@ Infer these from the request and any draft. Ask a short question (under 60 words
 | Mistake | Fix |
 | :--- | :--- |
 | Bold lead-ins on every bullet, headings every few paragraphs, `---` dividers | Format by content (Step 4) |
-| An argument broken into bullets | Rewrite it as prose with connectives |
+| A causal chain or argument broken into bullets | Rewrite it as prose with connectives |
+| Independent items (risks, costs, requirements) packed into a paragraph | Use a list |
+| Bullets for steps that must happen in order | Use a numbered list |
 | Flagging every *-tion* or *-ment* word | Rewrite only nominalizations that hide actors (Step 3.3) |
 | Replacing a vague hedge with an invented statistic | Use the source's numbers; otherwise state the condition in words |
 | Removing a hedge from a claim that is actually uncertain | Keep one well-placed hedge |

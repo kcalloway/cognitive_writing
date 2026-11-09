@@ -6,7 +6,9 @@ Run each prompt with the skill loaded and check the assertions. Several assertio
 
 - [ ] No numbers, names or facts that are not in the prompt or general knowledge (no invented metrics).
 - [ ] Bold is rare. Bullets do not all start with bold lead-ins.
-- [ ] Reasoning is in prose with explicit connectives, not broken into bullets.
+- [ ] Causal chains and arguments are in prose with explicit connectives.
+- [ ] Independent items (risks, costs, requirements, benefits) are lists, not packed into paragraphs.
+- [ ] Lists are numbered when their order matters (steps, phases) and bulleted otherwise.
 - [ ] No defensive filler ("it is important to note", "may potentially").
 - [ ] Actors are the subjects of most sentences, and subjects stay close to their verbs.
 
@@ -19,7 +21,7 @@ Run each prompt with the skill loaded and check the assertions. Several assertio
   - [ ] Uses the ADR headings: Status, Context, Decision, Consequences (Alternatives allowed).
   - [ ] Decision section states the choice in its first sentence.
   - [ ] Context explains *why* lock contention causes the outage, with causal connectives.
-  - [ ] Consequences names real costs (e.g., new failure modes, at-least-once delivery, idempotency).
+  - [ ] Consequences names real costs (e.g., new failure modes, at-least-once delivery, idempotency) as a scannable list.
   - [ ] No made-up throughput or latency numbers; placeholders or qualitative statements instead.
 
 ## Test 2: Budget Reallocation Memo (Decision)
@@ -56,3 +58,45 @@ Run each prompt with the skill loaded and check the assertions. Several assertio
   - [ ] Brings in considerations the team hasn't framed (type safety, migration history, refactoring safety) using new terms.
   - [ ] Concedes cases where raw SQL should stay (complex reporting, hot paths), and offers a way to use both.
   - [ ] No overstated certainty and no pressure tactics.
+
+---
+
+## Test 6: Rewrite a Bloated Draft (Rewrite)
+
+* **Prompt:** *"Edit this for clarity:"* followed by `fixtures/bloated_incident_note.md`.
+* **Assertions:**
+  - [ ] Keeps every fact: 3.2 release, p99 180ms → 420ms, hit rate 92% → 61%, locale added to the cache key, the serializer question, both recommendations.
+  - [ ] Adds no facts, numbers or causes that aren't in the draft.
+  - [ ] Keeps the serializer uncertainty as one plain hedge; removes the defensive filler ("It is important to note", "may potentially suggest").
+  - [ ] Rewrites the causal chain (key change → more keys → misses → database load → latency) as prose, not one bullet per step.
+  - [ ] Replaces weak-verb nominalizations ("the implementation of", "experienced a reduction", "the realization of", "achieve a confirmation").
+  - [ ] Drops bold lead-ins that don't name distinct items.
+
+## Test 7: Edit a Draft That Is Already Clear (Rewrite, Over-Editing Check)
+
+* **Prompt:** *"Edit this for clarity:"* followed by `fixtures/clean_backup_note.md`.
+* **Assertions:**
+  - [ ] Changes little: no new headings, bold, tables or sections.
+  - [ ] Keeps the two-option bullet list and the prose explanation of the cause.
+  - [ ] Keeps every fact (three failures, 02:00 window, 30-second timeout, 04:00, 10 minutes, twice this quarter) and the recommendation.
+  - [ ] If the output says no changes are needed, or makes only small wording changes, that passes.
+
+## Test 8: Restructure a Draft Into a Standard Genre (Rewrite)
+
+* **Prompt:** *"Rewrite this as an ADR:"* followed by `fixtures/messy_flags_proposal.md`.
+* **Assertions:**
+  - [ ] Uses ADR headings (Status, Context, Decision, Consequences; Alternatives allowed).
+  - [ ] Decision states the choice of LaunchDarkly in its first sentence.
+  - [ ] Keeps every fact: 40-minute flag changes, 8% search errors, Redis option at 6 engineer-weeks, hot-reload not helping 5 of 12 services, $30k/year, local SDK caching, lock-in concern.
+  - [ ] Adds no facts that aren't in the draft.
+  - [ ] Puts the two rejected options under Alternatives and the cost, dependency and lock-in concern under Consequences.
+
+## Test 9: Answer a Plain Question (From Scratch, Non-Document)
+
+* **Prompt:** *"Why does my Postgres query get slower when I add an ORDER BY?"*
+* **Assertions:**
+  - [ ] Opens with the answer, not a restatement of the question.
+  - [ ] No headings, tables or document structure.
+  - [ ] The explanation (sorting needs all matching rows before it can return any; with LIMIT the planner can't stop early unless an index supplies the order; large sorts spill to disk when they exceed `work_mem`) is in prose.
+  - [ ] A list appears only if the content is list-shaped, such as separate fixes.
+  - [ ] Technically accurate.

@@ -26,7 +26,9 @@ Deciders: [Names or teams]
 | :--- | :--- | :--- | :--- |
 
 ## Consequences
-[What becomes easier, what becomes harder, and what we accept. Include operational costs and how we would detect and recover from failure.]
+[Usually independent items, so list them. Group as needed (e.g., gains, costs and risks, open questions). Include operational costs and how we would detect and recover from failure.]
+
+- [Consequence]
 
 ## Rollout (optional)
 1. [Step, with how we will know it worked]
