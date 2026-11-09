@@ -1,109 +1,71 @@
-# Canonical Macro Templates
+# Structure Templates
 
-## Template 1: Technical Architecture Decision Record (ADR)
-*Use for: Engineering proposals, infrastructure shifts, system refactors (Honors Jakob's Law).*
+These are starting shapes, not forms to fill. Include only the items the content actually has: two failure modes means two, not three. Use prose wherever the content is reasoning.
+
+## Template 1: Architecture Decision Record (ADR)
+
+*Use for engineering decisions. The headings follow Michael Nygard's ADR format plus the widely used Alternatives section. Keep them as-is; readers and tools expect them.*
 
 ```markdown
-# ADR [Number]: [Action Verb + Short System Scope]
+# ADR [Number]: [Decision in a few words, verb first]
 
-* **Status:** [Proposed | Accepted | Deprecated]
-* **Deciders:** [Key Decision-Makers / Teams]
-* **Date:** [YYYY-MM-DD]
+Status: [Proposed | Accepted | Superseded by ADR-N]
+Date: [YYYY-MM-DD]
+Deciders: [Names or teams]
 
----
+## Context
+[The situation and the problem in a short paragraph or two. Name the forces involved: what is breaking, why now, what constrains the choice. Use prose; these forces usually depend on each other.]
 
-### 1. Context & Problem Statement
-[Paragraph 1: State the business context and the immediate scaling or operational wall in 3-4 lines.]
+## Decision
+[First sentence: what we will do. Then explain how it solves the problem in the Context, with explicit causal links ("because", "so").]
 
-* **[Failure Mode 1]:** [2-sentence explanation of root cause and systemic impact.]
-* **[Failure Mode 2]:** [2-sentence explanation of root cause and systemic impact.]
-* **[Failure Mode 3]:** [2-sentence explanation of root cause and systemic impact.]
+## Alternatives Considered
+[A table only if several options are compared on the same attributes; otherwise a short paragraph per option and why it was not chosen.]
 
----
-
-### 2. Decision Outcome
-[State the chosen solution in sentence 1. Explain the architectural mechanism in 2-3 short sentences.]
-
-* **[Direct Benefit 1]:** [Why this resolves Failure Mode 1.]
-* **[Direct Benefit 2]:** [Why this resolves Failure Mode 2.]
-* **[Key Trade-off]:** [The primary operational cost accepted with this decision.]
-
----
-
-### 3. Evaluation of Alternatives
-
-| Architectural Option | Throughput / Latency | Implementation Cost | Primary Operational Risk |
+| Option | [Attribute that mattered] | [Attribute that mattered] | Why not chosen |
 | :--- | :--- | :--- | :--- |
-| **Option A (Baseline)** | ... | ... | ... |
-| **Option B (Alternative)**| ... | ... | ... |
-| **Option C (Selected)**   | ... | ... | ... |
 
----
+## Consequences
+[What becomes easier, what becomes harder, and what we accept. Include operational costs and how we would detect and recover from failure.]
 
-### 4. Rollout & Migration Sequence
-1. **Phase 1 — [Name]:** [Action step with explicit validation metric.]
-2. **Phase 2 — [Name]:** [Action step with explicit validation metric.]
-3. **Phase 3 — [Name]:** [Action step with explicit validation metric.]
-
----
-
-### 5. Consequences & Operational Risks
-* **[Operational Burden]:** [Concrete impact on maintenance, telemetry, or staffing.]
-* **[Failure Mitigation]:** [Concrete recovery protocol if the system fails in production.]
+## Rollout (optional)
+1. [Step, with how we will know it worked]
 ```
-
----
 
 ## Template 2: Executive Decision Memo (BLUF)
-*Use for: Leadership proposals, budget approvals, strategic trade-offs.*
+
+*Use for budget requests, approvals and strategic trade-offs.*
 
 ```markdown
-# [Action-Oriented Proposal Title]
+# [What we propose, as a short statement]
 
-**Recommendation:** [Deliver the exact proposal, required investment, and projected outcome in sentence 1.]
+[Sentence 1: the recommendation, what it costs, and the expected result. Sentence 2–3: the main reason.]
 
----
+## Options
+| | Current path | Proposal |
+| :--- | :--- | :--- |
+| Cost | ... | ... |
+| [Other attribute the decider cares about] | ... | ... |
 
-### Key Decision Matrix
+## Why
+[One or two short paragraphs connecting the evidence to the recommendation. State the main risk and how we handle it.]
 
-| Dimension | Current Trajectory | Proposed Strategy | Business Delta |
-| :--- | :--- | :--- | :--- |
-| **Metric 1 (e.g., Cost)** | ... | ... | ... |
-| **Metric 2 (e.g., Time)** | ... | ... | ... |
-| **Metric 3 (e.g., Risk)** | ... | ... | ... |
-
----
-
-### Strategic Rationale
-* **[Core Driver 1]:** [Evidence and immediate impact.]
-* **[Core Driver 2]:** [Evidence and immediate impact.]
-* **[Mitigated Downside]:** [Direct acknowledgment of cost/risk and mitigation plan.]
-
----
-
-### Immediate Action Plan
-1. **Week 1-2:** [Initial resource commitment and team lead assigned.]
-2. **Week 3-4:** [Milestone deliverable and checkpoint review.]
+## Next steps
+1. [Who does what, by when]
 ```
 
----
+## Template 3: Misconception Explainer (Refutation)
 
-## Template 3: Conceptual Refutation Explainer
-*Use for: Teaching complex or non-intuitive concepts to novices without triggering the illusion of explanatory depth.*
+*Use when a novice reader holds a specific wrong belief. A clear explanation that never states the belief often leaves the belief in place, because the reader takes the explanation to agree with it.*
 
 ```markdown
-# [Concept Title]
+# [Concept, or the question the reader is asking]
 
-### The Common Intuition
-[Describe the everyday, intuitive mental model that most learners hold in 2-3 lines. Validate why this intuition feels reasonable.]
+[Paragraph 1 — the belief: state the intuitive model and why it seems reasonable.]
 
-### The Hidden Anomaly
-[Introduce the concrete experimental result, counterexample, or edge case where the intuitive model completely fails. Highlight the specific gap in reasoning.]
+[Paragraph 2 — where it fails: the concrete case, result or counterexample it can't explain. Put it immediately after the belief.]
 
-### The Causal Mechanism
-[Provide the scientifically or technically accurate explanation. Map the physical or logical steps using active verbs.]
-
-* **[Step 1]:** [Immediate physical/logical action.]
-* **[Step 2]:** [Downstream systemic reaction.]
-* **[Step 3]:** [Observable resolution.]
+[Paragraph 3+ — the mechanism: what actually happens, step by step, in prose with causal connectives ("because", "so", "which means"). End by showing how the mechanism explains the failure case.]
 ```
+
+A numbered list fits the mechanism only if it is a genuine sequence of steps. Even then, write each step as a full sentence that says how it leads to the next.

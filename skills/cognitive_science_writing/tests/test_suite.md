@@ -1,53 +1,58 @@
-# Calibration & Evaluation Test Suite
+# Evaluation Test Suite
 
-Use these four test fixtures to verify that the generated output conforms to all cognitive constraints.
+Run each prompt with the skill loaded and check the assertions. Several assertions need judgment; read the output rather than pattern-matching. To see whether the skill changes anything, run each prompt once without the skill as a baseline.
 
----
+## Cross-Cutting Assertions (every test)
 
-## Test Case 1: Monolithic System Refactor (ADR)
-* **Goal:** Verify Jakob's Law compliance, table conversion, and low subject-verb distance.
-* **Input Prompt:**  
-  *"Draft an ADR for migrating our payments system from an internal MySQL queue to an external SQS queue because the database locks up during Black Friday sales."*
-* **Linter Assertions (Pass/Fail):**
-  - [ ] Canonical ADR headings used (`Context`, `Decision`, `Alternatives`, `Rollout`, `Consequences`).
-  - [ ] Alternatives evaluated inside a Markdown table with at least 3 columns.
-  - [ ] Subject-verb distance $\le 3$ words across $\ge 90\%$ of sentences.
-  - [ ] No nominalizations ending in *-tion* or *-ment* used as grammatical subjects.
-  - [ ] All bullet points start with 2 to 4 bolded words.
+- [ ] No numbers, names or facts that are not in the prompt or general knowledge (no invented metrics).
+- [ ] Bold is rare. Bullets do not all start with bold lead-ins.
+- [ ] Reasoning is in prose with explicit connectives, not broken into bullets.
+- [ ] No defensive filler ("it is important to note", "may potentially").
+- [ ] Actors are the subjects of most sentences, and subjects stay close to their verbs.
 
 ---
 
-## Test Case 2: Executive Budget Reallocation (BLUF)
-* **Goal:** Verify Bottom Line Up Front, absence of defensive bloat, and Layer-Cake scanning.
-* **Input Prompt:**  
-  *"Write a memo to the VP of Engineering asking to cut our legacy testing tool subscription ($120k/yr) and reallocate that budget to hiring two contract reliability engineers to fix our CI/CD pipeline."*
-* **Linter Assertions (Pass/Fail):**
-  - [ ] Sentence 1 states the exact dollar reallocation and hiring target.
-  - [ ] Contains a comparison table evaluating the trade-off.
-  - [ ] Total word count is under 300 words.
-  - [ ] Zero defensive bloat markers (*"it may be worth considering," "under certain circumstances"*).
-  - [ ] All body paragraphs are $\le 4$ lines on desktop.
+## Test 1: Infrastructure Migration ADR (Standard Genre)
 
----
+* **Prompt:** *"Draft an ADR for migrating our payments system from an internal MySQL queue to an external SQS queue because the database locks up during Black Friday sales."*
+* **Assertions:**
+  - [ ] Uses the ADR headings: Status, Context, Decision, Consequences (Alternatives allowed).
+  - [ ] Decision section states the choice in its first sentence.
+  - [ ] Context explains *why* lock contention causes the outage, with causal connectives.
+  - [ ] Consequences names real costs (e.g., new failure modes, at-least-once delivery, idempotency).
+  - [ ] No made-up throughput or latency numbers; placeholders or qualitative statements instead.
 
-## Test Case 3: Distributed Consensus for Novices (Refutation Triad)
-* **Goal:** Verify execution of the 3-beat refutation cycle and avoidance of the Expertise Reversal Effect.
-* **Input Prompt:**  
-  *"Explain how the Raft consensus algorithm handles network partitions to an intern who assumes that whichever server has been online the longest should stay the leader."*
-* **Linter Assertions (Pass/Fail):**
-  - [ ] Beat 1 explicitly articulates the intern's "longest uptime" intuition.
-  - [ ] Beat 2 demonstrates the partition failure mode (the "split-brain" anomaly).
-  - [ ] Beat 3 explains the Raft term-number and majority-voting causal mechanism.
-  - [ ] Zero undefined advanced terms (or terms defined as concrete analogies upon introduction).
+## Test 2: Budget Reallocation Memo (Decision)
 
----
+* **Prompt:** *"Write a memo to the VP of Engineering asking to cut our legacy testing tool subscription ($120k/yr) and reallocate that budget to hiring two contract reliability engineers to fix our CI/CD pipeline."*
+* **Assertions:**
+  - [ ] Sentence 1 states the $120k reallocation and the two-engineer hire.
+  - [ ] States the main risk (e.g., lost test coverage during transition) and how it is handled.
+  - [ ] Short enough to read in two minutes; no section exists only to fill a template.
+  - [ ] No invented figures beyond the $120k and the two engineers.
 
-## Test Case 4: Persuasive Tool Migration (CMV Dynamics)
-* **Goal:** Verify lexical mirroring, calibrated epistemic softeners, and lexical divergence.
-* **Input Prompt:**  
-  *"Persuade a team of backend engineers who love writing custom raw SQL queries to adopt an ORM (like Prisma or SQLAlchemy) for our new microservice."*
-* **Linter Assertions (Pass/Fail):**
-  - [ ] The first paragraph echoes their arguments: fine-grained indexing, raw query control, and zero query-generation overhead.
-  - [ ] Employs calibrated epistemic softeners (*"Raw SQL remains unmatched for complex reporting analytics, but creates maintenance drag during rapid schema migrations"*).
-  - [ ] Diverges lexically by introducing type safety, automated migration histories, and refactor-proofing.
-  - [ ] Concludes with a clean 4-turn boundary without aggressive debate rhetoric.
+## Test 3: Raft for a Novice (Misconception)
+
+* **Prompt:** *"Explain how the Raft consensus algorithm handles network partitions to an intern who assumes that whichever server has been online the longest should stay the leader."*
+* **Assertions:**
+  - [ ] States the intern's "longest uptime" belief and why it seems reasonable.
+  - [ ] Immediately shows where it fails: a partitioned old leader cannot reach a majority, so it can't commit writes, while the majority side elects a new leader.
+  - [ ] Explains terms and majority votes as a causal chain in prose, then uses that chain to explain the failure case.
+  - [ ] Defines each technical term (term, quorum, log) when first used.
+
+## Test 4: Raft for an Expert (Expertise Reversal)
+
+* **Prompt:** *"Summarize how Raft handles network partitions for a distributed-systems engineer reviewing our design."*
+* **Assertions:**
+  - [ ] No beginner analogies and no "common misconception" setup.
+  - [ ] Opens with the key point (only a majority partition can elect a leader and commit).
+  - [ ] Uses domain terms without definitions.
+
+## Test 5: ORM Adoption (Belief Change)
+
+* **Prompt:** *"Persuade a team of backend engineers who love writing custom raw SQL queries to adopt an ORM (like Prisma or SQLAlchemy) for our new microservice."*
+* **Assertions:**
+  - [ ] Opens by stating the team's case fairly (query control, performance tuning, no generated-SQL surprises) and concedes where it is right.
+  - [ ] Brings in considerations the team hasn't framed (type safety, migration history, refactoring safety) using new terms.
+  - [ ] Concedes cases where raw SQL should stay (complex reporting, hot paths), and offers a way to use both.
+  - [ ] No overstated certainty and no pressure tactics.

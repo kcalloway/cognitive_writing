@@ -1,34 +1,35 @@
-# Epistemic Calibration & Stance Matrix
+# Epistemic Calibration
 
-Clear writing balances cognitive ergonomics (simplicity of processing) with persuasive efficacy (acceptance of claims). Drawing from empirical research on Reddit `r/ChangeMyView` (Tan et al.), successful persuasion requires eliminating **defensive structural bloat** while preserving **socially calibrated epistemic softeners**.
+Hedge in proportion to the evidence. Cut **defensive filler**, which signals caution without saying anything. Keep **calibrated qualifiers**, which say exactly where a claim holds and where it stops holding. Calibration serves accuracy first. On r/ChangeMyView, persuasive replies also contained more hedges than unsuccessful ones, a correlation consistent with hedges reducing reactance (Tan et al. 2016).
 
-## The Distinction: Defensive Bloat vs. Calibrated Stance
+## Defensive Filler (Cut)
 
-### 1. Defensive AI Bloat (Strictly Banned)
-* **What it is:** Syntactic overhead inserted by models to avoid making definitive statements. It adds zero semantic value, increases sentence length, and dilutes the propositional core.
-* **Markers:** *"It is important to remember that,"* *"under certain conditions it may potentially be observed that,"* *"one could conceivably argue that."*
-* **Cognitive Impact:** Consumes working memory chunks entirely on empty administrative framing.
+* **What it is:** wording that avoids committing to a claim without stating any limit on it.
+* **Markers:** *"It is important to remember that"*, *"under certain conditions it may potentially be observed that"*, *"one could conceivably argue that"*, stacked modals (*"might potentially tend to"*).
+* **Cost:** the reader has to work through qualifiers that carry no information.
 
-### 2. Calibrated Epistemic Stance (Required on Contentious Points)
-* **What it is:** Strategic markers of intellectual humility that define operational boundaries, acknowledge trade-offs, and signal openness to edge cases.
-* **Markers:** *"Under high write loads,"* *"This mechanism assumes X; if Y occurs, Z breaks down,"* *"While A holds for smaller datasets, B becomes necessary at scale."*
-* **Psychological Impact:** Prevents psychological reactance, establishes common ground, and protects the author's credibility against extreme-case counterexamples.
+## Calibrated Qualifiers (Keep)
 
----
+* **What it is:** a qualifier that states a condition, a trade-off or the strength of the evidence.
+* **Markers:** *"Under high write loads, …"*, *"This assumes X; if Y occurs, Z breaks down."*, *"The data fit two explanations."*
+* **Benefit:** the reader learns where the claim applies, and the author's credibility survives counterexamples.
 
-## Contrastive Exemplars
+## Rules
 
-| Topic | Defensive Bloat (Banned) | Calibrated Stance (Enforced) |
+1. **State limits once, at the right level.** If a condition applies to a whole section, state it at the start of the section rather than hedging every sentence.
+2. **Never invent numbers.** Replace a vague hedge with a specific condition. Use figures only when they come from the source or the user; otherwise describe the condition in words.
+3. **Never remove a real hedge.** If the evidence is mixed, preliminary or contested, say so once and plainly.
+4. **One modal at most.** Use one modal or a stated likelihood, never a stack ("might potentially").
+5. **Respond to objections fairly.** State the reasonable logic behind the reader's concern before giving the counter-evidence.
+
+## Examples
+
+Figures in square brackets are placeholders: fill them only from real data.
+
+| Topic | Defensive filler | Calibrated |
 | :--- | :--- | :--- |
-| **System Reliability** | `It should be carefully noted that, under various operating conditions, our cloud infrastructure could potentially experience intermittent disruptions.` | `Our cloud infrastructure maintains 99.99% availability under typical workloads, but drops connections during cross-region failovers.` |
-| **Tool Deprecation** | `One might possibly want to consider the potential drawbacks of continuing to utilize Jenkins for our current deployment workflows.` | `Jenkins served our monolithic deployments well, but its lack of native Kubernetes primitives stalls our container delivery pipeline.` |
-| **Model Accuracy** | `It may tentatively be suggested that the classification algorithm demonstrates a tendency toward performance variability across distinct test splits.` | `The classification model achieves 94% accuracy on synthetic benchmarks, but its accuracy falls to 78% on noisy production telemetry.` |
-| **Refuting a Prior** | `While your perspective is certainly valid in many respects, it could perhaps be argued that an alternative point of view might exist.` | `That intuition holds when memory is cheap, but breaks down when database write contention saturates the CPU.` |
-
----
-
-## Stance Calibration Rules
-
-1. **Macro Scoping Over Micro Hedging:** Establish boundary conditions at the beginning of the section rather than qualifying every sentence with modal verbs (*may*, *might*, *could*).
-2. **Tone Matching (CMV Rule):** When responding to an objection, validate the underlying operational logic of the reader's concern before introducing the counter-evidence.
-3. **Prohibition on Double Modals:** Never stack modal auxiliary verbs (*"might potentially tend to"*). Use a single definitive modal or state the statistical likelihood directly.
+| **Reliability** | `It should be carefully noted that, under various operating conditions, our infrastructure could potentially experience intermittent disruptions.` | `Our infrastructure stays available under normal load but drops connections during cross-region failovers.` |
+| **Tool deprecation** | `One might possibly want to consider the potential drawbacks of continuing to utilize Jenkins.` | `Jenkins served our monolith well, but it has no native Kubernetes support, which slows container delivery.` |
+| **Model accuracy** | `It may tentatively be suggested that the classifier demonstrates a tendency toward performance variability.` | `The classifier scores [X]% on the benchmark but drops to [Y]% on noisy production data.` |
+| **Answering a belief** | `While your perspective is certainly valid in many respects, it could perhaps be argued that an alternative view might exist.` | `That intuition holds when memory is cheap, but it breaks down once write contention saturates the CPU.` |
+| **Real uncertainty** | `This will fix the leak.` (overconfident) | `This probably fixes the leak; we haven't reproduced it under production traffic yet.` |
