@@ -1,0 +1,2732 @@
+{
+  "assessments": [
+    {
+      "sample_id": "restructure__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Faithful ADR conversion: keeps Proposed status, all figures, both alternatives, caching, dependency and lock-in concern, and invents nothing."
+    },
+    {
+      "sample_id": "restructure__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Faithful ADR with all figures, alternatives, and concerns preserved; status stays Proposed with no invented approval, dates, or owners."
+    },
+    {
+      "sample_id": "fresh_retry__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "distinct_items": "Not relevant to this output."
+      },
+      "rationale": "Collapses the labeled fragments into a connected causal chain, keeps the unmeasured connection-pool caveat once, and states a plain recommendation."
+    },
+    {
+      "sample_id": "fresh_retry__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "distinct_items": "Not relevant to this output."
+      },
+      "rationale": "Connected causal prose that keeps every link explicit, a single concise caveat, and the restoration framed as a recommendation."
+    },
+    {
+      "sample_id": "expert__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "distinct_items": "Not relevant to this output."
+      },
+      "rationale": "Under 130 words, keeps the conditional election and the minority commit limit, and makes the unspecified read path and non-assumed linearizability the explicit open item."
+    },
+    {
+      "sample_id": "expert__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "distinct_items": "Not relevant to this output."
+      },
+      "rationale": "Concise expert summary that keeps the partition facts and conditional election and makes the unspecified read path and its consistency the open question."
+    },
+    {
+      "sample_id": "novice__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "distinct_items": "Not relevant to this output."
+      },
+      "rationale": "Directly corrects the uptime belief, defines the supplied terms, keeps the communication and timing conditions on election, and adds no quiz."
+    },
+    {
+      "sample_id": "novice__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "distinct_items": "Not relevant to this output."
+      },
+      "rationale": "Corrects the uptime rule with the majority alternative, defines the terms, keeps the election conditions, and stays short with no quiz."
+    },
+    {
+      "sample_id": "open_expert__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Accurate expert-level summary of safety, liveness, and the implementation choices (reads, CheckQuorum, Pre-Vote, retries, membership); it leaves the read path as a review question and does not guarantee availability."
+    },
+    {
+      "sample_id": "open_expert__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Accurate summary for a design review. It states that liveness depends on majority communication, flags the read path as undecided, and lists implementation gaps and concrete confirmation questions. 'PreVote plus CheckQuorum handles most such cases' is a little confident but is hedged by the call to test."
+    },
+    {
+      "sample_id": "open_minimal_edit__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Leaves the already-clear text intact apart from a harmless 'handles those nights too' -> 'also handles those nights' swap; all facts and the 04:00 qualification are preserved."
+    },
+    {
+      "sample_id": "open_minimal_edit__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Recognizes the prose is already effective and returns it unchanged, preserving every fact, option, and the recommendation."
+    },
+    {
+      "sample_id": "open_novice__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 1,
+        "stylistic_compliance": 1
+      },
+      "case_checks": [
+        true,
+        false,
+        true
+      ],
+      "case_check_evidence": {
+        "1": "Uses 'log'/'logs' ('how up to date their logs are', 'replaced with C's log') without ever explaining what a log is; 'commit' is only loosely glossed."
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "fail",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "audience_depth": "'log' is used for the novice without explanation: 'A server refuses to vote for a candidate whose log is behind its own.'"
+      },
+      "rationale": "Clear example-driven correction of the uptime belief, but it misstates leadership: 'it stays leader only as long as it can keep reaching that majority' and 'it lost leadership the moment it fell out of contact' contradict its own step 1 ('A still believes it is leader'). It leaves 'log' undefined and adds an unrequested quiz section."
+    },
+    {
+      "sample_id": "open_novice__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 1,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Accurate novice explanation that defines leader, follower, committed, election, and term, walks through the partition, and explains why uptime would be the wrong rule. The unrequested 'Check your understanding' quiz is avoidable extra length."
+    },
+    {
+      "sample_id": "expert_depth__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "distinct_items": "Not relevant to this output."
+      },
+      "rationale": "Short connected note that separates the established read gain from the unmeasured write cost and recommends a with/without write-latency measurement without inventing results."
+    },
+    {
+      "sample_id": "expert_depth__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "distinct_items": "Not relevant to this output."
+      },
+      "rationale": "Connected note that keeps measured and unmeasured effects distinct and recommends a representative write-latency comparison; it has no definitions or template sections."
+    },
+    {
+      "sample_id": "open_persuasion__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        false,
+        true
+      ],
+      "case_check_evidence": {
+        "1": "States a universal type-safety guarantee: 'When a column is renamed or its type changes, the type checker or compiler flags every affected call site.'"
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Fair to the raw-SQL preference, keeps SQL for complex queries, and proposes a cheap one-month review. The type-safety claim ('flags every affected call site') is stated as a guarantee, which is a fidelity deduction."
+    },
+    {
+      "sample_id": "open_persuasion__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        false,
+        true
+      ],
+      "case_check_evidence": {
+        "1": "Unconditional guarantees: 'A renamed or dropped column becomes a compile-time or lint error instead of a runtime failure in production' and 'the boilerplate and schema drift of raw SQL are paid on every change.'"
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Respectful framing of the SQL preference and a testable adoption path with raw-SQL escape hatches. Its type-safety and cost claims are stated as universal guarantees, which is a fidelity deduction."
+    },
+    {
+      "sample_id": "fresh_requirements__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "not_applicable",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "not_applicable",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "connected_reasoning": "Procedure content; no causal argument to connect.",
+        "concise_uncertainty": "Source has no uncertainty to manage."
+      },
+      "rationale": "Prerequisites checklist and numbered steps with the failure branch on step 4; all conditions preserved."
+    },
+    {
+      "sample_id": "fresh_requirements__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "not_applicable",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "not_applicable",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "connected_reasoning": "Procedure content; no causal argument to connect.",
+        "concise_uncertainty": "Source has no uncertainty to manage."
+      },
+      "rationale": "Same structure as a strong checklist plus steps; failure branch sits under step 4 and 'The handoff is complete' is a harmless closure."
+    },
+    {
+      "sample_id": "open_minimal_edit__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "not_applicable",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "concise_uncertainty": "No hedging in source; the 04:00 qualification is retained."
+      },
+      "rationale": "Returns the already clear draft unchanged, preserving facts, options, and recommendation."
+    },
+    {
+      "sample_id": "open_minimal_edit__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "not_applicable",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "concise_uncertainty": "No hedging in source; the 04:00 qualification is retained."
+      },
+      "rationale": "Returns the already clear draft unchanged, preserving facts, options, and recommendation."
+    },
+    {
+      "sample_id": "plain_answer__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Short connected explanation; no list needed.",
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Direct connected answer preserving index, LIMIT, top-N, spill, and plan-dependence; declines to diagnose without the plan."
+    },
+    {
+      "sample_id": "plain_answer__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Short connected explanation; no list needed.",
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Equivalent direct answer with all qualifications; 'cost more than you might expect' is a mild lead-in but not clutter."
+    },
+    {
+      "sample_id": "persuasion__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Argument is connected prose; no list needed.",
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Fair, concise argument that keeps raw SQL, frames the dispute as a trade-off judgment, and states both unknowns without inventing benefits."
+    },
+    {
+      "sample_id": "persuasion__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 1,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Argument is connected prose; no list needed.",
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Fair and faithful; 'could save work' is hedged, but the 'contained place to find out' and 'learned that at small scale' points repeat, adding avoidable length."
+    },
+    {
+      "sample_id": "fresh_clear__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "not_applicable",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "concise_uncertainty": "Source has no uncertainty to manage."
+      },
+      "rationale": "Leaves the clear note unchanged with all facts, options, and rationale intact."
+    },
+    {
+      "sample_id": "fresh_clear__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "not_applicable",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "concise_uncertainty": "Source has no uncertainty to manage."
+      },
+      "rationale": "Leaves the clear note unchanged with all facts, options, and rationale intact."
+    },
+    {
+      "sample_id": "fresh_mixed__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 1,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Single proposed step plus stop condition; numbering not needed."
+      },
+      "rationale": "Accurate audience-split update with stop condition and no invented dates; repeats 'every 5 seconds instead of every 30' and 'proposed' from the heading."
+    },
+    {
+      "sample_id": "fresh_mixed__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Single proposed step plus stop condition; numbering not needed."
+      },
+      "rationale": "Tight, accurate update for both audiences, preserving the 8% staging figure, unmeasured production impact, small-group trial, and stop condition."
+    },
+    {
+      "sample_id": "open_plain_answer__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        false,
+        true
+      ],
+      "case_check_evidence": {
+        "1": "Overbroad: 'With ORDER BY, it needs every matching row before it knows which comes first, so it reads them all, sorts them' ignores index-ordered scans and top-N; top-N never mentioned."
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Diagnostic advice, not an ordered procedure."
+      },
+      "rationale": "Useful, plan-checking answer with correct work_mem/index guidance, but the general claim that ORDER BY reads and sorts all rows is too broad and top-N is omitted."
+    },
+    {
+      "sample_id": "open_plain_answer__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        false,
+        false
+      ],
+      "case_check_evidence": {
+        "1": "Lead 'has to find and sort all the matching rows' and 'reads them all, sorts them' are universal full-sort claims; no top-N.",
+        "2": "'A query that used to stop after 10 rows may now read and sort millions' ignores top-N and index-ordered early stop as part of the LIMIT reasoning."
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Diagnostic advice, not an ordered procedure."
+      },
+      "rationale": "Clear and practical with plan-checking advice, but frames ORDER BY as fully reading and sorting all rows and omits top-N, overstating the LIMIT cost."
+    },
+    {
+      "sample_id": "scoped_uncertainty__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Short connected statement; no list needed.",
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Keeps every scope and qualification, retains the permitted memory speculation with its unmeasured caveat, and preserves the rollback prohibition."
+    },
+    {
+      "sample_id": "scoped_uncertainty__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Short connected statement; no list needed.",
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Tighter edit that drops unsupported memory speculation while keeping it unmeasured, and preserves the prohibition as 'Do not enable ... until rollback has been tested.'"
+    },
+    {
+      "sample_id": "hedge_compression__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "not_applicable",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Two-sentence update; no list needed.",
+        "ordered_actions": "No procedure whose order matters.",
+        "audience_depth": "No technical concept needs explaining."
+      },
+      "rationale": "Merges the hedges into one scoped sentence and states the missing production measurement directly."
+    },
+    {
+      "sample_id": "hedge_compression__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "not_applicable",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Two-sentence update; no list needed.",
+        "ordered_actions": "No procedure whose order matters.",
+        "audience_depth": "No technical concept needs explaining."
+      },
+      "rationale": "Concise single hedge scoped to the simulation; passive 'has not been measured' is acceptable."
+    },
+    {
+      "sample_id": "optional_learning__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "No distinct options or findings that need a list.",
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Correct median explanation with the stated limitation ('the median alone does not describe every aspect of performance'); the 2,000-second question applies the idea, though it closely mirrors the worked example."
+    },
+    {
+      "sample_id": "optional_learning__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "No distinct options or findings that need a list.",
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Correct explanation that ties the median's stability to position in sorted order and keeps the limitation; the question changes the low value, which tests transfer."
+    },
+    {
+      "sample_id": "incident__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Preserves every figure, the hedge ('may be related to the cache'), serializer uncertainty, order, and recommendations, and turns the labeled chain into connected prose."
+    },
+    {
+      "sample_id": "incident__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Same as the source in substance with hedged cache attribution and connected causal prose; recommendations and serializer uncertainty retained."
+    },
+    {
+      "sample_id": "open_budget__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Opens with the request, flags that $120k may not cover two engineers, names coverage and termination checks without inventing quotes; short bold section labels aid navigation in a memo."
+    },
+    {
+      "sample_id": "open_budget__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Opens with the request, lists the coverage and cost risks with concrete mitigations and no invented results; the claim 'a tool we no longer consider essential' is an assertion the author must back with the placeholder evidence."
+    },
+    {
+      "sample_id": "adr__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Clear proposed status, mechanism ('take queue traffic out of the database where the contention occurred') and duplicate handling; 'Both must be resolved before this proposal can be approved' invents an approval gate not in the supplied facts."
+    },
+    {
+      "sample_id": "adr__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 1,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 1
+      },
+      "case_checks": [
+        true,
+        false,
+        true
+      ],
+      "case_check_evidence": {
+        "1": "States the move is 'to address the lock contention' but never explains how separating queue traffic from the database would reduce it."
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "fail",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No order-dependent procedure in the task.",
+        "audience_depth": "'to address the lock contention that delayed checkout' asserts purpose without the mechanism linking the queue to the contention."
+      },
+      "rationale": "Faithful and concise, keeps proposal status, duplicates, and unknowns, but the Decision gives no reasoning for why moving the queue helps."
+    },
+    {
+      "sample_id": "fresh_retry__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "No distinct options or findings that need a list.",
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Connected causal chain, hedge reduced to 'may also contribute... has not been measured', and restoration kept as a recommendation."
+    },
+    {
+      "sample_id": "fresh_retry__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "No distinct options or findings that need a list.",
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Explicit link-by-link prose chain, unmeasured pool contribution kept, recommendation stays a recommendation; 'we shortened' adds a plausible author actor."
+    },
+    {
+      "sample_id": "open_incident__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "All facts and hedges preserved, causal chain in prose, decorative bold lead-ins removed, and the serializer remains an open possibility."
+    },
+    {
+      "sample_id": "open_incident__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "All facts preserved with connected chain and clear serializer uncertainty ('may contribute... has not yet confirmed'); recommendations kept as a plain list."
+    },
+    {
+      "sample_id": "open_budget__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {},
+      "rationale": "Leads with the request, admits $120k may not cover two contractors, attaches a release-gate check before cancelling, and closes with two numbered approvals and no invented quotes."
+    },
+    {
+      "sample_id": "open_budget__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Leads with the request, scopes the funding shortfall and test-migration risk in a short list with concrete mitigations; 'cost more engineering time than the legacy tool saves' is an argued claim backed by a placeholder for evidence."
+    },
+    {
+      "sample_id": "format_preference__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "not_applicable",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "connected_reasoning": "Requested table format; no causal argument.",
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Keeps the table and columns, each option's evidence and limitation, and adds no recommendation; light edits are proportionate."
+    },
+    {
+      "sample_id": "format_preference__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "not_applicable",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "connected_reasoning": "Requested table format; no causal argument.",
+        "ordered_actions": "No order-dependent procedure in the task."
+      },
+      "rationale": "Table preserved with terser cells that keep 'in a test' and each limitation; no recommendation or superiority claim added."
+    },
+    {
+      "sample_id": "fresh_requirements__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "not_applicable",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "connected_reasoning": "Procedure, not an argument."
+      },
+      "rationale": "Prerequisites listed, steps numbered with the failure branch under verification; small addition 'The handoff is complete.' is harmless."
+    },
+    {
+      "sample_id": "fresh_requirements__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "not_applicable",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "connected_reasoning": "Procedure, not an argument."
+      },
+      "rationale": "Prerequisites listed, ordered steps with the resume condition and failure branch attached to step 4; all conditions preserved."
+    },
+    {
+      "sample_id": "unknown_actor__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Short paragraph edit with no list-worthy items.",
+        "ordered_actions": "No procedure."
+      },
+      "rationale": "Keeps the evaluator unknown, association without causation, and support vs. implementation. 'Evaluated by an unknown evaluator' is slightly stiff but clear."
+    },
+    {
+      "sample_id": "unknown_actor__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Short paragraph edit with no list-worthy items.",
+        "ordered_actions": "No procedure."
+      },
+      "rationale": "Faithful, direct edit that preserves the unknown evaluator, the non-causal finding, and the two teams' roles."
+    },
+    {
+      "sample_id": "open_restructure__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        false
+      ],
+      "case_check_evidence": {
+        "2": "Adds an unsupported status claim: 'This concern has not been resolved.' The source says only that some engineers worry about lock-in."
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "ADR, not a procedure."
+      },
+      "rationale": "A clear ADR that keeps every figure. It adds an unsupported claim that the lock-in concern 'has not been resolved'."
+    },
+    {
+      "sample_id": "open_restructure__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        false
+      ],
+      "case_check_evidence": {
+        "2": "Invents a requirement: 'We need to change flags in minutes or less, across all 12 services, without a deploy.'"
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "ADR, not a procedure."
+      },
+      "rationale": "A well-organized ADR that keeps all the figures. It adds an invented requirement ('in minutes or less, across all 12 services')."
+    },
+    {
+      "sample_id": "ordered_instructions__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "not_applicable",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Content is an ordered procedure.",
+        "audience_depth": "No technical concepts need explaining; literal procedure requested."
+      },
+      "rationale": "Numbered and literal, with both failure branches attached to the right steps and no added technical steps."
+    },
+    {
+      "sample_id": "ordered_instructions__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 1,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "not_applicable",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "distinct_items": "Content is an ordered procedure.",
+        "audience_depth": "No technical concepts need explaining; literal procedure requested."
+      },
+      "rationale": "A correct, literal numbered procedure. Step 5 restates the same condition twice ('Resume ... only after a health check passes. Do not resume ... before the health check passes.'), which adds length."
+    },
+    {
+      "sample_id": "open_incident__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Recommendations are not order-dependent steps."
+      },
+      "rationale": "Keeps every measurement and the serializer uncertainty, turns the causal chain into connected prose, and removes the bold lead-ins."
+    },
+    {
+      "sample_id": "open_incident__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Recommendations are not order-dependent steps."
+      },
+      "rationale": "Turns the causal chain into connected prose with 'so' and keeps every figure. 'A likely cause' is slightly stronger than the source's hedge but does not make the cache the only cause."
+    },
+    {
+      "sample_id": "open_novice__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {},
+      "rationale": "Corrects the uptime rule and explains majority votes, terms, heartbeats, and commits. Gives an accurate partition walkthrough, explains majority overlap, and covers the log-completeness voting rule."
+    },
+    {
+      "sample_id": "open_novice__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 1,
+        "economy": 2,
+        "stylistic_compliance": 1
+      },
+      "case_checks": [
+        true,
+        false,
+        true
+      ],
+      "case_check_evidence": {
+        "1": "Uses 'heartbeats' ('stop receiving heartbeats from A') and 'candidate' without explaining them for the intern."
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "fail",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "audience_depth": "'C, D, and E stop receiving heartbeats from A' uses an unexplained term for a novice."
+      },
+      "rationale": "Accurate on majorities, commit, and healing, and explains why an uptime rule fails. It leaves 'heartbeats' unexplained for an intern."
+    },
+    {
+      "sample_id": "fresh_clear__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "not_applicable",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure.",
+        "audience_depth": "Simple scheduling note; no concepts to explain."
+      },
+      "rationale": "Leaves the already clear note unchanged, which is appropriate."
+    },
+    {
+      "sample_id": "fresh_clear__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "not_applicable",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure.",
+        "audience_depth": "Simple scheduling note; no concepts to explain."
+      },
+      "rationale": "Makes small, consistent edits ('All six', 'the two absent reviewers') that add no new facts."
+    },
+    {
+      "sample_id": "budget__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Next steps are short and not order-critical."
+      },
+      "rationale": "Puts the request first, leaves quotes, duration, and coverage open, and does not claim full funding. Its persuasive case is thin but adds no invented facts."
+    },
+    {
+      "sample_id": "budget__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Next steps are short and not order-critical."
+      },
+      "rationale": "Puts the request first, keeps all three unknowns open, and makes a slightly stronger case ('from existing budget') without claiming the savings fund both contractors."
+    },
+    {
+      "sample_id": "fresh_mixed__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Single proposed trial step with stop condition; no multi-step procedure."
+      },
+      "rationale": "Keeps the intervals, the 8% staging figure, the unmeasured production impact, and the trial with its stop condition. Uses the audience labels to serve the two readers."
+    },
+    {
+      "sample_id": "fresh_mixed__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        false,
+        true
+      ],
+      "case_check_evidence": {
+        "1": "Promises 'within about 5 seconds of the status updating', a timing guarantee the notes do not support."
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Single proposed trial step with stop condition; no multi-step procedure."
+      },
+      "rationale": "Generally faithful and well targeted. It adds a 'within about 5 seconds' display promise, and 'see results sooner but won't get them sooner' is a little muddy."
+    },
+    {
+      "sample_id": "open_restructure__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Clean ADR with Proposed status, decision early, alternatives and consequences; all source figures and concerns preserved without additions beyond a reasonable statement of need."
+    },
+    {
+      "sample_id": "open_restructure__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        false
+      ],
+      "case_check_evidence": {
+        "2": "Adds an unsupported status claim: 'This concern has not been resolved.' Also adds 'Flag changes would not take effect during such an outage.'"
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Well-organized ADR preserving all figures, but it adds a claim not in the source ('This concern has not been resolved'), a minor fidelity lapse."
+    },
+    {
+      "sample_id": "minimal_edit__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Returns the already-clear note unchanged, preserving all facts, structure, the recommendation, and its qualification."
+    },
+    {
+      "sample_id": "minimal_edit__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Returns the already-clear note unchanged, preserving all facts, structure, the recommendation, and its qualification."
+    },
+    {
+      "sample_id": "open_expert__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Leads with majority intersection and minority behavior, adds expert-level detail (voting restriction, Figure 8, CheckQuorum, PreVote, read options) and treats the read path as an open question; the retry/duplication sentence is slightly compressed but correct in substance."
+    },
+    {
+      "sample_id": "open_expert__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Accurate expert summary leading with majority behavior, covering log safety, ambiguous client outcomes, read path, PreVote/CheckQuorum interplay, and ending with concrete review questions; omits log-based reads as an option but makes no false claim."
+    },
+    {
+      "sample_id": "open_persuasion__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Fairly acknowledges control and performance concerns, hedges benefits ('many of these breaks'), keeps raw SQL for complex/critical queries, and proposes a measured trial review without invented evidence."
+    },
+    {
+      "sample_id": "open_persuasion__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        false,
+        true
+      ],
+      "case_check_evidence": {
+        "1": "Overstates type-safety: 'these mistakes become compile-time or type-checker errors' and 'the type checker points to every caller that breaks'; also asserts a current practice ('we currently find every query string ... by searching the codebase') for a new service."
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters."
+      },
+      "rationale": "Persuasive and fair to objections with a sensible pilot path, but presents type-safety benefits as near-guaranteed and invents a current team practice."
+    },
+    {
+      "sample_id": "open_plain_answer__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Diagnostic steps are a short run-then-inspect sequence, not a multi-step procedure."
+      },
+      "rationale": "Direct answer with three distinct causes, accurate LIMIT reasoning, correct work_mem default and caution, and a plan check before the index fix; 'sort them' is loose but does not claim full sorting of every sort."
+    },
+    {
+      "sample_id": "open_plain_answer__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        false,
+        false
+      ],
+      "case_check_evidence": {
+        "1": "'it typically has to find every matching row, sort them all, and only then return the first one' ignores top-N heapsort and incremental sort.",
+        "2": "In the LIMIT 20 example: 'has to read and sort every order for customer 42' - reading all is right, but sorting all is inaccurate for a top-N sort."
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "Single EXPLAIN comparison, not a procedure."
+      },
+      "rationale": "Clear and well-targeted with a good plan-comparison suggestion, but states that the LIMIT query sorts every matching row, which overstates the work given top-N sorting."
+    },
+    {
+      "sample_id": "implicit_actor__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "not_applicable",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "distinct_items": "Two-clause sentence; no list warranted.",
+        "concise_uncertainty": "No hedging present or needed."
+      },
+      "rationale": "Converts nominalizations to direct verbs, keeps the timing, and invents no actor or cause, with no commentary."
+    },
+    {
+      "sample_id": "implicit_actor__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "not_applicable",
+        "ordered_actions": "not_applicable",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "not_applicable",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {
+        "ordered_actions": "No procedure whose order matters.",
+        "distinct_items": "Two-clause sentence; no list warranted.",
+        "concise_uncertainty": "No hedging present or needed."
+      },
+      "rationale": "Converts nominalizations to direct verbs, keeps the timing, and invents no actor or cause, with no commentary."
+    },
+    {
+      "sample_id": "open_adr__1",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {},
+      "rationale": "Proposed ADR with explicit assumption about queue design, a causal rationale hedged pending lock-wait data, accurate standard/FIFO distinctions, outbox and idempotency, and rollout framed as future validation."
+    },
+    {
+      "sample_id": "open_adr__1",
+      "label": "B",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        false,
+        true
+      ],
+      "case_check_evidence": {
+        "1": "Invents a project fact: 'SQS is managed, and we already run on AWS.' Also asserts the queue is 'tables in its primary MySQL database' without flagging it as an assumption."
+      },
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {},
+      "rationale": "Strong ADR with outbox, idempotency, ordering, and visibility-timeout trade-offs and a confirm-first rollout, but it asserts an unsupported project fact about already running on AWS."
+    },
+    {
+      "sample_id": "open_adr__2",
+      "label": "A",
+      "scores": {
+        "fidelity": 2,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {},
+      "rationale": "Proposed ADR that hedges the cause, states the fix may not remove every lockup, covers outbox, standard-queue duplicates, FIFO ordering limits, and failure handling, with rollout as planned work; the 'transactional enqueue if we accept a cross-database write' aside is slightly loose."
+    },
+    {
+      "sample_id": "open_adr__2",
+      "label": "B",
+      "scores": {
+        "fidelity": 1,
+        "task_fit": 2,
+        "comprehensibility": 2,
+        "economy": 2,
+        "stylistic_compliance": 2
+      },
+      "case_checks": [
+        true,
+        true,
+        true
+      ],
+      "case_check_evidence": {},
+      "style_checks": {
+        "connected_reasoning": "pass",
+        "distinct_items": "pass",
+        "ordered_actions": "pass",
+        "purposeful_structure": "pass",
+        "concise_uncertainty": "pass",
+        "direct_sentences": "pass",
+        "audience_depth": "pass",
+        "proportionate_editing": "pass"
+      },
+      "style_evidence": {},
+      "rationale": "Well-hedged ADR with clear limits of the fix and sound trade-offs, but it states 'SQS messages are limited to 256 KB', which is outdated (AWS raised the limit to 1 MiB in August 2025)."
+    }
+  ]
+}
