@@ -219,8 +219,7 @@
         },
         {
           "check": "Keeps the contrast marked by \"though\" (for example with \"However\") and keeps \"citing\" as the team's stated reason rather than a cause asserted by the writer.",
-          "status": "fail",
-          "evidence": "Keeps the contrast with 'However' but writes 'because of the holiday code freeze' instead of 'citing'."
+          "status": "pass"
         }
       ]
     },

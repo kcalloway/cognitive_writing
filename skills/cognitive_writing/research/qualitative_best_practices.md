@@ -27,7 +27,7 @@ Example from output:
 - Join two closely related full clauses with a semicolon. Split them when the second starts a new step or either is long.
 - Introduce a semicolon-separated list with a colon after a complete clause. Use a bulleted list when no complete clause fits or the items are long.
 - Allow one level of interruption per sentence, and close every pair.
-- When splitting a sentence, carry its connective and attribution into the new sentence. Added after a probe showed splits dropping "though" and turning "citing X" into "because of X".
+- When splitting a sentence, carry its connective and attribution into the new sentence. Added after a probe showed splits dropping "though" and turning "citing X" into "because of X". The connective rule fixed the dropped contrast (0/2 to 2/2 runs). Attribution needed two changes: a split-sentence example in the punctuation reference kept "citing" in one of two runs, and a Preserve Meaning rule alone kept it in both runs but lost the contrast in both. With both in place, both runs kept the contrast and the attribution. Two samples per revision cannot rule out chance; rerun with more samples before treating any revision as better.
 
 The operational version is in [punctuation for structure](../references/punctuation_for_structure.md).
 

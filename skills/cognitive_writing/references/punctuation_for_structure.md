@@ -18,7 +18,14 @@ Remove the phrase between the marks. If the sentence still stands and the phrase
 
 Allow one level of interruption per sentence. Close every pair; a lone dash or unclosed parenthesis restores the ambiguity.
 
-When you split a sentence, carry its connective into the new sentence so the relation survives. "The build is ready, though legal has not signed off" becomes "The build is ready. However, legal has not signed off", not "The build is ready. Legal has not signed off." Keep attribution too: "support, citing ticket volume, wants a delay" does not become "because of ticket volume, support wants a delay."
+## Splitting a sentence
+
+A split removes the punctuation that held two ideas together, so carry everything that marked their relation into the new sentences.
+
+- **Connectives:** "The build is ready, though legal has not signed off" becomes "The build is ready. However, legal has not signed off", not "The build is ready. Legal has not signed off."
+- **Attribution:** an aside such as "citing", "according to", or "argues" says whose reason or claim it is. Keep that verb when you move the aside. "Support, citing ticket volume, wants a delay" becomes "Support wants a delay, citing ticket volume", not "Support wants a delay because of ticket volume." The second version states the cause as the writer's own claim.
+
+After a split, compare each new sentence with the original and check that no relation or attribution was lost.
 
 ## Semicolon-separated lists
 
