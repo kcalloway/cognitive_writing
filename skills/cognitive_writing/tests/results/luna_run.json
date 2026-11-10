@@ -15,10 +15,10 @@
       "revised": "Proposed uncommitted skill"
     },
     "candidate_sha256": {
-      "skills/cognitive_science_writing/SKILL.md": "129e59e1f1c0e2c2c78309c27274c7b71d7d36a1a8cb0ad9544e1e41148e8f60",
-      "skills/cognitive_science_writing/references/de_zombification.md": "06609f7ac432e5631251939613f7d423f2314308015fd2f4f8099190f8b7cd82",
-      "skills/cognitive_science_writing/references/epistemic_calibration.md": "fee49a204b9545028b4e4fa10897b6d92a6c540f37cdb5bbce085193681ec2db",
-      "skills/cognitive_science_writing/references/macro_templates.md": "d869ae93edd89f01236dc81d2c76d5abce70d9118597fb88e6785b89bd52d0b9"
+      "skills/cognitive_writing/SKILL.md": "129e59e1f1c0e2c2c78309c27274c7b71d7d36a1a8cb0ad9544e1e41148e8f60",
+      "skills/cognitive_writing/references/de_zombification.md": "06609f7ac432e5631251939613f7d423f2314308015fd2f4f8099190f8b7cd82",
+      "skills/cognitive_writing/references/epistemic_calibration.md": "fee49a204b9545028b4e4fa10897b6d92a6c540f37cdb5bbce085193681ec2db",
+      "skills/cognitive_writing/references/macro_templates.md": "d869ae93edd89f01236dc81d2c76d5abce70d9118597fb88e6785b89bd52d0b9"
     },
     "input_sha256": "da4893ab35f1a5c0dda794b652640950f17256f968de13bb3ee6aaef889ebca0",
     "limitations": [

@@ -14,7 +14,7 @@ class EvaluationRecordTests(unittest.TestCase):
     def setUp(self) -> None:
         """Load case definitions, generated outputs, and independent assessments."""
         self.root = Path(__file__).resolve().parents[2]
-        self.skill = self.root / "skills/cognitive_science_writing"
+        self.skill = self.root / "skills/cognitive_writing"
         self.config_path = self.skill / "tests/cases.yaml"
         self.inputs = json.loads((self.skill / "tests/results/committed_inputs.json").read_text())
         self.config = yaml.safe_load(self.inputs["cases_yaml"])

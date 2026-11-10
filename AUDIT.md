@@ -28,7 +28,7 @@ These are editorial preferences and accuracy constraints informed by research, n
 | Economy | Use proportionate detail and intervention. | Fewer words alone are not better. |
 | Stylistic compliance | Use connected reasoning, purposeful structure, direct verbs, and concise qualifications. | An editorial goal; no inference about learning follows. |
 
-Each dimension has 0–2 anchors in [cases.yaml](skills/cognitive_science_writing/tests/cases.yaml). The combined gate requires fidelity, task fit, and style at 2, with comprehensibility and economy at least 1. Separate counts expose trade-offs rather than concealing them in an average. A failed behavioral gate remains a recorded finding; repository tests verify evidence integrity rather than requiring favorable model scores.
+Each dimension has 0–2 anchors in [cases.yaml](skills/cognitive_writing/tests/cases.yaml). The combined gate requires fidelity, task fit, and style at 2, with comprehensibility and economy at least 1. Separate counts expose trade-offs rather than concealing them in an average. A failed behavioral gate remains a recorded finding; repository tests verify evidence integrity rather than requiring favorable model scores.
 
 ## Matched Luna test
 
@@ -195,6 +195,6 @@ The following are complete outputs from the follow-up comparison. Controls are r
 
 ## Evidence and verification
 
-[Current complete outputs](skills/cognitive_science_writing/tests/results/luna_run.json) record prompts, selected model, condition mapping, instruction hashes, limitations, and the blinding key. [Current blind scores](skills/cognitive_science_writing/tests/results/luna_scores.json), [initial outputs](skills/cognitive_science_writing/tests/results/luna_initial_run.json), and [initial scores](skills/cognitive_science_writing/tests/results/luna_initial_scores.json) remain separate. Historical comparison files retain their earlier rubric through `committed_inputs.json`; their pass counts are not directly comparable to the five-dimension rubric.
+[Current complete outputs](skills/cognitive_writing/tests/results/luna_run.json) record prompts, selected model, condition mapping, instruction hashes, limitations, and the blinding key. [Current blind scores](skills/cognitive_writing/tests/results/luna_scores.json), [initial outputs](skills/cognitive_writing/tests/results/luna_initial_run.json), and [initial scores](skills/cognitive_writing/tests/results/luna_initial_scores.json) remain separate. Historical comparison files retain their earlier rubric through `committed_inputs.json`; their pass counts are not directly comparable to the five-dimension rubric.
 
 The skill validator passed, and all 23 repository unit/integration checks passed. These checks validate asset structure, fixture coverage, current instruction hashes, historical snapshots, randomized-label mappings, and complete assessment records. They do not certify that generated writing meets every editorial goal. No human reading test, repeated-sample reliability estimate, or monetary-cost comparison was performed. Sampling settings and exact backend revision were not captured; each condition shared host defaults and a batch context.

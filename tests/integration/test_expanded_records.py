@@ -14,7 +14,7 @@ class ExpandedRecordTests(unittest.TestCase):
     def setUp(self) -> None:
         """Load the policy, output matrix, and anonymous assessments."""
         self.root = Path(__file__).resolve().parents[2]
-        self.directory = self.root / "skills/cognitive_science_writing/tests"
+        self.directory = self.root / "skills/cognitive_writing/tests"
         self.policy = yaml.safe_load((self.directory / "evaluation.yaml").read_text())
         self.suites = {
             name: yaml.safe_load((self.directory / name).read_text())["cases"]
@@ -55,7 +55,7 @@ class ExpandedRecordTests(unittest.TestCase):
         """Tie results to actual instructions, case definitions, and evidence sources."""
         hashes = self.run["metadata"]["source_sha256"]
         required = {
-            "skills/cognitive_science_writing/SKILL.md",
+            "skills/cognitive_writing/SKILL.md",
             *(str((self.directory / name).relative_to(self.root)) for name in (
                 *self.policy["suites"], "evaluation.yaml", "evaluator_facts.md",
             )),

@@ -12,7 +12,7 @@ class ExpandedSuiteTests(unittest.TestCase):
 
     def setUp(self) -> None:
         """Load the configured suites and shared policy."""
-        self.directory = Path(__file__).resolve().parents[2] / "skills/cognitive_science_writing/tests"
+        self.directory = Path(__file__).resolve().parents[2] / "skills/cognitive_writing/tests"
         self.policy = yaml.safe_load((self.directory / "evaluation.yaml").read_text())
         self.suites = {
             name: yaml.safe_load((self.directory / name).read_text())["cases"]

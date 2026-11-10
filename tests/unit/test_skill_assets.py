@@ -14,7 +14,7 @@ class SkillAssetTests(unittest.TestCase):
     def setUp(self) -> None:
         """Locate resources relative to this test file."""
         self.root = Path(__file__).resolve().parents[2]
-        self.skill = self.root / "skills/cognitive_science_writing"
+        self.skill = self.root / "skills/cognitive_writing"
         self.config = yaml.safe_load((self.skill / "tests/cases.yaml").read_text())
 
     def test_frontmatter_is_discoverable(self) -> None:
