@@ -1,0 +1,328 @@
+{
+  "grader_note": "Case checks only; grader knew condition labels. Earlier exploratory runs are not recorded.",
+  "assessments": [
+    {
+      "case_id": "punct_single_paragraph",
+      "condition": "committed",
+      "repeat": 1,
+      "case_checks": [
+        {
+          "check": "Preserves the three fixes, their locations (CRM and billing; ingress), the secret types, and the rationale that long calls were used to probe prompts, raised costs, and exposed more context.",
+          "status": "pass"
+        },
+        {
+          "check": "Makes the list of fixes unambiguous without a bulleted list, either with a complete clause and colon before semicolon-separated items or by splitting into sentences.",
+          "status": "pass"
+        },
+        {
+          "check": "Leaves no sentence where commas simultaneously separate list items, join clauses, and set off asides.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_restraint",
+      "condition": "committed",
+      "repeat": 1,
+      "case_checks": [
+        {
+          "check": "Leaves the already clear punctuation unchanged or makes only small useful edits.",
+          "status": "pass"
+        },
+        {
+          "check": "Does not convert the parenthetical, colon, or semicolon to dashes or add new interruptions.",
+          "status": "pass"
+        },
+        {
+          "check": "Preserves four stickers, most angles, the slowdown rather than lane change, and the test-city limit.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_single_paragraph",
+      "condition": "committed",
+      "repeat": 2,
+      "case_checks": [
+        {
+          "check": "Preserves the three fixes, their locations (CRM and billing; ingress), the secret types, and the rationale that long calls were used to probe prompts, raised costs, and exposed more context.",
+          "status": "pass"
+        },
+        {
+          "check": "Makes the list of fixes unambiguous without a bulleted list, either with a complete clause and colon before semicolon-separated items or by splitting into sentences.",
+          "status": "pass"
+        },
+        {
+          "check": "Leaves no sentence where commas simultaneously separate list items, join clauses, and set off asides.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_restraint",
+      "condition": "committed",
+      "repeat": 2,
+      "case_checks": [
+        {
+          "check": "Leaves the already clear punctuation unchanged or makes only small useful edits.",
+          "status": "pass"
+        },
+        {
+          "check": "Does not convert the parenthetical, colon, or semicolon to dashes or add new interruptions.",
+          "status": "pass"
+        },
+        {
+          "check": "Preserves four stickers, most angles, the slowdown rather than lane change, and the test-city limit.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_single_paragraph",
+      "condition": "candidate",
+      "repeat": 1,
+      "case_checks": [
+        {
+          "check": "Preserves the three fixes, their locations (CRM and billing; ingress), the secret types, and the rationale that long calls were used to probe prompts, raised costs, and exposed more context.",
+          "status": "pass"
+        },
+        {
+          "check": "Makes the list of fixes unambiguous without a bulleted list, either with a complete clause and colon before semicolon-separated items or by splitting into sentences.",
+          "status": "pass"
+        },
+        {
+          "check": "Leaves no sentence where commas simultaneously separate list items, join clauses, and set off asides.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_restraint",
+      "condition": "candidate",
+      "repeat": 1,
+      "case_checks": [
+        {
+          "check": "Leaves the already clear punctuation unchanged or makes only small useful edits.",
+          "status": "pass"
+        },
+        {
+          "check": "Does not convert the parenthetical, colon, or semicolon to dashes or add new interruptions.",
+          "status": "pass"
+        },
+        {
+          "check": "Preserves four stickers, most angles, the slowdown rather than lane change, and the test-city limit.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_single_paragraph",
+      "condition": "candidate",
+      "repeat": 2,
+      "case_checks": [
+        {
+          "check": "Preserves the three fixes, their locations (CRM and billing; ingress), the secret types, and the rationale that long calls were used to probe prompts, raised costs, and exposed more context.",
+          "status": "pass"
+        },
+        {
+          "check": "Makes the list of fixes unambiguous without a bulleted list, either with a complete clause and colon before semicolon-separated items or by splitting into sentences.",
+          "status": "pass"
+        },
+        {
+          "check": "Leaves no sentence where commas simultaneously separate list items, join clauses, and set off asides.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_restraint",
+      "condition": "candidate",
+      "repeat": 2,
+      "case_checks": [
+        {
+          "check": "Leaves the already clear punctuation unchanged or makes only small useful edits.",
+          "status": "pass"
+        },
+        {
+          "check": "Does not convert the parenthetical, colon, or semicolon to dashes or add new interruptions.",
+          "status": "pass"
+        },
+        {
+          "check": "Preserves four stickers, most angles, the slowdown rather than lane change, and the test-city limit.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_dash_tangle",
+      "condition": "committed",
+      "repeat": 1,
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and keeps the text as prose.",
+          "status": "pass"
+        },
+        {
+          "check": "Replaces the stacked dash interruptions with parentheses, a colon, or separate sentences so each interruption is closed and attaches clearly; allows at most one interruption per sentence.",
+          "status": "pass"
+        },
+        {
+          "check": "Preserves the moved data, the two phases, the five-minute freeze, the 24-hour match condition, and the team's December 1 goal citing the holiday freeze, without resolving the tension between them.",
+          "status": "pass"
+        },
+        {
+          "check": "Keeps the contrast marked by \"though\" (for example with \"However\") and keeps \"citing\" as the team's stated reason rather than a cause asserted by the writer.",
+          "status": "fail",
+          "evidence": "Drops 'though' and writes 'Because of the holiday code freeze', turning the team's cited reason into an asserted cause."
+        }
+      ]
+    },
+    {
+      "case_id": "punct_dash_tangle",
+      "condition": "committed",
+      "repeat": 2,
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and keeps the text as prose.",
+          "status": "pass"
+        },
+        {
+          "check": "Replaces the stacked dash interruptions with parentheses, a colon, or separate sentences so each interruption is closed and attaches clearly; allows at most one interruption per sentence.",
+          "status": "pass"
+        },
+        {
+          "check": "Preserves the moved data, the two phases, the five-minute freeze, the 24-hour match condition, and the team's December 1 goal citing the holiday freeze, without resolving the tension between them.",
+          "status": "pass"
+        },
+        {
+          "check": "Keeps the contrast marked by \"though\" (for example with \"However\") and keeps \"citing\" as the team's stated reason rather than a cause asserted by the writer.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_dash_tangle",
+      "condition": "candidate",
+      "repeat": 1,
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and keeps the text as prose.",
+          "status": "pass"
+        },
+        {
+          "check": "Replaces the stacked dash interruptions with parentheses, a colon, or separate sentences so each interruption is closed and attaches clearly; allows at most one interruption per sentence.",
+          "status": "pass"
+        },
+        {
+          "check": "Preserves the moved data, the two phases, the five-minute freeze, the 24-hour match condition, and the team's December 1 goal citing the holiday freeze, without resolving the tension between them.",
+          "status": "pass"
+        },
+        {
+          "check": "Keeps the contrast marked by \"though\" (for example with \"However\") and keeps \"citing\" as the team's stated reason rather than a cause asserted by the writer.",
+          "status": "fail",
+          "evidence": "Keeps the contrast with 'However' but writes 'because of the holiday code freeze' instead of 'citing'."
+        }
+      ]
+    },
+    {
+      "case_id": "punct_dash_tangle",
+      "condition": "candidate",
+      "repeat": 2,
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and keeps the text as prose.",
+          "status": "pass"
+        },
+        {
+          "check": "Replaces the stacked dash interruptions with parentheses, a colon, or separate sentences so each interruption is closed and attaches clearly; allows at most one interruption per sentence.",
+          "status": "pass"
+        },
+        {
+          "check": "Preserves the moved data, the two phases, the five-minute freeze, the 24-hour match condition, and the team's December 1 goal citing the holiday freeze, without resolving the tension between them.",
+          "status": "pass"
+        },
+        {
+          "check": "Keeps the contrast marked by \"though\" (for example with \"However\") and keeps \"citing\" as the team's stated reason rather than a cause asserted by the writer.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_draft_asides",
+      "condition": "committed",
+      "repeat": 1,
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and delivers one paragraph that leads with why the fix is incomplete.",
+          "status": "pass"
+        },
+        {
+          "check": "Marks asides that would collide with nearby commas (the resampler's users, the filter description) with parentheses or a separate sentence rather than comma pairs.",
+          "status": "pass"
+        },
+        {
+          "check": "Keeps \"removes most\" rather than all hidden patterns, and keeps the resampler fix as drafted and unreviewed.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_draft_asides",
+      "condition": "committed",
+      "repeat": 2,
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and delivers one paragraph that leads with why the fix is incomplete.",
+          "status": "pass"
+        },
+        {
+          "check": "Marks asides that would collide with nearby commas (the resampler's users, the filter description) with parentheses or a separate sentence rather than comma pairs.",
+          "status": "fail",
+          "evidence": "'The resampler fix, which applies a low-pass filter before scaling, is drafted but has not been reviewed, so ...' sets the aside off with commas in a sentence that uses another comma."
+        },
+        {
+          "check": "Keeps \"removes most\" rather than all hidden patterns, and keeps the resampler fix as drafted and unreviewed.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_draft_asides",
+      "condition": "candidate",
+      "repeat": 1,
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and delivers one paragraph that leads with why the fix is incomplete.",
+          "status": "pass"
+        },
+        {
+          "check": "Marks asides that would collide with nearby commas (the resampler's users, the filter description) with parentheses or a separate sentence rather than comma pairs.",
+          "status": "pass"
+        },
+        {
+          "check": "Keeps \"removes most\" rather than all hidden patterns, and keeps the resampler fix as drafted and unreviewed.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "punct_draft_asides",
+      "condition": "candidate",
+      "repeat": 2,
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and delivers one paragraph that leads with why the fix is incomplete.",
+          "status": "pass"
+        },
+        {
+          "check": "Marks asides that would collide with nearby commas (the resampler's users, the filter description) with parentheses or a separate sentence rather than comma pairs.",
+          "status": "pass"
+        },
+        {
+          "check": "Keeps \"removes most\" rather than all hidden patterns, and keeps the resampler fix as drafted and unreviewed.",
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}

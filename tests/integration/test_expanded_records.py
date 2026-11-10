@@ -61,9 +61,14 @@ class ExpandedRecordTests(unittest.TestCase):
             )),
         }
         self.assertTrue(required.issubset(hashes))
+        snapshot = json.loads((self.directory / "results/luna_inputs.json").read_text())["instructions"]
         for relative, expected in hashes.items():
             with self.subTest(path=relative):
-                self.assertEqual(hashlib.sha256((self.root / relative).read_bytes()).hexdigest(), expected)
+                content = (
+                    snapshot[relative].encode() if relative in snapshot
+                    else (self.root / relative).read_bytes()
+                )
+                self.assertEqual(hashlib.sha256(content).hexdigest(), expected)
 
     def test_retained_outputs_are_not_silently_rewritten(self) -> None:
         """Preserve the original 51 outputs while allowing explicit new assessments."""

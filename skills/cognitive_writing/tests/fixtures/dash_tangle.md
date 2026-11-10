@@ -1,0 +1,1 @@
+The migration — which moves sessions, carts, and saved payment methods to the new store — runs in two phases — a shadow write, then a cutover — and the cutover, which needs a five-minute write freeze, cannot start until shadow writes match for 24 hours, though the team, citing the holiday code freeze, wants to finish by December 1.

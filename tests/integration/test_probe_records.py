@@ -1,0 +1,60 @@
+"""Tie the targeted punctuation probe to the live instructions it evaluated."""
+
+import hashlib
+import json
+from pathlib import Path
+import unittest
+
+import yaml
+
+
+class PunctuationProbeRecordTests(unittest.TestCase):
+    """Require fresh probe evidence whenever the live skill changes."""
+
+    def setUp(self) -> None:
+        """Load the probe cases, outputs, and assessments."""
+        self.root = Path(__file__).resolve().parents[2]
+        self.skill = self.root / "skills/cognitive_writing"
+        self.tests = self.skill / "tests"
+        self.cases = yaml.safe_load((self.tests / "punctuation_cases.yaml").read_text())["cases"]
+        self.run = json.loads((self.tests / "results/punctuation_probe_run.json").read_text())
+        self.scores = json.loads((self.tests / "results/punctuation_probe_scores.json").read_text())["assessments"]
+
+    def test_live_instructions_match_recorded_hashes(self) -> None:
+        """Fail when the skill or probe changes without a new recorded run."""
+        hashes = self.run["metadata"]["source_sha256"]
+        live = {
+            str(path.relative_to(self.root))
+            for path in (self.skill / "SKILL.md", *(self.skill / "references").glob("*.md"))
+        }
+        self.assertTrue(live.issubset(hashes))
+        for relative, expected in hashes.items():
+            with self.subTest(path=relative):
+                self.assertEqual(hashlib.sha256((self.root / relative).read_bytes()).hexdigest(), expected)
+
+    def test_prompts_match_case_sources(self) -> None:
+        """Record exactly the user-facing input, without evaluator checks."""
+        prompts = {entry["id"]: entry["prompt"] for entry in self.run["prompts"]}
+        self.assertEqual(set(prompts), {case["id"] for case in self.cases})
+        for case in self.cases:
+            parts = (case["prompt"],) + tuple(
+                (self.tests / case[key]).read_text() for key in ("fixture",) if key in case
+            )
+            with self.subTest(case=case["id"]):
+                self.assertEqual(prompts[case["id"]], "\n\n".join(parts))
+
+    def test_every_output_has_a_complete_assessment(self) -> None:
+        """Require each sample to be scored on every case check, with evidence for failures."""
+        checks = {case["id"]: case["checks"] for case in self.cases}
+        samples = {(o["case_id"], o["condition"], o["repeat"]) for o in self.run["outputs"]}
+        self.assertTrue(all(o["text"].strip() for o in self.run["outputs"]))
+        self.assertEqual(set(self.run["metadata"]["conditions"]), {o["condition"] for o in self.run["outputs"]})
+        assessed = {(a["case_id"], a["condition"], a["repeat"]): a for a in self.scores}
+        self.assertEqual(set(assessed), samples)
+        for key, assessment in assessed.items():
+            with self.subTest(sample=key):
+                self.assertEqual([c["check"] for c in assessment["case_checks"]], checks[key[0]])
+                for check in assessment["case_checks"]:
+                    self.assertIn(check["status"], {"pass", "fail", "not_applicable"})
+                    if check["status"] != "pass":
+                        self.assertTrue(check.get("evidence", "").strip())

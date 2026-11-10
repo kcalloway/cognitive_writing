@@ -14,5 +14,8 @@ The [research synthesis](cognitive_science_for_clear_writing.md) motivates the s
 | Compress shared qualifications; retain distinct consequential limits | Accuracy constraint and editorial default | Readers can assess evidence without repeated hedges or irrelevant disclosures. |
 | Use refutation for demonstrably false beliefs | Research-informed option | The correction is understood without treating legitimate disagreement as ignorance. |
 | Preserve objections and avoid manipulative personalization | Editorial constraint | Arguments remain faithful to the evidence and the reader's stated concerns. |
+| Choose dashes, parentheses, commas, or semicolons by the boundary they mark; introduce semicolon lists with a colon | Qualitative best practice ([notes](qualitative_best_practices.md#punctuation-for-structure)) | Readers attach each phrase correctly on first reading; the rule yields to a house style that disallows dashes. |
+
+The skill follows two tracks of guidance. Empirical guidance comes from the research synthesis. Qualitative guidance comes from editorial practice and usage conventions, collected in [qualitative best practices](qualitative_best_practices.md). The skill follows both and defers to the empirical track when they conflict.
 
 Neither reader satisfaction nor model-rated stylistic quality establishes accuracy or learning. The [evaluation suite](../tests/test_suite.md) separates fidelity, task fit, comprehensibility, economy, and stylistic compliance. Style is an explicit editorial goal, not a scientific proxy for comprehension. Fidelity is a minimum constraint, not a reason to maximize caveats.

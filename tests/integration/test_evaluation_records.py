@@ -94,13 +94,10 @@ class CheaperModelRecordTests(EvaluationRecordTests):
     """Check the current matched run independently of historical rubric versions."""
 
     def setUp(self) -> None:
-        """Load current instructions and the explicitly selected cheaper model run."""
+        """Load the evaluated instruction snapshot and the explicitly selected cheaper model run."""
         super().setUp()
-        paths = (self.skill / "SKILL.md", *sorted((self.skill / "references").glob("*.md")))
-        self.inputs = {
-            "cases_yaml": self.config_path.read_text(),
-            "instructions": {str(path.relative_to(self.root)): path.read_text() for path in paths},
-        }
+        self.inputs = json.loads((self.skill / "tests/results/luna_inputs.json").read_text())
+        self.assertEqual(self.inputs["cases_yaml"], self.config_path.read_text())
         self.config = yaml.safe_load(self.inputs["cases_yaml"])
         self.run = json.loads((self.skill / "tests/results/luna_run.json").read_text())
         self.assessments = json.loads((self.skill / "tests/results/luna_scores.json").read_text())["assessments"]

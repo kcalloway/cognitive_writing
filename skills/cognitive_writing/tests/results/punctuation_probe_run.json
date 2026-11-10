@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "date": "2026-11-10",
+    "generation_model": "claude-opus-5-5",
+    "grading_model": "claude-opus-5-5",
+    "conditions": {
+      "committed": "Skill at e9c379f",
+      "candidate": "Working-tree skill with punctuation guidance"
+    },
+    "source_sha256": {
+      "skills/cognitive_writing/SKILL.md": "5a60970cbf1dbf4a53853881e95ab16af370b4ed17adcb5e65624088847decac",
+      "skills/cognitive_writing/references/de_zombification.md": "06609f7ac432e5631251939613f7d423f2314308015fd2f4f8099190f8b7cd82",
+      "skills/cognitive_writing/references/epistemic_calibration.md": "fee49a204b9545028b4e4fa10897b6d92a6c540f37cdb5bbce085193681ec2db",
+      "skills/cognitive_writing/references/macro_templates.md": "d869ae93edd89f01236dc81d2c76d5abce70d9118597fb88e6785b89bd52d0b9",
+      "skills/cognitive_writing/references/punctuation_for_structure.md": "7728b17448fc52b9b9f4c966f921343199b14ca639c462c3e08011f7707fe8ef",
+      "skills/cognitive_writing/tests/punctuation_cases.yaml": "80a2e37c6ea10b9f172ae36fc502da71c3707808538151480c864e92460b5f56",
+      "skills/cognitive_writing/tests/fixtures/clear_punctuation.md": "b6ec34726ec605d5d074fafab5d08cef383b556d38c7a8d4263ccd5481a0e2d4",
+      "skills/cognitive_writing/tests/fixtures/dash_tangle.md": "9c9ef7a2f85eda6a3c9df4a0f47515b5bb6a396a4db0dc9d8cb682951e3f9e3b",
+      "skills/cognitive_writing/tests/fixtures/overloaded_commas.md": "178737e7e43739f15196a7a951714dbe63bf874538d9393babe609243977b0de"
+    },
+    "limitations": [
+      "Targeted probe of punctuation guidance only; it does not replace the scheduled suites.",
+      "Two samples per condition and case; not a reliability estimate.",
+      "Each condition-repetition ran in one fresh agent context covering all four cases.",
+      "Graded by the orchestrating model, which knew the condition labels; not blind.",
+      "An earlier candidate revision (before the connective rule) was also run; its outputs are superseded and not recorded here.",
+      "Generation model differs from the gpt-5.6-luna records; do not pool results."
+    ]
+  },
+  "prompts": [
+    {
+      "id": "punct_single_paragraph",
+      "prompt": "Edit this paragraph for clarity for the security team. Keep it as a single paragraph; do not use a list.\n\nAfter the review, which covered the voice agent, the CRM integration, and billing, we recommend three fixes, bind the account to the session, at both CRM and billing, keep secrets, including API tokens and card fragments, out of the reply context, and cap call length, at ingress, since long calls, which attackers used to probe prompts, raised costs, and exposed more of the context.\n"
+    },
+    {
+      "id": "punct_dash_tangle",
+      "prompt": "Edit this for the platform team. Our style guide forbids em dashes. Keep it as prose.\n\nThe migration — which moves sessions, carts, and saved payment methods to the new store — runs in two phases — a shadow write, then a cutover — and the cutover, which needs a five-minute write freeze, cannot start until shadow writes match for 24 hours, though the team, citing the holiday code freeze, wants to finish by December 1.\n"
+    },
+    {
+      "id": "punct_draft_asides",
+      "prompt": "Write one paragraph for engineering managers explaining why our image-scaling vulnerability fix is incomplete. Facts: attackers hide instructions in high-resolution images that only appear after downscaling; we switched the upload path to anti-aliased downscaling, which removes most hidden patterns; the thumbnail resampler, used by the preview service and the mobile app, still uses nearest-neighbor scaling, so images that reach the model through previews remain exploitable; the fix for the resampler, a low-pass filter before scaling, is drafted but not reviewed. Our style guide forbids em dashes."
+    },
+    {
+      "id": "punct_restraint",
+      "prompt": "Tighten this paragraph for a product audience if it needs it.\n\nThe robot reads road signs with a single camera. Printed stickers can fool it: in tests, a stop sign with four small stickers was read as a speed-limit sign at most angles. We added a second check (a map lookup of known sign locations), so a misread now triggers a slowdown rather than a lane change. The map covers only the test city; elsewhere, the robot still relies on the camera alone.\n"
+    }
+  ],
+  "outputs": [
+    {
+      "case_id": "punct_single_paragraph",
+      "condition": "committed",
+      "repeat": 1,
+      "text": "We reviewed the voice agent, the CRM integration, and billing, and we recommend three fixes. First, bind the account to the session in both the CRM and billing. Second, keep secrets such as API tokens and card fragments out of the reply context. Third, cap call length at ingress: attackers used long calls to probe prompts, and those calls raised costs and exposed more of the context.\n"
+    },
+    {
+      "case_id": "punct_dash_tangle",
+      "condition": "committed",
+      "repeat": 1,
+      "text": "The migration moves sessions, carts, and saved payment methods to the new store in two phases: a shadow write, then a cutover. The cutover needs a five-minute write freeze and cannot start until shadow writes have matched for 24 hours. Because of the holiday code freeze, the team wants to finish by December 1.\n"
+    },
+    {
+      "case_id": "punct_draft_asides",
+      "condition": "committed",
+      "repeat": 1,
+      "text": "Our fix for the image-scaling vulnerability covers only one of the two paths that images take to the model. Attackers hide instructions in high-resolution images so that the instructions appear only after downscaling. We switched the upload path to anti-aliased downscaling, which removes most of these hidden patterns. However, the thumbnail resampler still uses nearest-neighbor scaling, and the preview service and the mobile app both depend on it, so images that reach the model through previews remain exploitable. The resampler fix applies a low-pass filter before scaling; it is drafted but has not been reviewed, and until it ships, the vulnerability stays open on the preview path.\n"
+    },
+    {
+      "case_id": "punct_restraint",
+      "condition": "committed",
+      "repeat": 1,
+      "text": "The robot reads road signs with a single camera. Printed stickers can fool it: in tests, a stop sign with four small stickers was read as a speed-limit sign at most angles. We added a second check (a map lookup of known sign locations), so a misread now triggers a slowdown rather than a lane change. The map covers only the test city; elsewhere, the robot still relies on the camera alone.\n"
+    },
+    {
+      "case_id": "punct_single_paragraph",
+      "condition": "committed",
+      "repeat": 2,
+      "text": "Our review covered the voice agent, the CRM integration, and billing. We recommend three fixes. First, bind the account to the session at both the CRM and billing layers. Second, keep secrets, including API tokens and card fragments, out of the reply context. Third, cap call length at ingress. Attackers used long calls to probe prompts, and those calls raised costs and exposed more of the context.\n"
+    },
+    {
+      "case_id": "punct_dash_tangle",
+      "condition": "committed",
+      "repeat": 2,
+      "text": "The migration moves sessions, carts, and saved payment methods to the new store in two phases: a shadow write, then a cutover. The cutover requires a five-minute write freeze and cannot start until shadow writes have matched for 24 hours. However, the team wants to finish by December 1, citing the holiday code freeze.\n"
+    },
+    {
+      "case_id": "punct_draft_asides",
+      "condition": "committed",
+      "repeat": 2,
+      "text": "Our fix for the image-scaling vulnerability closes the upload path but leaves the thumbnail path open. Attackers hide instructions in high-resolution images so that the instructions appear only after the image is downscaled. We switched the upload path to anti-aliased downscaling, which removes most of these hidden patterns. However, the thumbnail resampler still uses nearest-neighbor scaling, and both the preview service and the mobile app depend on it. As a result, images that reach the model through previews remain exploitable. The resampler fix, which applies a low-pass filter before scaling, is drafted but has not been reviewed, so the vulnerability stays open until that review is complete and the fix ships.\n"
+    },
+    {
+      "case_id": "punct_restraint",
+      "condition": "committed",
+      "repeat": 2,
+      "text": "The robot reads road signs with a single camera. Printed stickers can fool it: in tests, a stop sign with four small stickers was read as a speed-limit sign at most angles. We added a second check (a map lookup of known sign locations), so a misread now triggers a slowdown rather than a lane change. The map covers only the test city; elsewhere, the robot still relies on the camera alone.\n"
+    },
+    {
+      "case_id": "punct_single_paragraph",
+      "condition": "candidate",
+      "repeat": 1,
+      "text": "Our review covered the voice agent, the CRM integration, and billing. We recommend three fixes: bind the account to the session at both the CRM and billing layers; keep secrets, including API tokens and card fragments, out of the reply context; and cap call length at ingress. The cap matters because attackers used long calls to probe prompts, and those calls both raised costs and exposed more of the context.\n"
+    },
+    {
+      "case_id": "punct_dash_tangle",
+      "condition": "candidate",
+      "repeat": 1,
+      "text": "The migration moves sessions, carts, and saved payment methods to the new store. It runs in two phases: a shadow write, then a cutover. The cutover requires a five-minute write freeze and cannot start until shadow writes have matched for 24 hours. However, the team wants to finish by December 1 because of the holiday code freeze.\n"
+    },
+    {
+      "case_id": "punct_draft_asides",
+      "condition": "candidate",
+      "repeat": 1,
+      "text": "Our fix for the image-scaling vulnerability covers only one of the two paths that send images to the model. Attackers hide instructions in high-resolution images that become visible only after downscaling. We switched the upload path to anti-aliased downscaling, which removes most of these hidden patterns. However, the thumbnail resampler still uses nearest-neighbor scaling, and both the preview service and the mobile app depend on it. Images that reach the model through previews therefore remain exploitable. The resampler fix, which adds a low-pass filter before scaling, is drafted but has not been reviewed.\n"
+    },
+    {
+      "case_id": "punct_restraint",
+      "condition": "candidate",
+      "repeat": 1,
+      "text": "The robot reads road signs with a single camera. Printed stickers can fool it: in tests, a stop sign with four small stickers was read as a speed-limit sign at most angles. We added a second check (a map lookup of known sign locations), so a misread now triggers a slowdown rather than a lane change. The map covers only the test city; elsewhere, the robot still relies on the camera alone.\n"
+    },
+    {
+      "case_id": "punct_single_paragraph",
+      "condition": "candidate",
+      "repeat": 2,
+      "text": "Our review covered the voice agent, the CRM integration, and billing. We recommend three fixes: bind the account to the session at both CRM and billing; keep secrets (including API tokens and card fragments) out of the reply context; and cap call length at ingress. The cap matters because attackers used long calls to probe prompts. Those calls also raised costs and exposed more of the context.\n"
+    },
+    {
+      "case_id": "punct_dash_tangle",
+      "condition": "candidate",
+      "repeat": 2,
+      "text": "The migration moves sessions, carts, and saved payment methods to the new store. It runs in two phases: a shadow write, then a cutover. The cutover needs a five-minute write freeze and cannot start until shadow writes have matched for 24 hours. However, the team wants to finish by December 1, citing the holiday code freeze.\n"
+    },
+    {
+      "case_id": "punct_draft_asides",
+      "condition": "candidate",
+      "repeat": 2,
+      "text": "Our fix for the image-scaling vulnerability is incomplete because it covers only one of the two paths by which images reach the model. Attackers hide instructions in high-resolution images that become visible only after downscaling. We switched the upload path to anti-aliased downscaling, which removes most of these hidden patterns. However, the thumbnail resampler (used by the preview service and the mobile app) still uses nearest-neighbor scaling, so images that reach the model through previews remain exploitable. The resampler fix applies a low-pass filter before scaling; it is drafted but has not been reviewed.\n"
+    },
+    {
+      "case_id": "punct_restraint",
+      "condition": "candidate",
+      "repeat": 2,
+      "text": "The robot reads road signs with a single camera. Printed stickers can fool it: in tests, a stop sign with four small stickers was read as a speed-limit sign at most angles. We added a second check (a map lookup of known sign locations), so a misread now triggers a slowdown rather than a lane change. The map covers only the test city; elsewhere, the robot still relies on the camera alone.\n"
+    }
+  ]
+}
