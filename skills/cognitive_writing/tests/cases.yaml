@@ -21,8 +21,9 @@ cases:
     validation clear.
   checks:
   - Distinguishes proposal from approval; does not invent an owner or benchmark.
-  - Explains how separating queue traffic could address contention without guaranteeing removal of all
-    locks.
+  - Relates the proposal to the contention only as far as the facts allow (the queue shares the database
+    where contention occurred). States any causal link between queue traffic and the contention as an
+    assumption to validate, not as fact, and does not guarantee removal of all locks.
   - Retains duplicate-delivery handling and the need to validate the proposal.
 - id: budget
   goal: decision

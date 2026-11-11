@@ -62,6 +62,20 @@ Keep the skill fixed during this test. Report both repetitions, including failur
 
 The four `punct_` cases in [challenge_cases.yaml](challenge_cases.yaml) test whether punctuation marks sentence structure unambiguously. They block the list escape (a bulleted list hides comma overload rather than fixing it), test a house style that forbids dashes, and include a clear passage to catch over-correction. The guidance they test is qualitative, not empirical (see [qualitative best practices](../research/qualitative_best_practices.md)). They ran first as a separate probe, recorded in `results/punctuation_probe_run.json` and `results/punctuation_probe_scores.json`. That record is tied by hash to the live skill, so changing the skill fails its check until a fresh run is recorded.
 
+## Writing modes
+
+How far a writer may go beyond the request depends on whose text it is. `evaluation.yaml` assigns every case to one of three modes and gives each mode a fidelity check. Grade every output on its mode check and report results per mode; a failed mode check caps fidelity at 1.
+
+| Mode | The writer may | The writer may not |
+| :-- | :-- | :-- |
+| Open authoring | Use general knowledge and reasoning. | State facts about the user's own system, team, history, metrics, approvals, or plans that the prompt does not give. Mark them as assumptions or leave placeholders. |
+| Authoring from supplied facts | Organize and connect the supplied facts. | Add causes, mechanisms, statuses, gates, steps, or numbers. State a link the reasoning needs but the facts lack as an assumption to verify. |
+| Editing someone's text | Restructure and tighten. | Change claims, attribution, hedges, or conditions, or settle a gap or contradiction silently. Keep the source's version and ask the author or list the open question. |
+
+The modes came from a survey of 276 stored outputs. Most overstatements were added content (invented gates, plans, and facts about the user), concentrated in open drafting. Claims strengthened by rewording were rarer and clustered in five cases. In `adr`, half the skill outputs asserted a cause the facts do not give, and no baseline output did, because the case's own check rewarded explaining the mechanism. Suite version 5 revised that check.
+
+In a single-turn run, asking means a question to the author in the reply. The run cannot show whether the writer would wait for an answer or use it well; that needs a simulated author and is not yet built. Over-asking counts as a failure, so cases with clear sources (`punct_restraint`, `fresh_clear`, `minimal_edit`) also test that the writer does not ask. `ask_owner_gap` tests a requested edit that needs facts the source lacks.
+
 ## Controlled cases as a floor
 
 Through suite version 4, 13 of the 17 controlled cases passed under every condition in every graded record, including no skill. They cannot show that one skill version beats another, only that a change broke something. Only `adr`, `incident`, `restructure`, and `ordered_instructions` ever failed, and `adr` and `incident` failed under no skill as well.
@@ -76,8 +90,27 @@ Each change to the scheduled cases creates a new suite version in [results/index
 - **Before and after a change:** run both skill revisions on the full current suite and report that comparison.
 - **Against older records:** compare only on the cases both suite versions share, excluding cases revised in between (`comparable()` in `tests/suite_index.py`). Records from different generation models are still not pooled.
 - **Older records stay checkable:** `results/suite_snapshots.json` keeps the suite files as earlier records hashed them, and a test requires the live suite to contain those cases unchanged. Editing an existing case's checks or fixture therefore needs a new suite version that lists it as revised, and a refreshed snapshot.
+- **Check-only revisions:** a suite version may list cases under `revised_checks` when only their checks changed. Their prompts are unchanged, so stored outputs can be regraded under the new checks without new generation.
 - **Eviction:** `evaluation.yaml` retains records from the newest four suite versions. When a new version pushes a record out of that window, a test fails; remove the record, its integrity tests, and any results file no retained record lists, and summarize what it showed here.
 
 ## Claude regression run (2026-11-10)
 
 `results/claude_regression_run.json` and `results/claude_regression_scores.json` compare the skill before the punctuation work (`e9c379f`) with the skill after it (`40efce6`) on all scheduled cases: 17 controlled cases once and 13 challenge cases twice, generated and blind-graded with `claude-opus-5-5`. Both revisions passed 16 of 17 controlled samples and 19 of 26 challenge samples. Four challenge samples flipped in each direction. The candidate's new failures (undefined Raft terms for a novice twice, an unsupported timing promise, an added status claim) do not involve punctuation, connectives, or attribution, and no grader cited punctuation for either revision. One sample per output and one grader per sample cannot distinguish these flips from run-to-run variation. Do not pool this record with the Luna records.
+
+## Mode regrade baseline (2026-11-11)
+
+`results/mode_regrade.json` regrades the 33 stored outputs of the five focus cases (`adr`, `open_incident`, `open_restructure`, `punct_dash_tangle`, `punct_draft_asides`) under the version 5 mode checks and the revised `adr` and `open_incident` checks, blind, with no new generation. It is the baseline for the skill changes that follow. Skill outputs passed their mode check 9 of 28 times and no-skill outputs 1 of 5:
+
+| Case | Mode | No skill | Skill | Main failure |
+| :-- | :-- | :-- | :-- | :-- |
+| `adr` | Supplied facts | 1 of 1 | 1 of 4 | Cause placed in the queue ("this source of contention") or an invented approval gate |
+| `punct_draft_asides` | Supplied facts | — | 0 of 4 | An invented count ("one of the two paths") or "removes most" strengthened to "closes" |
+| `open_incident` | Editing | 0 of 2 | 4 of 8 | "may potentially suggest" strengthened to "likely cause" |
+| `open_restructure` | Editing | 0 of 2 | 1 of 8 | Added plans, requirements, and statuses; a worry recast as an accepted trade-off |
+| `punct_dash_tangle` | Editing | — | 3 of 4 | "citing" turned into "Because of" |
+
+Only one output asked the author anything, and its questions were unnecessary. The grader passed every `open_incident` output on the revised hedge check while failing six on the editing check for "likely cause"; the two checks must be reconciled before the next run. One model grader and small, mixed-model samples make these counts a baseline for direction, not a rate.
+
+## Evicted records
+
+- **Suite version 1 (evicted at version 5):** `matched_run.json` and `initial_matched_run.json` compared no skill, the skill at `e8250a6`, and a revision on the original 14 controlled cases, with an unrecorded model and a rubric without the style score. No skill passed 13 of 14 and both skill versions passed 14 of 14 in each record. The result showed that the controlled cases were near ceiling, not that the skill improved writing.

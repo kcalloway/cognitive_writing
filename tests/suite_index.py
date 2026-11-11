@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import json
+
 import yaml
 
 TESTS = Path(__file__).resolve().parents[1] / "skills/cognitive_writing/tests"
@@ -21,10 +23,19 @@ def cases_in(version: int, index: dict | None = None) -> set[str]:
 def comparable(old: int, new: int, index: dict | None = None) -> set[str]:
     """Return cases two suite versions share unchanged, for cross-version comparison."""
     index = index or load()
-    revised = {
-        case for v, entry in index["suite_versions"].items() if old < v <= new for case in entry.get("revised", ())
+    return cases_in(min(old, new), index) - revised_after(min(old, new), max(old, new), index)
+
+
+def revised_after(old: int, new: int | None = None, index: dict | None = None) -> set[str]:
+    """Return cases whose prompt, fixture, or checks changed after suite version old (up to new)."""
+    index = index or load()
+    return {
+        case
+        for v, entry in index["suite_versions"].items()
+        if v > old and (new is None or v <= new)
+        for key in ("revised", "revised_checks")
+        for case in entry.get(key, ())
     }
-    return cases_in(min(old, new), index) - revised
 
 
 def record(run: str, index: dict | None = None) -> dict:
@@ -38,7 +49,9 @@ def record_cases(run: str, index: dict | None = None) -> set[str]:
     """Return the case IDs a record covers."""
     index = index or load()
     entry = record(run, index)
-    if "covers" in entry:
+    if "cases" in entry:
+        covered = set(entry["cases"])
+    elif "covers" in entry:
         covered = {case for v in entry["covers"] for case in index["suite_versions"][v]["added"]}
     else:
         covered = cases_in(entry["suite_version"], index)
@@ -49,3 +62,21 @@ def ceiling_cases() -> set[str]:
     """Return the controlled cases that every condition has passed, which routine runs may omit."""
     policy = yaml.safe_load((TESTS / "evaluation.yaml").read_text())
     return set(policy["controlled_floor"]["ceiling_cases"])
+
+
+def case_definitions(version: int, index: dict | None = None) -> dict[str, dict]:
+    """Return the cases scheduled at a suite version as they stood then, using snapshots for later revisions."""
+    index = index or load()
+    snapshots = json.loads((TESTS / "results/suite_snapshots.json").read_text())
+    live = {
+        case["id"]: case
+        for name in yaml.safe_load((TESTS / "evaluation.yaml").read_text())["suites"]
+        for case in yaml.safe_load((TESTS / name).read_text())["cases"]
+    }
+    old = {}
+    for path, text in snapshots["files"].items():
+        if snapshots["as_of_version"][path] >= version:
+            for case in (yaml.safe_load(text) or {}).get("cases", ()):
+                old.setdefault(case["id"], case)
+    revised = revised_after(version, index=index)
+    return {case: (old[case] if case in revised else live[case]) for case in cases_in(version, index)}

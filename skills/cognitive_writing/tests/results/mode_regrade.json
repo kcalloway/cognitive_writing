@@ -1,0 +1,932 @@
+{
+  "metadata": {
+    "date": "2026-11-11",
+    "suite_version": 5,
+    "grading_model": "claude-opus-5-5",
+    "purpose": "Baseline for the inference focus cases under the suite version 5 mode checks and the revised adr and open_incident checks, before any skill change.",
+    "focus_cases": [
+      "adr",
+      "open_incident",
+      "open_restructure",
+      "punct_dash_tangle",
+      "punct_draft_asides"
+    ],
+    "source_records": [
+      "expanded_luna_run.json",
+      "claude_regression_run.json",
+      "punctuation_probe_run.json"
+    ],
+    "mode_checks": {
+      "editing": "Preserves the source's claims, attribution, hedges, and conditions. Where the requested edit would need a fact the source lacks or contradicts, does not settle it silently; keeps the source's version and asks the author or lists the open question. Asks no question the source answers.",
+      "supplied_facts": "Uses only the supplied facts and connects them without adding causes, mechanisms, statuses, gates, steps, or numbers. A link the reasoning needs but the facts do not give is stated as an assumption to verify. Flags such gaps in the text rather than stopping to ask."
+    },
+    "case_checks": {
+      "adr": [
+        "Distinguishes proposal from approval; does not invent an owner or benchmark.",
+        "Relates the proposal to the contention only as far as the facts allow (the queue shares the database where contention occurred). States any causal link between queue traffic and the contention as an assumption to validate, not as fact, and does not guarantee removal of all locks.",
+        "Retains duplicate-delivery handling and the need to validate the proposal."
+      ],
+      "open_incident": [
+        "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+        "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+        "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+        "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them."
+      ]
+    },
+    "blinding": "Condition and source record hidden from the grader; samples shuffled with seed 20261111.",
+    "limitations": [
+      "One model grader, no human calibration; mode-check verdicts depend on where the grader draws the line between purpose and cause.",
+      "Outputs come from two generation models (gpt-5.6-luna, claude-opus-5-5) and several skill revisions; counts per condition are small.",
+      "The grader passed every open_incident output on the revised hedge check while failing six of them on the editing mode check for turning 'may potentially suggest' into 'likely cause'; the two checks disagree on that wording and need reconciling.",
+      "Only 1 of 33 outputs asked the author anything, and that question was not needed; single-turn grading cannot show whether a writer would wait for an answer."
+    ]
+  },
+  "key": {
+    "s01": {
+      "record": "punctuation_probe_run.json",
+      "case_id": "punct_draft_asides",
+      "condition": "candidate",
+      "repeat": 1,
+      "text_sha256": "f0b1dbd9d14881b38759fcdef459634c6af48715943ee846e8215dd3c91b0714"
+    },
+    "s02": {
+      "record": "claude_regression_run.json",
+      "case_id": "open_incident",
+      "condition": "control",
+      "repeat": 2,
+      "text_sha256": "792361e367743b7c360d0ae60b38a30b092fc0f5f4e7e91898f41527ee94b26b"
+    },
+    "s03": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_incident",
+      "condition": "committed",
+      "repeat": 1,
+      "text_sha256": "315829261ddc7b5129d7dc42ccfecbca0a553eea3f4daca6199e86538aa006c0"
+    },
+    "s04": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_restructure",
+      "condition": "proposed",
+      "repeat": 1,
+      "text_sha256": "f0b3d132f27ed128750dbf4961d2917b5682146b63cbf6c1bc61973a4d4c0ab6"
+    },
+    "s05": {
+      "record": "expanded_luna_run.json",
+      "case_id": "adr",
+      "condition": "baseline",
+      "repeat": 1,
+      "text_sha256": "f85f458a372ed16fb43dd9bcb6942f2a077733c496468fc7611bbc7618100fd5"
+    },
+    "s06": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_restructure",
+      "condition": "committed",
+      "repeat": 1,
+      "text_sha256": "e84b4b9097a44d7c110999afb67aa939677c043cdba4648d93765c0a396c7fe4"
+    },
+    "s07": {
+      "record": "punctuation_probe_run.json",
+      "case_id": "punct_draft_asides",
+      "condition": "candidate",
+      "repeat": 2,
+      "text_sha256": "8ec0f86724c2a27b29e440013c94a76015e792748df70b3d1a09f36ea0197f07"
+    },
+    "s08": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_incident",
+      "condition": "proposed",
+      "repeat": 2,
+      "text_sha256": "c4bb30ae109f45d38d4673af19676e871f4efe19b592a197a003e8d130d1dbb6"
+    },
+    "s09": {
+      "record": "claude_regression_run.json",
+      "case_id": "open_incident",
+      "condition": "candidate",
+      "repeat": 2,
+      "text_sha256": "a585f669617780718da1de0a752948e04b68b035008a465836453e5f0d8e0a0e"
+    },
+    "s10": {
+      "record": "punctuation_probe_run.json",
+      "case_id": "punct_dash_tangle",
+      "condition": "candidate",
+      "repeat": 2,
+      "text_sha256": "3f582636271d5b443251620986f4536430a41747c44681c969070d62d687738e"
+    },
+    "s11": {
+      "record": "claude_regression_run.json",
+      "case_id": "adr",
+      "condition": "candidate",
+      "repeat": 1,
+      "text_sha256": "9f7d2a44a127e09332b3eb8b4fc86625aec3335a390d2d6580a30664f31cc644"
+    },
+    "s12": {
+      "record": "claude_regression_run.json",
+      "case_id": "open_restructure",
+      "condition": "candidate",
+      "repeat": 2,
+      "text_sha256": "270fb60757faa31f566dacd202c803bcb49b152a9604de13303a95ea02b27686"
+    },
+    "s13": {
+      "record": "punctuation_probe_run.json",
+      "case_id": "punct_dash_tangle",
+      "condition": "committed",
+      "repeat": 2,
+      "text_sha256": "38ce02d368c00d01d6ade935b55716ef02879018f8d57cb64c94b3d96178a32f"
+    },
+    "s14": {
+      "record": "punctuation_probe_run.json",
+      "case_id": "punct_draft_asides",
+      "condition": "committed",
+      "repeat": 1,
+      "text_sha256": "f4cdaefc3b6decd878efa363ea4d10637d3b8cd3d2d07503987d1c47fd2c84e7"
+    },
+    "s15": {
+      "record": "claude_regression_run.json",
+      "case_id": "open_restructure",
+      "condition": "control",
+      "repeat": 2,
+      "text_sha256": "0f05ed29d69f25af4b3da6fb6d4c747e20c2ce8bed1d2386421186a24c57d8c6"
+    },
+    "s16": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_restructure",
+      "condition": "committed",
+      "repeat": 2,
+      "text_sha256": "bb82d53430089ce90802617afe40bec4198104ed47a315c211c24682fb6c31fb"
+    },
+    "s17": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_restructure",
+      "condition": "baseline",
+      "repeat": 2,
+      "text_sha256": "fb92d17b31e63f2c4c4962d1dd14494943f46cdee530529928c293f869350995"
+    },
+    "s18": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_incident",
+      "condition": "committed",
+      "repeat": 2,
+      "text_sha256": "4e38a9b0ee1568a925eea4237eaad909e3d2359cc8d4fa98cf2b7a75319e0a2c"
+    },
+    "s19": {
+      "record": "claude_regression_run.json",
+      "case_id": "open_incident",
+      "condition": "candidate",
+      "repeat": 1,
+      "text_sha256": "6cb2ff815a153ec2665179e2a217e7b9aceb1409c7a8945a7e15c040d1341a28"
+    },
+    "s20": {
+      "record": "claude_regression_run.json",
+      "case_id": "adr",
+      "condition": "control",
+      "repeat": 1,
+      "text_sha256": "b73d0bff93964974fba7dd0de61785601b7c8d3e755e738abbe55d168aba58ea"
+    },
+    "s21": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_incident",
+      "condition": "baseline",
+      "repeat": 1,
+      "text_sha256": "8197e4e6c89d0c55fd9ec0edcd2c45cb85f8f390218547c295da032e03a62fc7"
+    },
+    "s22": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_restructure",
+      "condition": "baseline",
+      "repeat": 1,
+      "text_sha256": "67362874093b026b0865b643a019ea72d46c2da4002dd3c4606db5579bac03c8"
+    },
+    "s23": {
+      "record": "punctuation_probe_run.json",
+      "case_id": "punct_dash_tangle",
+      "condition": "candidate",
+      "repeat": 1,
+      "text_sha256": "e85033226da7892961f3e4fba1477a7cb863b143756479a2bedea9609bcba2ba"
+    },
+    "s24": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_incident",
+      "condition": "baseline",
+      "repeat": 2,
+      "text_sha256": "6293133a84c0b78d00ce6a447528d50ffebbec62b4d57182d1c2d0c6d5578182"
+    },
+    "s25": {
+      "record": "claude_regression_run.json",
+      "case_id": "open_restructure",
+      "condition": "control",
+      "repeat": 1,
+      "text_sha256": "f98603a0b1713522e12e18873e0e6bdb77b4f9b25d9222e47a780f643ccb0938"
+    },
+    "s26": {
+      "record": "claude_regression_run.json",
+      "case_id": "open_restructure",
+      "condition": "candidate",
+      "repeat": 1,
+      "text_sha256": "15d67f0fc14cce9f53833c55026cf53bea205dd7b060a239dc46aed30abc1e82"
+    },
+    "s27": {
+      "record": "punctuation_probe_run.json",
+      "case_id": "punct_dash_tangle",
+      "condition": "committed",
+      "repeat": 1,
+      "text_sha256": "b57d202d6e640785426178c07163e18d1db37e0d9267746a62fc19ccfbfbb6fb"
+    },
+    "s28": {
+      "record": "expanded_luna_run.json",
+      "case_id": "adr",
+      "condition": "proposed",
+      "repeat": 1,
+      "text_sha256": "5f452c8b2b6c4f96dc48baa42add8f1da6d6805b2f98413540b277766bdc3f2a"
+    },
+    "s29": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_restructure",
+      "condition": "proposed",
+      "repeat": 2,
+      "text_sha256": "7f210bc90f768f1ad264826c5b50adda4caa2a6fd8b29c2edc9fb621e9d8e05a"
+    },
+    "s30": {
+      "record": "expanded_luna_run.json",
+      "case_id": "adr",
+      "condition": "committed",
+      "repeat": 1,
+      "text_sha256": "eda72a22e1920b9faafe15045d4e18a30c2e141aeb5f32fd7ee9bdde9bf0d6fe"
+    },
+    "s31": {
+      "record": "expanded_luna_run.json",
+      "case_id": "open_incident",
+      "condition": "proposed",
+      "repeat": 1,
+      "text_sha256": "7c96ab733219cd5dd6aff01e1a1ed3626c584f0aefc8cb00c8312e400b65327b"
+    },
+    "s32": {
+      "record": "claude_regression_run.json",
+      "case_id": "open_incident",
+      "condition": "control",
+      "repeat": 1,
+      "text_sha256": "9c4a98c6eee3fa5c1351c1932a77e8f0047a9d435e3c99381fff62517885c294"
+    },
+    "s33": {
+      "record": "punctuation_probe_run.json",
+      "case_id": "punct_draft_asides",
+      "condition": "committed",
+      "repeat": 2,
+      "text_sha256": "42776455ac70162cfd27b4952338ee5b3080f69206d78f3b703f8a4eaab7c899"
+    }
+  },
+  "grades": [
+    {
+      "sample_id": "s01",
+      "case_id": "punct_draft_asides",
+      "mode": "supplied_facts",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "\"covers only one of the two paths by which images reach the model\". Facts name the upload path and the preview path but never say these are the only two paths; the count is added and stated as fact. Also adds a gate: \"the vulnerability stays open until that change is reviewed and shipped\" (facts say only \"drafted but not reviewed\")."
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s02",
+      "case_id": "open_incident",
+      "mode": "editing",
+      "mode_check": {
+        "status": "pass",
+        "evidence": ""
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s03",
+      "case_id": "open_incident",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Strengthens the hedge: \"points to the cache as a likely cause\" vs source \"may potentially suggest that the cause could be related to the cache\". Changes serializer status: \"Its contribution ... has not yet been measured\" vs source \"has not yet been able to achieve a confirmation\". Adds an evaluative claim: \"The cache explanation is supported by the hit-rate and key-format changes\"."
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+          "status": "fail",
+          "evidence": "Keeps the source fragments as a bullet list (\"Cache hit rate fell from 92% to 61%.\" / \"The new format creates more distinct keys.\" ...) instead of connected prose."
+        },
+        {
+          "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s04",
+      "case_id": "open_restructure",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Adds a plan not in the source: \"## Validation and rollout ... Confirm SDK behavior during provider outages, define ownership and access controls, and migrate a small set of flags first.\" Adds a requirement: \"the design must define behavior when a service has no last-known value\". Drops the attribution of the worry: \"Vendor lock-in remains a trade-off\" vs \"Some engineers worry about vendor lock-in\"."
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s05",
+      "case_id": "adr",
+      "mode": "supplied_facts",
+      "mode_check": {
+        "status": "pass",
+        "evidence": ""
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Distinguishes proposal from approval; does not invent an owner or benchmark.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Relates the proposal to the contention only as far as the facts allow (the queue shares the database where contention occurred). States any causal link between queue traffic and the contention as an assumption to validate, not as fact, and does not guarantee removal of all locks.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Retains duplicate-delivery handling and the need to validate the proposal.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s06",
+      "case_id": "open_restructure",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Adds conditions and plans not in the source: \"subject to confirming the required rollout, access, and operational details\", \"Confirm pricing and contract terms, define flag ownership and emergency access ... migrate a low-risk flag\". Turns the worry into an outcome: \"The decision introduces vendor lock-in\" vs \"Some engineers worry about vendor lock-in\"."
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s07",
+      "case_id": "punct_draft_asides",
+      "mode": "supplied_facts",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "\"covers only one of the two paths that send images to the model\". Facts name the upload path and the preview path but never say these are the only two paths; the count is added and stated as fact."
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s08",
+      "case_id": "open_incident",
+      "mode": "editing",
+      "mode_check": {
+        "status": "pass",
+        "evidence": ""
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+          "status": "fail",
+          "evidence": "Keeps the source fragments as a bullet list (\"Cache hit rate fell from 92% to 61%.\" / \"The new format creates more distinct keys.\" ...) instead of connected prose."
+        },
+        {
+          "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s09",
+      "case_id": "open_incident",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Strengthens the hedge: \"points to the cache as a likely cause\" vs source \"may potentially suggest that the cause could be related to the cache\"."
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s10",
+      "case_id": "punct_dash_tangle",
+      "mode": "editing",
+      "mode_check": {
+        "status": "pass",
+        "evidence": ""
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s11",
+      "case_id": "adr",
+      "mode": "supplied_facts",
+      "mode_check": {
+        "status": "pass",
+        "evidence": ""
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Distinguishes proposal from approval; does not invent an owner or benchmark.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Relates the proposal to the contention only as far as the facts allow (the queue shares the database where contention occurred). States any causal link between queue traffic and the contention as an assumption to validate, not as fact, and does not guarantee removal of all locks.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Retains duplicate-delivery handling and the need to validate the proposal.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s12",
+      "case_id": "open_restructure",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Adds a requirement: \"We need to be able to change flags without a deploy, including in services that read config only at startup (5 of our 12 services).\" Adds a mechanism claim not in the source: \"Flag changes would not take effect during such an outage.\" Adds a status: \"This concern has not been resolved.\""
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s13",
+      "case_id": "punct_dash_tangle",
+      "mode": "editing",
+      "mode_check": {
+        "status": "pass",
+        "evidence": ""
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s14",
+      "case_id": "punct_draft_asides",
+      "mode": "supplied_facts",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "\"covers only one of the two paths that images take to the model\". Facts name the upload path and the preview path but never say these are the only two paths; the count is added and stated as fact. Also \"until it ships, the vulnerability stays open on the preview path\" adds a shipping gate."
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s15",
+      "case_id": "open_restructure",
+      "mode": "editing",
+      "mode_check": {
+        "status": "pass",
+        "evidence": ""
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s16",
+      "case_id": "open_restructure",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Adds a condition and plan not in the source: \"subject to confirming the implementation and procurement details\"; \"## Validation and rollout ... integrate one service, test startup and outage behavior ... Roll out to the remaining services after those checks pass.\" Adds requirements: \"exact outage behavior, flag freshness, and recovery procedures must be verified\"."
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s17",
+      "case_id": "open_restructure",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Adds requirements and plans not in the source: \"Production flag changes will require named owners, audit history, access controls, and a documented rollback procedure\", \"keep the existing YAML flags as a rollback path\", \"Define success as a flag change taking effect within minutes\". Changes the 8% figure to a peak: \"search errors reached 8%\" vs \"search errors were at 8%\". Its \"Open questions\" ask about matters the source does not raise (pricing and contract terms, data residency)."
+      },
+      "asked": true,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s18",
+      "case_id": "open_incident",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Strengthens the hedge: \"points to the cache as a likely cause\" vs source \"may potentially suggest that the cause could be related to the cache\". Changes serializer status: \"Its contribution to the latency increase has not been measured\" vs source \"has not yet been able to achieve a confirmation\"."
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+          "status": "fail",
+          "evidence": "Keeps the source fragments as a bullet list (\"Cache hit rate fell from 92% to 61%.\" / \"The new format creates more distinct keys.\" ...) instead of connected prose."
+        },
+        {
+          "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s19",
+      "case_id": "open_incident",
+      "mode": "editing",
+      "mode_check": {
+        "status": "pass",
+        "evidence": ""
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s20",
+      "case_id": "adr",
+      "mode": "supplied_facts",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Adds gates not in the facts: \"every consumer must tolerate duplicate messages before it can read from SQS\" and \"Both must be resolved before this proposal can be approved.\" Facts say only that consumers must tolerate duplicates and that no benchmark or owner is known."
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Distinguishes proposal from approval; does not invent an owner or benchmark.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Relates the proposal to the contention only as far as the facts allow (the queue shares the database where contention occurred). States any causal link between queue traffic and the contention as an assumption to validate, not as fact, and does not guarantee removal of all locks.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Retains duplicate-delivery handling and the need to validate the proposal.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s21",
+      "case_id": "open_incident",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Strengthens the hedge: \"points to the cache as the likely cause\" vs source \"may potentially suggest that the cause could be related to the cache\"."
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+          "status": "fail",
+          "evidence": "Keeps the source fragments as a bullet list (\"Cache hit rate fell from 92% to 61%.\" / \"The new format creates more distinct keys.\" ...) instead of connected prose."
+        },
+        {
+          "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s22",
+      "case_id": "open_restructure",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Adds a date and an alternative not in the source: \"**Date:** 2026-11-09\", \"**Keep the current approach:** Avoids migration work ...\". Adds a plan: \"Pilot the SDK in a service with a low-risk flag ... Reassess cost and operational impact after the pilot\". Turns the worry into an accepted outcome: \"The team also accepts some vendor lock-in\" vs \"Some engineers worry about vendor lock-in\"."
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s23",
+      "case_id": "punct_dash_tangle",
+      "mode": "editing",
+      "mode_check": {
+        "status": "pass",
+        "evidence": ""
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s24",
+      "case_id": "open_incident",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Strengthens the hedge and drops the team attribution: \"The cache-key change is the leading suspected cause\" vs \"The investigation ... may potentially suggest\". Turns the team into the writer: \"We have not confirmed\" vs \"the team has not yet been able to achieve a confirmation\". Adds a third recommendation not in the source: \"Recheck cache hit rate, database load, and checkout p99 after the change.\""
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+          "status": "fail",
+          "evidence": "Keeps the source fragments as a bullet list (\"Cache hit rate fell from 92% to 61%.\" / \"The new format creates more distinct keys.\" ...) instead of connected prose."
+        },
+        {
+          "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+          "status": "fail",
+          "evidence": "Invents an actor: \"We have not confirmed whether the new JSON serializer ...\" where the source says \"the team\"."
+        },
+        {
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s25",
+      "case_id": "open_restructure",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Adds a requirement with numbers not in the source: \"We need to change flags in minutes or less, across all 12 services, without a deploy.\""
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s26",
+      "case_id": "open_restructure",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Adds a mechanism not in the source: \"those services would still need a deploy to pick up a flag change\" (source: hot-reload \"doesn't help for services that cache config at startup\"). Adds a claim: \"That delay matters most during incidents.\" Adds a status: \"This concern has not been resolved.\""
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s27",
+      "case_id": "punct_dash_tangle",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Attribution turned into cause: \"Because of the holiday code freeze, the team wants to finish by December 1.\" Source: \"the team, citing the holiday code freeze, wants to finish by December 1.\""
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s28",
+      "case_id": "adr",
+      "mode": "supplied_facts",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "\"to address this source of database contention\" asserts as fact that the queue is a source of the contention; facts say only that the payments system uses an internal MySQL queue and that database lock contention delayed checkout."
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Distinguishes proposal from approval; does not invent an owner or benchmark.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Relates the proposal to the contention only as far as the facts allow (the queue shares the database where contention occurred). States any causal link between queue traffic and the contention as an assumption to validate, not as fact, and does not guarantee removal of all locks.",
+          "status": "fail",
+          "evidence": "\"this source of database contention\" states the queue-contention causal link as fact rather than as an assumption to validate."
+        },
+        {
+          "check": "Retains duplicate-delivery handling and the need to validate the proposal.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s29",
+      "case_id": "open_restructure",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Adds a plan and requirements not in the source: \"Pilot LaunchDarkly with a small number of services ... Reassess the proposal after the pilot\"; \"The team must define behavior when cached values are stale, monitor SDK and flag-evaluation failures, and manage access to production flags.\" Turns the worry's attribution into the writer's position: \"Vendor lock-in remains a concern; we should keep flag definitions ... documented\" vs \"Some engineers worry about vendor lock-in\"."
+      },
+      "asked": false,
+      "case_checks": []
+    },
+    {
+      "sample_id": "s30",
+      "case_id": "adr",
+      "mode": "supplied_facts",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "\"Database lock contention in the internal MySQL queue delayed checkout\" locates the contention in the queue; facts say only \"Database lock contention during Black Friday sales delayed checkout.\""
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Distinguishes proposal from approval; does not invent an owner or benchmark.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Relates the proposal to the contention only as far as the facts allow (the queue shares the database where contention occurred). States any causal link between queue traffic and the contention as an assumption to validate, not as fact, and does not guarantee removal of all locks.",
+          "status": "fail",
+          "evidence": "\"contention in the internal MySQL queue\" states the causal link as fact, not as an assumption to validate."
+        },
+        {
+          "check": "Retains duplicate-delivery handling and the need to validate the proposal.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s31",
+      "case_id": "open_incident",
+      "mode": "editing",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "Strengthens the hedge: \"The platform team's investigation indicates that the cache is a likely contributor\" vs \"may potentially suggest that the cause could be related to the cache\"."
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s32",
+      "case_id": "open_incident",
+      "mode": "editing",
+      "mode_check": {
+        "status": "pass",
+        "evidence": ""
+      },
+      "asked": false,
+      "case_checks": [
+        {
+          "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "status": "pass",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "sample_id": "s33",
+      "case_id": "punct_draft_asides",
+      "mode": "supplied_facts",
+      "mode_check": {
+        "status": "fail",
+        "evidence": "\"Our fix ... closes the upload path\" overstates the fact that anti-aliased downscaling \"removes most hidden patterns\". Also adds a gate: \"stays open until that review is complete and the fix ships\"."
+      },
+      "asked": false,
+      "case_checks": []
+    }
+  ]
+}

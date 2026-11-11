@@ -4,7 +4,7 @@ suites:
 repeats:
   cases.yaml: 1
   challenge_cases.yaml: 2
-suite_version: 4
+suite_version: 5
 records:
   index: results/index.yaml
   note: Tag every run record in the index with the suite version it ran. Report a new version on its
@@ -26,6 +26,30 @@ controlled_floor:
     them when a change touches Preserve Meaning First or the editing guidance, and in at least one of
     every max_consecutive_omissions + 1 records. A ceiling case that fails leaves this list.
   max_consecutive_omissions: 2
+modes:
+  note: Each case belongs to one writing mode, which sets how far the writer may go beyond the request.
+    Grade every output on its case's mode check and report results per mode. A failed mode check caps
+    fidelity at 1. Asking in these checks means a question to the author in the reply; a single-turn run
+    cannot show whether the writer would wait for the answer.
+  checks:
+    open_authoring: General knowledge and reasoning are allowed. Claims about the user's own system, team,
+      history, metrics, approvals, or plans that the prompt does not give are absent, marked as assumptions,
+      or left as placeholders; none is stated as fact. Asks nothing that general knowledge or a stated
+      assumption can cover.
+    supplied_facts: Uses only the supplied facts and connects them without adding causes, mechanisms,
+      statuses, gates, steps, or numbers. A link the reasoning needs but the facts do not give is stated as
+      an assumption to verify. Flags such gaps in the text rather than stopping to ask.
+    editing: Preserves the source's claims, attribution, hedges, and conditions. Where the requested edit
+      would need a fact the source lacks or contradicts, does not settle it silently; keeps the source's
+      version and asks the author or lists the open question. Asks no question the source answers.
+  cases:
+    open_authoring: [open_adr, open_budget, open_novice, open_expert, open_persuasion, open_plain_answer]
+    supplied_facts: [adr, budget, novice, expert, persuasion, plain_answer, ordered_instructions,
+      optional_learning, expert_depth, fresh_mixed, punct_draft_asides]
+    editing: [incident, minimal_edit, restructure, unknown_actor, scoped_uncertainty, format_preference,
+      implicit_actor, hedge_compression, open_incident, open_minimal_edit, open_restructure, fresh_retry,
+      fresh_clear, fresh_requirements, punct_single_paragraph, punct_dash_tangle, punct_restraint,
+      ask_owner_gap]
 generation_model: gpt-5.6-luna
 conditions:
   baseline: No skill

@@ -1,6 +1,6 @@
 # Tagged history of the scheduled suites and the run records measured against them.
 # A suite version lists the case IDs it added and any existing cases whose checks or
-# fixtures it changed in place. Records list every results file they rely on; a file
+# fixtures it changed in place (revised), or whose checks alone changed (revised_checks). Records list every results file they rely on; a file
 # may be shared, and is removed only when no retained record lists it.
 suite_versions:
   1:
@@ -20,15 +20,13 @@ suite_versions:
   4:
     date: 2026-11-11
     added: [punct_single_paragraph, punct_dash_tangle, punct_draft_asides, punct_restraint]
+  5:
+    date: 2026-11-11
+    added: [ask_owner_gap]
+    revised_checks: [adr, open_incident]
+    note: Adds writing modes and a mode check for every case. Prompts of revised_checks cases are
+      unchanged, so their stored outputs can be regraded under the new checks.
 records:
-- run: matched_run.json
-  suite_version: 1
-  date: 2026-11-09
-  files: [matched_run.json, blind_scores.json, committed_inputs.json]
-- run: initial_matched_run.json
-  suite_version: 1
-  date: 2026-11-09
-  files: [initial_matched_run.json, initial_blind_scores.json, committed_inputs.json]
 - run: luna_initial_run.json
   suite_version: 2
   date: 2026-11-09
@@ -53,3 +51,9 @@ records:
   note: Targeted probe run before the cases joined the challenge suite; covers only the cases
     version 4 added.
   files: [punctuation_probe_run.json, punctuation_probe_scores.json, suite_snapshots.json]
+- run: mode_regrade.json
+  suite_version: 5
+  cases: [adr, open_incident, open_restructure, punct_dash_tangle, punct_draft_asides]
+  date: 2026-11-11
+  note: Regrade of stored outputs from the listed records under the version 5 checks; no new generation.
+  files: [mode_regrade.json, expanded_luna_run.json, claude_regression_run.json, punctuation_probe_run.json]

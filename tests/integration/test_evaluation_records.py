@@ -15,11 +15,13 @@ class EvaluationRecordTests(unittest.TestCase):
         """Load case definitions, generated outputs, and independent assessments."""
         self.root = Path(__file__).resolve().parents[2]
         self.skill = self.root / "skills/cognitive_writing"
-        self.config_path = self.skill / "tests/cases.yaml"
-        self.inputs = json.loads((self.skill / "tests/results/committed_inputs.json").read_text())
+        results = self.skill / "tests/results"
+        snapshot = json.loads((results / "suite_snapshots.json").read_text())["files"]
+        self.inputs = json.loads((results / "luna_inputs.json").read_text())
+        self.assertEqual(self.inputs["cases_yaml"], snapshot["skills/cognitive_writing/tests/cases.yaml"])
         self.config = yaml.safe_load(self.inputs["cases_yaml"])
-        self.run = json.loads((self.skill / "tests/results/matched_run.json").read_text())
-        self.assessments = json.loads((self.skill / "tests/results/blind_scores.json").read_text())["assessments"]
+        self.run = json.loads((results / "luna_run.json").read_text())
+        self.assessments = json.loads((results / "luna_scores.json").read_text())["assessments"]
 
     def test_all_conditions_have_complete_outputs(self) -> None:
         """Require one nonempty recorded output for each case and condition."""
@@ -77,33 +79,7 @@ class EvaluationRecordTests(unittest.TestCase):
                 self.assertTrue(all(item["checks"]) or min(item["scores"].values()) < 2)
 
     def test_initial_comparison_is_preserved(self) -> None:
-        """Retain first-run outputs and assessments when the candidate is revised."""
-        results = self.skill / "tests/results"
-        initial = json.loads((results / "initial_matched_run.json").read_text())
-        initial_scores = json.loads((results / "initial_blind_scores.json").read_text())["assessments"]
-        self.assertEqual(initial["prompts"], self.run["prompts"])
-        for condition in ("baseline", "original"):
-            self.assertEqual(initial["outputs"][condition], self.run["outputs"][condition])
-        expected = {(case["id"], label) for case in self.config["cases"] for label in ("A", "B", "C")}
-        actual = tuple((item["case_id"], item["label"]) for item in initial_scores)
-        self.assertEqual(set(actual), expected)
-        self.assertEqual(len(actual), len(expected))
-
-
-class CheaperModelRecordTests(EvaluationRecordTests):
-    """Check the current matched run independently of historical rubric versions."""
-
-    def setUp(self) -> None:
-        """Load the evaluated instruction snapshot and the explicitly selected cheaper model run."""
-        super().setUp()
-        self.inputs = json.loads((self.skill / "tests/results/luna_inputs.json").read_text())
-        self.assertEqual(self.inputs["cases_yaml"], self.config_path.read_text())
-        self.config = yaml.safe_load(self.inputs["cases_yaml"])
-        self.run = json.loads((self.skill / "tests/results/luna_run.json").read_text())
-        self.assessments = json.loads((self.skill / "tests/results/luna_scores.json").read_text())["assessments"]
-
-    def test_initial_comparison_is_preserved(self) -> None:
-        """Ensure the new comparison uses a distinct model and an identified control."""
+        """Ensure the comparison uses a distinct model and an identified control."""
         self.assertEqual(self.run["metadata"]["generation_model"], "gpt-5.6-luna")
         self.assertEqual(self.run["metadata"]["control_revision"], "eb99b0c")
         self.assertEqual(self.run["metadata"]["condition_models"], {

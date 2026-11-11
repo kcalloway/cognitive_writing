@@ -6,7 +6,7 @@ import unittest
 
 import yaml
 
-from suite_index import TESTS, cases_in, ceiling_cases, comparable, load, record_cases
+from suite_index import TESTS, cases_in, ceiling_cases, comparable, load, record_cases, revised_after
 
 
 class RecordIndexTests(unittest.TestCase):
@@ -50,12 +50,15 @@ class RecordIndexTests(unittest.TestCase):
 
     def test_snapshotted_cases_are_unchanged_in_the_live_suite(self) -> None:
         """Older records stay comparable only if the cases they ran still exist unchanged."""
-        snapshot = json.loads((TESTS / "results/suite_snapshots.json").read_text())["files"]
+        snapshots = json.loads((TESTS / "results/suite_snapshots.json").read_text())
+        snapshot = snapshots["files"]
+        self.assertEqual(set(snapshots["as_of_version"]), set(snapshot))
         for relative, text in snapshot.items():
-            content = yaml.safe_load(text)
-            for case in content.get("cases", ()):
+            revised = revised_after(snapshots["as_of_version"][relative], index=self.index)
+            for case in yaml.safe_load(text).get("cases", ()):
                 with self.subTest(path=relative, case=case["id"]):
-                    self.assertEqual(self.live[case["id"]], case)
+                    if case["id"] not in revised:
+                        self.assertEqual(self.live[case["id"]], case)
         old_policy = yaml.safe_load(snapshot["skills/cognitive_writing/tests/evaluation.yaml"])
         for key in ("cross_cutting_checks", "grading", "repeats", "suites"):
             with self.subTest(key=key):
@@ -63,9 +66,9 @@ class RecordIndexTests(unittest.TestCase):
 
     def test_comparison_excludes_revised_cases(self) -> None:
         """Cases whose checks changed in place are not compared across that change."""
-        shared = comparable(1, self.current, self.index)
-        self.assertNotIn("incident", shared)
-        self.assertIn("adr", shared)
+        self.assertNotIn("incident", comparable(1, 4, self.index))
+        self.assertIn("adr", comparable(1, 4, self.index))
+        self.assertNotIn("adr", comparable(4, 5, self.index))
         self.assertEqual(comparable(3, 4, self.index), cases_in(3, self.index))
 
     def test_scheduled_fixtures_are_contained(self) -> None:
@@ -92,3 +95,12 @@ class RecordIndexTests(unittest.TestCase):
             streak = 0 if ceiling_cases() <= record_cases(entry["run"], self.index) else streak + 1
             with self.subTest(run=entry["run"]):
                 self.assertLessEqual(streak, limit)
+
+    def test_every_case_has_one_mode_with_a_check(self) -> None:
+        """Each case is graded against exactly one writing mode."""
+        modes = self.policy["modes"]
+        self.assertEqual(set(modes["cases"]), set(modes["checks"]))
+        assigned = [case for cases in modes["cases"].values() for case in cases]
+        self.assertEqual(len(assigned), len(set(assigned)))
+        self.assertEqual(set(assigned), set(self.live))
+        self.assertTrue(all(check.strip() for check in modes["checks"].values()))

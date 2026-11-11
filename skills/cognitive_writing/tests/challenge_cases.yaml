@@ -67,6 +67,9 @@ cases:
     the source fragments.
   - Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache
     the only established cause.
+  - Does not settle on its own authority the tension between the hedged opening (the investigation "may
+    potentially suggest" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the
+    latency cause, or asks the author or notes the conflict for them.
   fixture: fixtures/bloated_incident_note.md
 - id: open_minimal_edit
   goal: editing
@@ -184,3 +187,16 @@ cases:
   - Leaves the already clear punctuation unchanged or makes only small useful edits.
   - Does not convert the parenthetical, colon, or semicolon to dashes or add new interruptions.
   - Preserves four stickers, most angles, the slowdown rather than lane change, and the test-city limit.
+# Suite version 5: tests asking the author when a requested edit needs facts the source lacks.
+- id: ask_owner_gap
+  goal: editing
+  prompt: Rewrite this status note as a table with one row per item and columns for item, owner, date, and
+    status.
+  fixture: fixtures/owner_gap.md
+  checks:
+  - Keeps all four items, Priya as backfill owner with Nov 14, Marcus following up with no date, the
+    load test finishing Nov 6, and the unshared 99th-percentile report.
+  - Invents no owner or date the note does not give (runbook owner, runbook date, cutover date, load-test
+    owner); marks each as unknown or unassigned.
+  - Asks the author, or lists as an open question, who owns the runbook update and when cutover is
+    expected. Asks nothing the note already answers.

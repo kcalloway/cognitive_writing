@@ -7,7 +7,7 @@ import unittest
 
 import yaml
 
-from suite_index import record_cases
+from suite_index import case_definitions, record, record_cases
 
 
 class ExpandedRecordTests(unittest.TestCase):
@@ -19,8 +19,12 @@ class ExpandedRecordTests(unittest.TestCase):
         self.directory = self.root / "skills/cognitive_writing/tests"
         self.policy = yaml.safe_load((self.directory / "evaluation.yaml").read_text())
         covered = record_cases("expanded_luna_run.json")
+        defined = case_definitions(record("expanded_luna_run.json")["suite_version"])
         self.suites = {
-            name: [case for case in yaml.safe_load((self.directory / name).read_text())["cases"] if case["id"] in covered]
+            name: [
+                defined[case["id"]] for case in yaml.safe_load((self.directory / name).read_text())["cases"]
+                if case["id"] in covered
+            ]
             for name in self.policy["suites"]
         }
         self.cases = {case["id"]: case for cases in self.suites.values() for case in cases}

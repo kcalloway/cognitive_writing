@@ -6,7 +6,7 @@ import unittest
 
 import yaml
 
-from suite_index import load
+from suite_index import load, revised_after
 
 
 class ExpandedSuiteTests(unittest.TestCase):
@@ -37,7 +37,13 @@ class ExpandedSuiteTests(unittest.TestCase):
         """Ensure expansion does not quietly replace the controlled regression cases."""
         snapshot = json.loads((self.directory / "results/luna_initial_inputs.json").read_text())
         original = yaml.safe_load(snapshot["cases_yaml"])["cases"]
-        self.assertEqual(self.suites["cases.yaml"], original)
+        revised = revised_after(2)
+        live = {case["id"]: case for case in self.suites["cases.yaml"]}
+        self.assertEqual(list(live), [case["id"] for case in original])
+        for case in original:
+            with self.subTest(case=case["id"]):
+                if case["id"] not in revised:
+                    self.assertEqual(live[case["id"]], case)
 
     def test_open_cases_pair_with_original_tasks(self) -> None:
         """Require all nine original tasks and preserve paired editing source material."""
