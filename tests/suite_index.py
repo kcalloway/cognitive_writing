@@ -39,5 +39,13 @@ def record_cases(run: str, index: dict | None = None) -> set[str]:
     index = index or load()
     entry = record(run, index)
     if "covers" in entry:
-        return {case for v in entry["covers"] for case in index["suite_versions"][v]["added"]}
-    return cases_in(entry["suite_version"], index)
+        covered = {case for v in entry["covers"] for case in index["suite_versions"][v]["added"]}
+    else:
+        covered = cases_in(entry["suite_version"], index)
+    return covered - (ceiling_cases() if entry.get("omits_ceiling") else set())
+
+
+def ceiling_cases() -> set[str]:
+    """Return the controlled cases that every condition has passed, which routine runs may omit."""
+    policy = yaml.safe_load((TESTS / "evaluation.yaml").read_text())
+    return set(policy["controlled_floor"]["ceiling_cases"])

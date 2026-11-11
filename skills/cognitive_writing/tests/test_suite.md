@@ -1,6 +1,6 @@
 # Behavioral Evaluation
 
-Use [evaluation.yaml](evaluation.yaml) to select suites, repetition counts, and the cross-cutting checklist. [cases.yaml](cases.yaml) supplies the original controlled cases and rubric; [challenge_cases.yaml](challenge_cases.yaml) adds open prompts and fresh passages. Keep these strata separate in reports. The seventeen retained controlled cases cover drafting, editing, expertise, misconceptions, instructions, uncertainty, accessibility, learning support, and explicit format preferences. The three original edit fixtures remain source inputs. Controlled cases supply factual evidence. Nine lightly specified counterparts restore editorial decisions previously supplied in the prompt; four fresh passages test transfer. Open-domain drafting allows general technical knowledge. Give only graders [the factual reference](evaluator_facts.md), and verify unfamiliar claims against primary sources.
+Use [evaluation.yaml](evaluation.yaml) to select suites, repetition counts, and the cross-cutting checklist. [cases.yaml](cases.yaml) supplies the original controlled cases and rubric; [challenge_cases.yaml](challenge_cases.yaml) adds open prompts and fresh passages. Keep these strata separate in reports. Controlled cases are a regression floor: report any that the candidate newly fails, but claim improvement only from challenge cases (see [Controlled cases as a floor](#controlled-cases-as-a-floor)). The seventeen retained controlled cases cover drafting, editing, expertise, misconceptions, instructions, uncertainty, accessibility, learning support, and explicit format preferences. The three original edit fixtures remain source inputs. Controlled cases supply factual evidence. Nine lightly specified counterparts restore editorial decisions previously supplied in the prompt; four fresh passages test transfer. Open-domain drafting allows general technical knowledge. Give only graders [the factual reference](evaluator_facts.md), and verify unfamiliar claims against primary sources.
 
 ## What Counts as Success
 
@@ -61,6 +61,13 @@ Keep the skill fixed during this test. Report both repetitions, including failur
 ## Punctuation cases
 
 The four `punct_` cases in [challenge_cases.yaml](challenge_cases.yaml) test whether punctuation marks sentence structure unambiguously. They block the list escape (a bulleted list hides comma overload rather than fixing it), test a house style that forbids dashes, and include a clear passage to catch over-correction. The guidance they test is qualitative, not empirical (see [qualitative best practices](../research/qualitative_best_practices.md)). They ran first as a separate probe, recorded in `results/punctuation_probe_run.json` and `results/punctuation_probe_scores.json`. That record is tied by hash to the live skill, so changing the skill fails its check until a fresh run is recorded.
+
+## Controlled cases as a floor
+
+Through suite version 4, 13 of the 17 controlled cases passed under every condition in every graded record, including no skill. They cannot show that one skill version beats another, only that a change broke something. Only `adr`, `incident`, `restructure`, and `ordered_instructions` ever failed, and `adr` and `incident` failed under no skill as well.
+
+- **Reporting:** report controlled results as regressions only, meaning cases that passed under the committed skill and fail under the candidate. Base improvement claims on the challenge cases.
+- **Scheduling:** `evaluation.yaml` lists the 13 always-passing cases as `ceiling_cases`. A routine comparison may omit them and record `omits_ceiling: true` in its index entry. Include them when a change touches Preserve Meaning First or the editing guidance, and at least once in every three records; a test enforces the second rule. A ceiling case that fails leaves the list.
 
 ## Versioned records
 

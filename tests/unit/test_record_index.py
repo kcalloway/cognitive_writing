@@ -6,7 +6,7 @@ import unittest
 
 import yaml
 
-from suite_index import TESTS, cases_in, comparable, load, record_cases
+from suite_index import TESTS, cases_in, ceiling_cases, comparable, load, record_cases
 
 
 class RecordIndexTests(unittest.TestCase):
@@ -77,3 +77,18 @@ class RecordIndexTests(unittest.TestCase):
                 with self.subTest(case=case["id"]):
                     self.assertTrue(path.is_relative_to(root))
                     self.assertTrue(path.read_text().strip())
+
+    def test_ceiling_cases_are_controlled_cases(self) -> None:
+        """Only controlled cases can be scheduled less often."""
+        controlled = {case["id"] for case in yaml.safe_load((TESTS / "cases.yaml").read_text())["cases"]}
+        self.assertTrue(ceiling_cases() <= controlled)
+        self.assertNotIn("adr", ceiling_cases())
+
+    def test_ceiling_cases_run_regularly(self) -> None:
+        """Fail when too many consecutive records skip the always-passing controlled cases."""
+        limit = self.policy["controlled_floor"]["max_consecutive_omissions"]
+        streak = 0
+        for entry in self.index["records"]:
+            streak = 0 if ceiling_cases() <= record_cases(entry["run"], self.index) else streak + 1
+            with self.subTest(run=entry["run"]):
+                self.assertLessEqual(streak, limit)
