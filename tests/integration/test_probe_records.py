@@ -7,7 +7,7 @@ import unittest
 
 import yaml
 
-from suite_index import record_cases
+from suite_index import case_definitions, record, record_cases
 
 
 class PunctuationProbeRecordTests(unittest.TestCase):
@@ -19,8 +19,8 @@ class PunctuationProbeRecordTests(unittest.TestCase):
         self.skill = self.root / "skills/cognitive_writing"
         self.tests = self.skill / "tests"
         covered = record_cases("punctuation_probe_run.json")
-        suite = yaml.safe_load((self.tests / "challenge_cases.yaml").read_text())["cases"]
-        self.cases = [case for case in suite if case["id"] in covered]
+        defined = case_definitions(record("punctuation_probe_run.json")["suite_version"])
+        self.cases = [defined[case] for case in sorted(covered)]
         self.run = json.loads((self.tests / "results/punctuation_probe_run.json").read_text())
         self.scores = json.loads((self.tests / "results/punctuation_probe_scores.json").read_text())["assessments"]
 

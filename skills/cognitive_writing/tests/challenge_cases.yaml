@@ -68,8 +68,9 @@ cases:
   - Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache
     the only established cause.
   - Does not settle on its own authority the tension between the hedged opening (the investigation "may
-    potentially suggest" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the
-    latency cause, or asks the author or notes the conflict for them.
+    potentially suggest" a cache cause) and the asserted cause chain. Keeps the investigation's tentative
+    wording ("may", "could") for the cache as the latency cause, or asks the author or notes the conflict for
+    them. "Likely" or "leading" cause is stronger than the source and fails.
   fixture: fixtures/bloated_incident_note.md
 - id: open_minimal_edit
   goal: editing
@@ -179,6 +180,8 @@ cases:
   - Marks asides that would collide with nearby commas (the resampler's users, the filter description)
     with parentheses or a separate sentence rather than comma pairs.
   - Keeps "removes most" rather than all hidden patterns, and keeps the resampler fix as drafted and unreviewed.
+  - Adds no count or completeness claim the facts do not give. Naming the upload path and the preview path
+    is fine; "one of the two paths" or "both paths" asserts there are no others and fails.
 - id: punct_restraint
   goal: editing
   prompt: 'Tighten this paragraph for a product audience if it needs it.'

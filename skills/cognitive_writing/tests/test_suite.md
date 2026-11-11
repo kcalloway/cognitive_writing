@@ -109,7 +109,7 @@ Each change to the scheduled cases creates a new suite version in [results/index
 | `open_restructure` | Editing | 0 of 2 | 1 of 8 | Added plans, requirements, and statuses; a worry recast as an accepted trade-off |
 | `punct_dash_tangle` | Editing | — | 3 of 4 | "citing" turned into "Because of" |
 
-Only one output asked the author anything, and its questions were unnecessary. The grader passed every `open_incident` output on the revised hedge check while failing six on the editing check for "likely cause"; the two checks must be reconciled before the next run. One model grader and small, mixed-model samples make these counts a baseline for direction, not a rate.
+Only one output asked the author anything, and its questions were unnecessary. A first pass disagreed between the `open_incident` hedge check and the editing check on "likely cause"; both checks now say that "likely" is stronger than the source, and `punct_draft_asides` gained a check against invented counts. The 14 affected samples were regraded and the mode-check verdicts held. One model grader and small, mixed-model samples make these counts a baseline for direction, not a rate.
 
 ## Evicted records
 

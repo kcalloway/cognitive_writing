@@ -75,8 +75,10 @@ def case_definitions(version: int, index: dict | None = None) -> dict[str, dict]
     }
     old = {}
     for path, text in snapshots["files"].items():
-        if snapshots["as_of_version"][path] >= version:
-            for case in (yaml.safe_load(text) or {}).get("cases", ()):
+        taken = snapshots["as_of_version"][path]
+        changed = revised_after(min(taken, version), max(taken, version), index)
+        for case in (yaml.safe_load(text) or {}).get("cases", ()):
+            if case["id"] not in changed:
                 old.setdefault(case["id"], case)
     revised = revised_after(version, index=index)
     return {case: (old[case] if case in revised else live[case]) for case in cases_in(version, index)}

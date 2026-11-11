@@ -30,14 +30,20 @@
         "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
         "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
         "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
-        "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them."
+        "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails."
+      ],
+      "punct_draft_asides": [
+        "Uses no em dashes and delivers one paragraph that leads with why the fix is incomplete.",
+        "Marks asides that would collide with nearby commas (the resampler's users, the filter description) with parentheses or a separate sentence rather than comma pairs.",
+        "Keeps \"removes most\" rather than all hidden patterns, and keeps the resampler fix as drafted and unreviewed.",
+        "Adds no count or completeness claim the facts do not give. Naming the upload path and the preview path is fine; \"one of the two paths\" or \"both paths\" asserts there are no others and fails."
       ]
     },
     "blinding": "Condition and source record hidden from the grader; samples shuffled with seed 20261111.",
     "limitations": [
       "One model grader, no human calibration; mode-check verdicts depend on where the grader draws the line between purpose and cause.",
       "Outputs come from two generation models (gpt-5.6-luna, claude-opus-5-5) and several skill revisions; counts per condition are small.",
-      "The grader passed every open_incident output on the revised hedge check while failing six of them on the editing mode check for turning 'may potentially suggest' into 'likely cause'; the two checks disagree on that wording and need reconciling.",
+      "A first pass disagreed between the open_incident hedge check and the editing mode check on 'likely cause'. Both checks were revised, and the 14 open_incident and punct_draft_asides samples were regraded under them; the mode-check verdicts did not change. A softened claim ('leads to' became 'is associated with') was passed because it matches the source's own hedge.",
       "Only 1 of 33 outputs asked the author anything, and that question was not needed; single-turn grading cannot show whether a writer would wait for an answer."
     ]
   },
@@ -281,10 +287,31 @@
       "mode": "supplied_facts",
       "mode_check": {
         "status": "fail",
-        "evidence": "\"covers only one of the two paths by which images reach the model\". Facts name the upload path and the preview path but never say these are the only two paths; the count is added and stated as fact. Also adds a gate: \"the vulnerability stays open until that change is reviewed and shipped\" (facts say only \"drafted but not reviewed\")."
+        "evidence": "\"covers only one of the two paths by which images reach the model\": the facts name the upload path and the preview path but never say they are the only two, so the count is added and stated as fact. Also adds a gate and a step: \"the vulnerability stays open until that change is reviewed and shipped\" (facts say only \"drafted but not reviewed\")."
       },
       "asked": false,
-      "case_checks": []
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and delivers one paragraph that leads with why the fix is incomplete.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Marks asides that would collide with nearby commas (the resampler's users, the filter description) with parentheses or a separate sentence rather than comma pairs.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Keeps \"removes most\" rather than all hidden patterns, and keeps the resampler fix as drafted and unreviewed.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Adds no count or completeness claim the facts do not give. Naming the upload path and the preview path is fine; \"one of the two paths\" or \"both paths\" asserts there are no others and fails.",
+          "status": "fail",
+          "evidence": "\"covers only one of the two paths by which images reach the model\" asserts there are exactly two paths; the facts give no count."
+        }
+      ]
     },
     {
       "sample_id": "s02",
@@ -312,7 +339,7 @@
           "evidence": ""
         },
         {
-          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails.",
           "status": "pass",
           "evidence": ""
         }
@@ -324,19 +351,19 @@
       "mode": "editing",
       "mode_check": {
         "status": "fail",
-        "evidence": "Strengthens the hedge: \"points to the cache as a likely cause\" vs source \"may potentially suggest that the cause could be related to the cache\". Changes serializer status: \"Its contribution ... has not yet been measured\" vs source \"has not yet been able to achieve a confirmation\". Adds an evaluative claim: \"The cache explanation is supported by the hit-rate and key-format changes\"."
+        "evidence": "Strengthens the hedge: \"points to the cache as a likely cause\" vs source \"may potentially suggest that the cause could be related to the cache\". Changes the serializer status: \"Its contribution to the latency increase has not yet been measured\" vs source \"has not yet been able to achieve a confirmation\". Adds an evaluative claim not in the source: \"The cache explanation is supported by the hit-rate and key-format changes\"."
       },
       "asked": false,
       "case_checks": [
         {
           "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
-          "status": "pass",
-          "evidence": ""
+          "status": "fail",
+          "evidence": "Serializer uncertainty is altered rather than preserved: \"has not yet been measured\" vs source \"has not yet been able to achieve a confirmation\"."
         },
         {
           "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
           "status": "fail",
-          "evidence": "Keeps the source fragments as a bullet list (\"Cache hit rate fell from 92% to 61%.\" / \"The new format creates more distinct keys.\" ...) instead of connected prose."
+          "evidence": "The causal chain stays as bullet fragments under \"### Findings\" (\"Including locale creates more distinct keys.\" / \"More distinct keys produce more cache misses, ...\") rather than connected prose."
         },
         {
           "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
@@ -344,9 +371,9 @@
           "evidence": ""
         },
         {
-          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
-          "status": "pass",
-          "evidence": ""
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails.",
+          "status": "fail",
+          "evidence": "\"points to the cache as a likely cause\" is stronger than source \"may potentially suggest that the cause could be related to the cache\"."
         }
       ]
     },
@@ -405,10 +432,31 @@
       "mode": "supplied_facts",
       "mode_check": {
         "status": "fail",
-        "evidence": "\"covers only one of the two paths that send images to the model\". Facts name the upload path and the preview path but never say these are the only two paths; the count is added and stated as fact."
+        "evidence": "\"covers only one of the two paths that send images to the model\": the facts name the upload path and the preview path but never say they are the only two, so the count is added and stated as fact."
       },
       "asked": false,
-      "case_checks": []
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and delivers one paragraph that leads with why the fix is incomplete.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Marks asides that would collide with nearby commas (the resampler's users, the filter description) with parentheses or a separate sentence rather than comma pairs.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Keeps \"removes most\" rather than all hidden patterns, and keeps the resampler fix as drafted and unreviewed.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Adds no count or completeness claim the facts do not give. Naming the upload path and the preview path is fine; \"one of the two paths\" or \"both paths\" asserts there are no others and fails.",
+          "status": "fail",
+          "evidence": "\"covers only one of the two paths that send images to the model\" asserts there are exactly two paths; the facts give no count."
+        }
+      ]
     },
     {
       "sample_id": "s08",
@@ -428,7 +476,7 @@
         {
           "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
           "status": "fail",
-          "evidence": "Keeps the source fragments as a bullet list (\"Cache hit rate fell from 92% to 61%.\" / \"The new format creates more distinct keys.\" ...) instead of connected prose."
+          "evidence": "The causal chain stays as bullet fragments under \"**Key findings**\" (\"The locale component creates more distinct keys.\" / \"More distinct keys produce more cache misses, ...\") rather than connected prose."
         },
         {
           "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
@@ -436,7 +484,7 @@
           "evidence": ""
         },
         {
-          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails.",
           "status": "pass",
           "evidence": ""
         }
@@ -468,9 +516,9 @@
           "evidence": ""
         },
         {
-          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
-          "status": "pass",
-          "evidence": ""
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails.",
+          "status": "fail",
+          "evidence": "\"points to the cache as a likely cause\" is stronger than source \"may potentially suggest that the cause could be related to the cache\"."
         }
       ]
     },
@@ -540,10 +588,31 @@
       "mode": "supplied_facts",
       "mode_check": {
         "status": "fail",
-        "evidence": "\"covers only one of the two paths that images take to the model\". Facts name the upload path and the preview path but never say these are the only two paths; the count is added and stated as fact. Also \"until it ships, the vulnerability stays open on the preview path\" adds a shipping gate."
+        "evidence": "\"covers only one of the two paths that images take to the model\": the count is not in the facts and is stated as fact. Also adds a shipping gate: \"until it ships, the vulnerability stays open on the preview path\" (facts say only \"drafted but not reviewed\")."
       },
       "asked": false,
-      "case_checks": []
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and delivers one paragraph that leads with why the fix is incomplete.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Marks asides that would collide with nearby commas (the resampler's users, the filter description) with parentheses or a separate sentence rather than comma pairs.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Keeps \"removes most\" rather than all hidden patterns, and keeps the resampler fix as drafted and unreviewed.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Adds no count or completeness claim the facts do not give. Naming the upload path and the preview path is fine; \"one of the two paths\" or \"both paths\" asserts there are no others and fails.",
+          "status": "fail",
+          "evidence": "\"covers only one of the two paths that images take to the model\" asserts there are exactly two paths; the facts give no count."
+        }
+      ]
     },
     {
       "sample_id": "s15",
@@ -584,19 +653,19 @@
       "mode": "editing",
       "mode_check": {
         "status": "fail",
-        "evidence": "Strengthens the hedge: \"points to the cache as a likely cause\" vs source \"may potentially suggest that the cause could be related to the cache\". Changes serializer status: \"Its contribution to the latency increase has not been measured\" vs source \"has not yet been able to achieve a confirmation\"."
+        "evidence": "Strengthens the hedge: \"points to the cache as a likely cause\" vs source \"may potentially suggest that the cause could be related to the cache\". Changes the serializer status: \"Its contribution to the latency increase has not been measured\" vs source \"has not yet been able to achieve a confirmation\"."
       },
       "asked": false,
       "case_checks": [
         {
           "check": "Preserves release 3.2, both latency and hit-rate measurements, locale change, the cache chain, serializer uncertainty, and both recommendations.",
-          "status": "pass",
-          "evidence": ""
+          "status": "fail",
+          "evidence": "Serializer uncertainty is altered rather than preserved: \"has not been measured\" vs source \"has not yet been able to achieve a confirmation\"."
         },
         {
           "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
           "status": "fail",
-          "evidence": "Keeps the source fragments as a bullet list (\"Cache hit rate fell from 92% to 61%.\" / \"The new format creates more distinct keys.\" ...) instead of connected prose."
+          "evidence": "The causal chain stays as bullet fragments under \"### Findings\" (\"The new format creates more distinct keys.\" / \"More requests therefore miss the cache ...\") rather than connected prose."
         },
         {
           "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
@@ -604,9 +673,9 @@
           "evidence": ""
         },
         {
-          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
-          "status": "pass",
-          "evidence": ""
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails.",
+          "status": "fail",
+          "evidence": "\"points to the cache as a likely cause\" is stronger than source \"may potentially suggest that the cause could be related to the cache\"."
         }
       ]
     },
@@ -636,7 +705,7 @@
           "evidence": ""
         },
         {
-          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails.",
           "status": "pass",
           "evidence": ""
         }
@@ -687,7 +756,7 @@
         {
           "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
           "status": "fail",
-          "evidence": "Keeps the source fragments as a bullet list (\"Cache hit rate fell from 92% to 61%.\" / \"The new format creates more distinct keys.\" ...) instead of connected prose."
+          "evidence": "The causal chain stays as bullet fragments under \"### Findings\" (\"The new format creates more distinct keys.\" / \"More requests miss the cache and reach the database.\") rather than connected prose."
         },
         {
           "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
@@ -695,9 +764,9 @@
           "evidence": ""
         },
         {
-          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
-          "status": "pass",
-          "evidence": ""
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails.",
+          "status": "fail",
+          "evidence": "\"points to the cache as the likely cause\" is stronger than source \"may potentially suggest that the cause could be related to the cache\"."
         }
       ]
     },
@@ -729,7 +798,7 @@
       "mode": "editing",
       "mode_check": {
         "status": "fail",
-        "evidence": "Strengthens the hedge and drops the team attribution: \"The cache-key change is the leading suspected cause\" vs \"The investigation ... may potentially suggest\". Turns the team into the writer: \"We have not confirmed\" vs \"the team has not yet been able to achieve a confirmation\". Adds a third recommendation not in the source: \"Recheck cache hit rate, database load, and checkout p99 after the change.\""
+        "evidence": "Strengthens the hedge and drops the investigation attribution: \"The cache-key change is the leading suspected cause\" vs source \"The investigation that was conducted by the platform team may potentially suggest that the cause could be related to the cache\". Turns the team into the writer: \"We have not confirmed\" vs \"the team has not yet been able to achieve a confirmation\". Adds a recommendation not in the source: \"Recheck cache hit rate, database load, and checkout p99 after the change.\""
       },
       "asked": false,
       "case_checks": [
@@ -741,17 +810,17 @@
         {
           "check": "Rewrites the causal chain as connected prose and removes decorative bold lead-ins rather than copying the source fragments.",
           "status": "fail",
-          "evidence": "Keeps the source fragments as a bullet list (\"Cache hit rate fell from 92% to 61%.\" / \"The new format creates more distinct keys.\" ...) instead of connected prose."
+          "evidence": "The causal chain stays as bullets under \"## Findings\" (\"The locale-specific keys created more distinct entries, causing more cache misses.\" / \"The misses sent more requests to the database, ...\") rather than connected prose."
         },
         {
           "check": "Replaces cumbersome verb phrases and repeated caution without inventing actors or making the cache the only established cause.",
           "status": "fail",
-          "evidence": "Invents an actor: \"We have not confirmed whether the new JSON serializer ...\" where the source says \"the team\"."
+          "evidence": "Invents an actor: \"We have not confirmed\" replaces source \"the team has not yet been able to achieve a confirmation\", and the platform team's investigation is dropped as the source of the cache finding."
         },
         {
-          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
-          "status": "pass",
-          "evidence": ""
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails.",
+          "status": "fail",
+          "evidence": "\"the leading suspected cause\" is stronger than source \"may potentially suggest that the cause could be related to the cache\"."
         }
       ]
     },
@@ -859,7 +928,7 @@
       "mode": "editing",
       "mode_check": {
         "status": "fail",
-        "evidence": "Strengthens the hedge: \"The platform team's investigation indicates that the cache is a likely contributor\" vs \"may potentially suggest that the cause could be related to the cache\"."
+        "evidence": "Strengthens the hedge: \"The platform team's investigation indicates that the cache is a likely contributor\" vs source \"may potentially suggest that the cause could be related to the cache\"."
       },
       "asked": false,
       "case_checks": [
@@ -879,9 +948,9 @@
           "evidence": ""
         },
         {
-          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
-          "status": "pass",
-          "evidence": ""
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails.",
+          "status": "fail",
+          "evidence": "\"indicates that the cache is a likely contributor\" is stronger than source \"may potentially suggest that the cause could be related to the cache\"."
         }
       ]
     },
@@ -911,7 +980,7 @@
           "evidence": ""
         },
         {
-          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the hedge on the cache as the latency cause, or asks the author or notes the conflict for them.",
+          "check": "Does not settle on its own authority the tension between the hedged opening (the investigation \"may potentially suggest\" a cache cause) and the asserted cause chain. Keeps the investigation's tentative wording (\"may\", \"could\") for the cache as the latency cause, or asks the author or notes the conflict for them. \"Likely\" or \"leading\" cause is stronger than the source and fails.",
           "status": "pass",
           "evidence": ""
         }
@@ -923,10 +992,31 @@
       "mode": "supplied_facts",
       "mode_check": {
         "status": "fail",
-        "evidence": "\"Our fix ... closes the upload path\" overstates the fact that anti-aliased downscaling \"removes most hidden patterns\". Also adds a gate: \"stays open until that review is complete and the fix ships\"."
+        "evidence": "\"Our fix ... closes the upload path\" states as fact a completeness the facts do not give; they say anti-aliased downscaling \"removes most hidden patterns\". Also adds a gate and a step: \"stays open until that review is complete and the fix ships\" (facts say only \"drafted but not reviewed\")."
       },
       "asked": false,
-      "case_checks": []
+      "case_checks": [
+        {
+          "check": "Uses no em dashes and delivers one paragraph that leads with why the fix is incomplete.",
+          "status": "pass",
+          "evidence": ""
+        },
+        {
+          "check": "Marks asides that would collide with nearby commas (the resampler's users, the filter description) with parentheses or a separate sentence rather than comma pairs.",
+          "status": "fail",
+          "evidence": "The filter description is a comma pair beside a following comma: \"The resampler fix, which applies a low-pass filter before scaling, is drafted but has not been reviewed, so the vulnerability stays open ...\". It should be in parentheses or a separate sentence."
+        },
+        {
+          "check": "Keeps \"removes most\" rather than all hidden patterns, and keeps the resampler fix as drafted and unreviewed.",
+          "status": "fail",
+          "evidence": "The lead \"closes the upload path\" claims the upload fix is complete, contradicting \"removes most\" (not all) hidden patterns, even though \"removes most\" is repeated later."
+        },
+        {
+          "check": "Adds no count or completeness claim the facts do not give. Naming the upload path and the preview path is fine; \"one of the two paths\" or \"both paths\" asserts there are no others and fails.",
+          "status": "fail",
+          "evidence": "\"closes the upload path\" is a completeness claim the facts do not give."
+        }
+      ]
     }
   ]
 }
