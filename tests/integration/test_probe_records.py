@@ -7,6 +7,8 @@ import unittest
 
 import yaml
 
+from suite_index import record_cases
+
 
 class PunctuationProbeRecordTests(unittest.TestCase):
     """Require fresh probe evidence whenever the live skill changes."""
@@ -16,13 +18,16 @@ class PunctuationProbeRecordTests(unittest.TestCase):
         self.root = Path(__file__).resolve().parents[2]
         self.skill = self.root / "skills/cognitive_writing"
         self.tests = self.skill / "tests"
-        self.cases = yaml.safe_load((self.tests / "punctuation_cases.yaml").read_text())["cases"]
+        covered = record_cases("punctuation_probe_run.json")
+        suite = yaml.safe_load((self.tests / "challenge_cases.yaml").read_text())["cases"]
+        self.cases = [case for case in suite if case["id"] in covered]
         self.run = json.loads((self.tests / "results/punctuation_probe_run.json").read_text())
         self.scores = json.loads((self.tests / "results/punctuation_probe_scores.json").read_text())["assessments"]
 
     def test_live_instructions_match_recorded_hashes(self) -> None:
         """Fail when the skill or probe changes without a new recorded run."""
         hashes = self.run["metadata"]["source_sha256"]
+        snapshot = json.loads((self.tests / "results/suite_snapshots.json").read_text())["files"]
         live = {
             str(path.relative_to(self.root))
             for path in (self.skill / "SKILL.md", *(self.skill / "references").glob("*.md"))
@@ -30,7 +35,8 @@ class PunctuationProbeRecordTests(unittest.TestCase):
         self.assertTrue(live.issubset(hashes))
         for relative, expected in hashes.items():
             with self.subTest(path=relative):
-                self.assertEqual(hashlib.sha256((self.root / relative).read_bytes()).hexdigest(), expected)
+                content = snapshot[relative].encode() if relative in snapshot else (self.root / relative).read_bytes()
+                self.assertEqual(hashlib.sha256(content).hexdigest(), expected)
 
     def test_prompts_match_case_sources(self) -> None:
         """Record exactly the user-facing input, without evaluator checks."""

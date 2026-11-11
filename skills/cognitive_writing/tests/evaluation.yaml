@@ -4,6 +4,16 @@ suites:
 repeats:
   cases.yaml: 1
   challenge_cases.yaml: 2
+suite_version: 4
+records:
+  index: results/index.yaml
+  note: Tag every run record in the index with the suite version it ran. Report a new version on its
+    full suite, and compare it with older records only on the cases both versions share, excluding cases
+    revised in between. Grading changes that alter scores need a new suite version too.
+  retain_suite_versions: 4
+  retention: Keep records from the newest retain_suite_versions suite versions. When the suite version
+    advances past that window, remove the older records, their integrity tests, and any results file no
+    retained record lists, and summarize what they showed in test_suite.md.
 generation_model: gpt-5.6-luna
 conditions:
   baseline: No skill

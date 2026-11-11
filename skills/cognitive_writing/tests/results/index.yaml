@@ -1,0 +1,55 @@
+# Tagged history of the scheduled suites and the run records measured against them.
+# A suite version lists the case IDs it added and any existing cases whose checks or
+# fixtures it changed in place. Records list every results file they rely on; a file
+# may be shared, and is removed only when no retained record lists it.
+suite_versions:
+  1:
+    date: 2026-11-09
+    added: [adr, budget, novice, expert, persuasion, incident, minimal_edit, restructure,
+      plain_answer, unknown_actor, ordered_instructions, scoped_uncertainty, optional_learning,
+      format_preference]
+  2:
+    date: 2026-11-09
+    added: [implicit_actor, hedge_compression, expert_depth]
+    revised: [incident, scoped_uncertainty]
+  3:
+    date: 2026-11-09
+    added: [open_adr, open_budget, open_novice, open_expert, open_persuasion, open_incident,
+      open_minimal_edit, open_restructure, open_plain_answer, fresh_retry, fresh_clear,
+      fresh_mixed, fresh_requirements]
+  4:
+    date: 2026-11-11
+    added: [punct_single_paragraph, punct_dash_tangle, punct_draft_asides, punct_restraint]
+records:
+- run: matched_run.json
+  suite_version: 1
+  date: 2026-11-09
+  files: [matched_run.json, blind_scores.json, committed_inputs.json]
+- run: initial_matched_run.json
+  suite_version: 1
+  date: 2026-11-09
+  files: [initial_matched_run.json, initial_blind_scores.json, committed_inputs.json]
+- run: luna_initial_run.json
+  suite_version: 2
+  date: 2026-11-09
+  files: [luna_initial_run.json, luna_initial_scores.json, luna_initial_inputs.json]
+- run: luna_run.json
+  suite_version: 2
+  date: 2026-11-09
+  files: [luna_run.json, luna_scores.json, luna_inputs.json]
+- run: expanded_luna_run.json
+  suite_version: 3
+  date: 2026-11-09
+  files: [expanded_luna_run.json, expanded_luna_scores.json, luna_inputs.json, suite_snapshots.json]
+- run: claude_regression_run.json
+  suite_version: 3
+  date: 2026-11-10
+  files: [claude_regression_run.json, claude_regression_scores.json, luna_inputs.json,
+    suite_snapshots.json]
+- run: punctuation_probe_run.json
+  suite_version: 4
+  covers: [4]
+  date: 2026-11-10
+  note: Targeted probe run before the cases joined the challenge suite; covers only the cases
+    version 4 added.
+  files: [punctuation_probe_run.json, punctuation_probe_scores.json, suite_snapshots.json]

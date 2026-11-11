@@ -7,6 +7,8 @@ import unittest
 
 import yaml
 
+from suite_index import record_cases
+
 
 class ClaudeRegressionRecordTests(unittest.TestCase):
     """Check coverage, blinding, and input integrity without requiring favorable scores."""
@@ -16,8 +18,10 @@ class ClaudeRegressionRecordTests(unittest.TestCase):
         self.root = Path(__file__).resolve().parents[2]
         self.tests = self.root / "skills/cognitive_writing/tests"
         self.policy = yaml.safe_load((self.tests / "evaluation.yaml").read_text())
+        covered = record_cases("claude_regression_run.json")
         self.suites = {
-            name: yaml.safe_load((self.tests / name).read_text())["cases"] for name in self.policy["suites"]
+            name: [case for case in yaml.safe_load((self.tests / name).read_text())["cases"] if case["id"] in covered]
+            for name in self.policy["suites"]
         }
         self.run = json.loads((self.tests / "results/claude_regression_run.json").read_text())
         self.scores = json.loads((self.tests / "results/claude_regression_scores.json").read_text())["assessments"]
@@ -38,9 +42,11 @@ class ClaudeRegressionRecordTests(unittest.TestCase):
 
     def test_case_inputs_are_unchanged(self) -> None:
         """Fail if cases, fixtures, or grading inputs drift from what was run."""
+        snapshot = json.loads((self.tests / "results/suite_snapshots.json").read_text())["files"]
         for relative, expected in self.run["metadata"]["input_sha256"].items():
+            content = snapshot[relative].encode() if relative in snapshot else (self.root / relative).read_bytes()
             with self.subTest(path=relative):
-                self.assertEqual(hashlib.sha256((self.root / relative).read_bytes()).hexdigest(), expected)
+                self.assertEqual(hashlib.sha256(content).hexdigest(), expected)
 
     def test_control_instructions_match_snapshot(self) -> None:
         """Tie the control condition to the instruction snapshot of the earlier records."""

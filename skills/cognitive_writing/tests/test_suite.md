@@ -50,6 +50,7 @@ Store historical inputs with their original rubric so revised definitions do not
 | Controlled | 17 in `cases.yaml` | Isolate fidelity and specific editorial decisions with supplied evidence. |
 | Lightly specified | 9 `open_` cases | Test the same tasks without supplying the answer, explicit warnings, or the judgment that a draft is already clear. |
 | Fresh passages | 4 `fresh_` cases | Test causal prose, restraint, mixed-audience depth, and independent requirements versus ordered procedures on new material. |
+| Punctuation | 4 `punct_` cases | Test whether punctuation marks sentence structure unambiguously (added in suite version 4). |
 
 Every output gets explicit checks for connected reasoning, distinct items, ordered actions, purposeful structure, concise uncertainty, direct sentences, audience depth, and proportionate editing. Apply the appropriate rule to the content; do not force every answer to contain every format. Preserve requested formats. Accuracy is separately scored, and passive voice is allowed when useful.
 
@@ -57,11 +58,18 @@ For the expansion run, reuse the prior 17-case Luna outputs as labeled historica
 
 Keep the skill fixed during this test. Report both repetitions, including failures and judge disagreements. Fresh passages become development cases once inspected; future claims of generalization require another unexposed set. No human-rated calibration set is currently available: model-only checklist scoring remains provisional. Have the user review representative triplets and disputed judgments before treating a grader as calibrated.
 
-## Targeted probes
+## Punctuation cases
 
-[punctuation_cases.yaml](punctuation_cases.yaml) tests whether punctuation marks sentence structure unambiguously. It blocks the list escape (a bulleted list hides comma overload rather than fixing it), tests a house style that forbids dashes, and includes a clear passage to catch over-correction. It is not a scheduled suite; run it as a separate committed-versus-candidate comparison and score it with the rubric plus its case checks. The guidance it tests is qualitative, not empirical (see [qualitative best practices](../research/qualitative_best_practices.md)).
+The four `punct_` cases in [challenge_cases.yaml](challenge_cases.yaml) test whether punctuation marks sentence structure unambiguously. They block the list escape (a bulleted list hides comma overload rather than fixing it), test a house style that forbids dashes, and include a clear passage to catch over-correction. The guidance they test is qualitative, not empirical (see [qualitative best practices](../research/qualitative_best_practices.md)). They ran first as a separate probe, recorded in `results/punctuation_probe_run.json` and `results/punctuation_probe_scores.json`. That record is tied by hash to the live skill, so changing the skill fails its check until a fresh run is recorded.
 
-Probe results are stored in `results/punctuation_probe_run.json` and `results/punctuation_probe_scores.json`, tied by hash to the live skill. Changing the skill fails that check until a fresh probe is recorded. The Luna records verify against `results/luna_inputs.json`, a snapshot of the instructions they actually evaluated, so they remain checkable but no longer describe the live skill. Only a fresh run of the scheduled suites establishes how the current skill performs across all cases.
+## Versioned records
+
+Each change to the scheduled cases creates a new suite version in [results/index.yaml](results/index.yaml), which lists the cases each version added and any it revised in place. Every run record is tagged there with the suite version it ran and the results files it relies on.
+
+- **Before and after a change:** run both skill revisions on the full current suite and report that comparison.
+- **Against older records:** compare only on the cases both suite versions share, excluding cases revised in between (`comparable()` in `tests/suite_index.py`). Records from different generation models are still not pooled.
+- **Older records stay checkable:** `results/suite_snapshots.json` keeps the suite files as earlier records hashed them, and a test requires the live suite to contain those cases unchanged. Editing an existing case's checks or fixture therefore needs a new suite version that lists it as revised, and a refreshed snapshot.
+- **Eviction:** `evaluation.yaml` retains records from the newest four suite versions. When a new version pushes a record out of that window, a test fails; remove the record, its integrity tests, and any results file no retained record lists, and summarize what it showed here.
 
 ## Claude regression run (2026-11-10)
 

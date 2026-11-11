@@ -65,22 +65,3 @@ class SkillAssetTests(unittest.TestCase):
         self.assertEqual(set(self.config["rubric"]), {"fidelity", "task_fit", "comprehensibility", "economy", "stylistic_compliance"})
         for definition in self.config["rubric"].values():
             self.assertTrue(all(f"{score}:" in definition for score in range(3)))
-
-    def test_punctuation_probe_is_judgeable_and_separate(self) -> None:
-        """Keep the targeted probe valid without adding it to the scheduled suites."""
-        tests = self.skill / "tests"
-        probe = yaml.safe_load((tests / "punctuation_cases.yaml").read_text())["cases"]
-        scheduled = yaml.safe_load((tests / "evaluation.yaml").read_text())["suites"]
-        self.assertNotIn("punctuation_cases.yaml", scheduled)
-        existing = {case["id"] for case in self.config["cases"]}
-        ids = tuple(case["id"] for case in probe)
-        self.assertEqual(len(ids), len(set(ids)))
-        self.assertFalse(existing & set(ids))
-        for case in probe:
-            with self.subTest(case=case["id"]):
-                self.assertTrue(case["prompt"].strip())
-                self.assertTrue(case["checks"])
-                if "fixture" in case:
-                    path = (tests / case["fixture"]).resolve()
-                    self.assertTrue(path.is_relative_to((tests / "fixtures").resolve()))
-                    self.assertTrue(path.read_text().strip())

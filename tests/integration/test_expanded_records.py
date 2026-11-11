@@ -7,6 +7,8 @@ import unittest
 
 import yaml
 
+from suite_index import record_cases
+
 
 class ExpandedRecordTests(unittest.TestCase):
     """Check evidence integrity without requiring favorable writing scores."""
@@ -16,8 +18,9 @@ class ExpandedRecordTests(unittest.TestCase):
         self.root = Path(__file__).resolve().parents[2]
         self.directory = self.root / "skills/cognitive_writing/tests"
         self.policy = yaml.safe_load((self.directory / "evaluation.yaml").read_text())
+        covered = record_cases("expanded_luna_run.json")
         self.suites = {
-            name: yaml.safe_load((self.directory / name).read_text())["cases"]
+            name: [case for case in yaml.safe_load((self.directory / name).read_text())["cases"] if case["id"] in covered]
             for name in self.policy["suites"]
         }
         self.cases = {case["id"]: case for cases in self.suites.values() for case in cases}
@@ -62,6 +65,7 @@ class ExpandedRecordTests(unittest.TestCase):
         }
         self.assertTrue(required.issubset(hashes))
         snapshot = json.loads((self.directory / "results/luna_inputs.json").read_text())["instructions"]
+        snapshot |= json.loads((self.directory / "results/suite_snapshots.json").read_text())["files"]
         for relative, expected in hashes.items():
             with self.subTest(path=relative):
                 content = (

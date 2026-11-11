@@ -6,6 +6,8 @@ import unittest
 
 import yaml
 
+from suite_index import load
+
 
 class ExpandedSuiteTests(unittest.TestCase):
     """Check preservation, pairing, coverage, and evaluation policy."""
@@ -58,7 +60,10 @@ class ExpandedSuiteTests(unittest.TestCase):
             (self.directory / case["fixture"]).read_text()
             for case in self.suites["cases.yaml"] if "fixture" in case
         }
-        fresh = tuple(case for case in self.suites["challenge_cases.yaml"] if "pair" not in case)
+        added = set(load()["suite_versions"][3]["added"])
+        fresh = tuple(
+            case for case in self.suites["challenge_cases.yaml"] if "pair" not in case and case["id"] in added
+        )
         self.assertEqual(len(fresh), 4)
         for case in fresh:
             path = (self.directory / case["fixture"]).resolve()
