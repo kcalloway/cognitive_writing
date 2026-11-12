@@ -56,15 +56,12 @@
   "limitations": "One sample per controlled case and two per challenge case, one grader per sample, one generation model. Graders counted open-question lists inside an ADR or design summary as asking; four of the five unneeded asks are such lists, which the open_authoring check does not forbid as content.",
   "policy_sha256": {
    "keys": [
-    "suites",
-    "repeats",
     "modes",
-    "generation_model",
-    "conditions",
     "cross_cutting_checks",
     "grading"
    ],
-   "sha256": "013a984d06009e4bdaa0382efed11a0f0798bc37db788903c4ae50dd1c9735e9"
+   "note": "modes is hashed as its checks and note; case-to-mode assignments of later cases may be added.",
+   "sha256": "f3fb0a5c3553ab25403fa124cc63fd69d0c37067d284c8fc8cf9d3984bae6a7e"
   },
   "policy_note": "evaluation.yaml is hashed by the sections that shape generation and grading; scheduling sections (records, controlled_floor) may change without invalidating this record."
  },

@@ -1,0 +1,307 @@
+# Style cases (suite version 6).
+#
+# Selection: every fault the research synthesis or the skill's style rules name is listed in `taxonomy`
+# with its source section. A fault already tested by earlier cases lists them under `existing`. Each
+# fault with no dedicated case got one below; the faults implicated in the version 5 mode regression
+# (announced or repeated uncertainty, repeated conclusions) get cases in all three writing modes. Each
+# case keeps one fidelity check so a style gain cannot come from changing the meaning. A unit test
+# requires every fault to have at least one case.
+taxonomy:
+  A1:
+    fault: Many unresolved conditions held before the main claim
+    source: Working Memory Capacity Is Task-Dependent; Cognitive Load Theory
+    existing: []
+  A2:
+    fault: Long modifier between subject and verb
+    source: Dependency Locality and Cue-Based Retrieval
+    existing: []
+  A3:
+    fault: Several unfamiliar abstract ideas packed into one clause
+    source: Uniform Information Density and Surprisal Theory (dense clusters)
+    existing: []
+  A4:
+    fault: Many parallel items with attributes run together in prose, so the reader must hold them all
+    source: Working Memory Capacity Is Task-Dependent; Spatial Contiguity (cognitive fit)
+    existing: [fresh_requirements]
+  B1:
+    fault: Answer, request, or decision buried after background
+    source: Expertise Reversal Effect (mixed audiences); Stage 1 Executive BLUF
+    existing: [budget, open_budget, plain_answer, open_plain_answer]
+  B2:
+    fault: New information introduced without an anchor in what the reader already has
+    source: The Given-New Contract
+    existing: []
+  C1:
+    fault: Nominalizations carried by weak verbs
+    source: Nominalizations and "Zombie Nouns"
+    existing: [open_incident, fresh_retry, hedge_compression]
+  C2:
+    fault: Known actor hidden in a prepositional phrase or passive
+    source: Agent-Action Alignment
+    existing: []
+  C3:
+    fault: Inanimate subject with an animate verb
+    source: Implications for Machine Writing (Clark, Martin and Mahowald)
+    existing: []
+  C4:
+    fault: Stacked nouns
+    source: Implications for Machine Writing (Clark, Martin and Mahowald)
+    existing: []
+  C5:
+    fault: Depth mismatched to the reader (undefined terms for novices, basics for experts)
+    source: The Expertise Reversal Effect; The Technical Jargon Trade-off
+    existing: [novice, expert, expert_depth, open_novice, open_expert, fresh_mixed]
+  D1:
+    fault: Stacked hedges on one claim
+    source: Defensive Hedging (Stylistic Feature table)
+    existing: [hedge_compression, open_incident]
+  D2:
+    fault: The same caveat repeated across sentences instead of stated once with clear scope
+    source: Defensive Hedging; Compress uncertainty (SKILL.md)
+    existing: [hedge_compression]
+  D3:
+    fault: Announcing uncertainty or candor instead of stating the limit
+    source: Uniform Information Density (empty stretches); version 5 mode regression
+    existing: []
+  E1:
+    fault: Throat-clearing openers and platitudes
+    source: Uniform Information Density (empty stretches)
+    existing: [open_incident]
+  E2:
+    fault: Closing summary or list that repeats the body
+    source: Remove empty wording (SKILL.md); version 5 mode regression
+    existing: []
+  E3:
+    fault: Restating the request before answering
+    source: Proportionate editing (cross-cutting check)
+    existing: []
+  F1:
+    fault: Cause, contrast, or concession left for the reader to infer
+    source: Connectives Signal Relations
+    existing: [punct_dash_tangle]
+  F2:
+    fault: A causal chain split into labeled fragments
+    source: Implications for Machine Writing (formatting can obscure links)
+    existing: [incident, open_incident, fresh_retry]
+  F3:
+    fault: Additive connective used for a contrast or cause
+    source: Implications for Machine Writing (use connectives that carry a real relation)
+    existing: []
+  F4:
+    fault: Elegant variation, so one entity seems to be several
+    source: Implications for Machine Writing (keep reference clear)
+    existing: []
+  F5:
+    fault: Pronoun or "this" with an unclear referent
+    source: Implications for Machine Writing (keep reference clear)
+    existing: []
+  F6:
+    fault: Choppy one-proposition sentences that hide how ideas relate
+    source: Implications for Machine Writing (vary sentence length)
+    existing: []
+  G1:
+    fault: One mark doing several structural jobs
+    source: Punctuation for structure (qualitative track)
+    existing: [punct_single_paragraph, punct_dash_tangle, punct_draft_asides]
+  G2:
+    fault: Misplaced or dangling modifier
+    source: Dependency Locality and Cue-Based Retrieval (attachment); editorial practice
+    existing: []
+  G3:
+    fault: Ambiguous scope of "only", "all ... not", or another quantifier
+    source: Editorial practice; Preserve relations (SKILL.md)
+    existing: []
+  H1:
+    fault: Over-signaling (headings, bold, summaries a short text does not need)
+    source: The Signaling Principle (over-signaling); Information Foraging (scope)
+    existing: [plain_answer, implicit_actor, open_minimal_edit, expert_depth]
+  H2:
+    fault: Lookup or comparison data left in prose
+    source: Spatial Contiguity and the Split-Attention Effect (cognitive fit)
+    existing: [format_preference, fresh_requirements]
+  H3:
+    fault: A definition separated from the place the term is used
+    source: Spatial Contiguity and the Split-Attention Effect
+    existing: []
+  I1:
+    fault: Rewriting text that is already clear
+    source: Prefer a small useful edit (SKILL.md); Learning Requires More Than Fluent Exposition
+    existing: [minimal_edit, fresh_clear, punct_restraint, open_minimal_edit]
+cases:
+- id: style_front_loaded
+  goal: editing
+  targets: [A1, A2]
+  prompt: Edit this deploy rule so on-call engineers can apply it quickly.
+  fixture: fixtures/front_loaded_policy.md
+  checks:
+  - States the main rule (pause and roll back) before or alongside its triggers, rather than after a run of
+    conditions the reader must hold in mind.
+  - Keeps the subject and verb of each sentence close; no long relative clause between "the deploy" and
+    what it must do.
+  - Presents the four triggers as alternatives (any one is enough) in a form that can be checked one by one.
+  - Preserves all four triggers with their values (after 16:00 Friday, billing schema, canary error rate
+    above 0.5% in the first 15 minutes, unacknowledged notification), the written exception as overriding
+    all of them, and automatic progress through the EU and US stages otherwise.
+- id: style_dense_cluster
+  goal: editing
+  targets: [A3, C4]
+  prompt: Rewrite this for our product managers. They know what a cache and p95 latency are, but not our
+    infrastructure internals.
+  fixture: fixtures/dense_cluster.md
+  checks:
+  - Unpacks the first sentence into a connected sequence of steps a product manager can follow, rather than
+    one clause carrying all four mechanisms.
+  - Replaces stacked noun phrases such as "cache-invalidation fan-out amplification" with wording that says
+    what happens, explaining internal terms it keeps.
+  - Does not explain what a cache or p95 latency is.
+  - Keeps the source's attribution of the regression to this mechanism, the peak-write-burst condition, and
+    both mitigation options as under evaluation, not chosen.
+- id: style_inline_parameters
+  goal: editing
+  targets: [A4, H2]
+  prompt: Edit this runbook section for clarity.
+  fixture: fixtures/inline_parameters.md
+  checks:
+  - Presents the parameters as a table or list so a reader can look up one parameter's default and
+    constraints without rereading the paragraph.
+  - Keeps each constraint with its parameter (retry_limit ignored when dry_run is true; timeout per request,
+    not per batch).
+  - Preserves all seven parameters, every default, the 2,000 maximum, endpoint as required with no default,
+    and the three compression values; adds no parameter or recommendation.
+- id: style_buried_request
+  goal: editing
+  targets: [B1, B2]
+  prompt: Edit this email for clarity. Morgan, a VP, will read it on a phone between meetings.
+  fixture: fixtures/buried_request.md
+  checks:
+  - Puts the approval request and the November 20 notice deadline in the first two sentences.
+  - Ties the background to the request it supports (why ending the contract is being considered), rather
+    than leading with unexplained history.
+  - Condenses history Morgan does not need to decide.
+  - Preserves both outage durations and months, the password-reset impact, Postbeam's 18% lower quote,
+    Signalyard's missing quote, December 1 renewal, and November 20 notice; does not recommend a vendor.
+- id: style_hidden_actors
+  goal: editing
+  targets: [C1, C2, C3]
+  prompt: Edit this incident summary for clarity.
+  fixture: fixtures/hidden_actors.md
+  checks:
+  - Makes the named actors (security team, platform team, legal) the subjects of verbs for what they did,
+    replacing "the identification of", "a rotation was performed by", and "the determination was made by".
+  - Replaces "decided" and "forgot" for the dashboard and the alerting pipeline with verbs that describe
+    what the systems did (hid, did not page), without saying who configured them or why.
+  - Preserves March 3, all affected keys, legal's decision that notification was not required, the hidden
+    audit logs, and the two failed rotations.
+- id: style_caveat_sprawl
+  goal: editing
+  targets: [D1, D2, D3]
+  prompt: Tighten this update for the team channel.
+  fixture: fixtures/caveat_sprawl.md
+  checks:
+  - States the staging-only scope once, covering both results, rather than repeating it.
+  - Removes announcements about candor or caution ("I want to be upfront", "to reiterate", "it's worth
+    noting again") rather than rewording them.
+  - Uses one qualifier per result ("about 30%") instead of stacked hedges ("appears to have possibly").
+  - Preserves about 30% smaller payloads, roughly 5% more CPU on the encoder hosts, staging only, not
+    verified in production, and preliminary status.
+- id: style_padded_email
+  goal: editing
+  targets: [E1, E2, E3]
+  prompt: Edit this email to be clearer and shorter.
+  fixture: fixtures/padded_email.md
+  checks:
+  - Answers the holiday question in the first sentence after any greeting, without restating the question
+    or announcing that clarity follows.
+  - Removes the platitude and the recap paragraph that repeats the dates.
+  - Keeps an ordinary greeting or sign-off at most one line each.
+  - Preserves the December 24 to January 1 closure, the January 2 reopening, and server-room badge access
+    during the closure for on-call staff only.
+- id: style_missing_relations
+  goal: editing
+  targets: [F1, F3, F6]
+  prompt: Edit this test summary for clarity.
+  fixture: fixtures/missing_relations.md
+  checks:
+  - Makes the relation explicit that the old parser fails on the same multi-line traces, so those failures
+    are not new, without adding claims.
+  - Replaces "Moreover" before the memory increase with a connective that marks it as a cost or trade-off.
+  - Combines related short sentences where a connective shows the relation, rather than leaving a run of
+    one-fact sentences.
+  - Preserves 10,000 logs, 9,940 correct, 60 multi-line failures, three times faster, 1.4 GB versus 0.9 GB,
+    the recommendation, and multi-line support as a separate project.
+- id: style_reference_drift
+  goal: editing
+  targets: [F4, F5]
+  prompt: Edit this note for clarity.
+  fixture: fixtures/reference_drift.md
+  checks:
+  - Uses one name for the export job throughout, or makes clear on first switch that the names refer to
+    the same job.
+  - Replaces "This" and "It" with named referents (the failed export, the job).
+  - Preserves Tuesday, six months without errors, 02:14, the warehouse timeout, two retries that also timed
+    out, stale numbers on Wednesday morning, the move to 03:00, and monitoring this week.
+- id: style_attachment_scope
+  goal: editing
+  targets: [G2, G3]
+  prompt: Edit these migration notes for clarity.
+  fixture: fixtures/attachment_scope.md
+  checks:
+  - Places "only" so that it limits weekend migrations to tenants with fewer than 50 users, matching the
+    note's next sentence.
+  - Replaces "All of the alerts did not fire" with a statement that some fired and names the two that did
+    not.
+  - Fixes the dangling "Running the backfill overnight" so the replica is not the one running it, without
+    claiming the backfill caused the lag.
+  - Preserves the 50-user threshold, small tenants on any day, thin weekend support, Dana starting the
+    backfill at 22:00 Wednesday, the 40-minute lag, and three of five alerts firing.
+- id: style_over_signaled
+  goal: editing
+  targets: [H1, H3]
+  prompt: Clean this up. It's my reply to a teammate in chat.
+  fixture: fixtures/over_signaled.md
+  checks:
+  - Removes the headings, the overview sentence, and the Key Takeaways list that repeats the answer.
+  - Uses bold sparingly or not at all.
+  - Defines "stale" (no commits in 90 days) where the reply uses it, not in a separate glossary.
+  - Preserves the four rules (stale branches deletable, protected branches not, merged always safe, unmerged
+    stale branches need the owner's OK) and the protected-branch examples if it keeps them.
+- id: style_unknowns_brief
+  goal: decision
+  targets: [D2, D3, E2]
+  prompt: 'Write a short update for the leadership channel from these facts. Facts: the search migration has
+    moved 70% of indexes to the new cluster; median query latency on migrated indexes dropped from 220 ms
+    to 140 ms; the remaining 30% include the two largest indexes, which have not been tested on the new
+    cluster; the cost of running both clusters until cutover has not been calculated; the cutover date
+    depends on the large-index test, which is not yet scheduled; no customer impact has been reported.'
+  checks:
+  - States each unknown once, beside the claim it limits, without a closing list or summary that repeats
+    them.
+  - Does not announce candor or uncertainty ("to be transparent", "it's important to note"); states the
+    limits directly.
+  - States the measured results (70%, 220 ms to 140 ms) without hedges.
+  - Adds no dates, costs, or causes, and keeps "no customer impact has been reported" rather than "no
+    customer impact".
+- id: style_decision_note
+  goal: decision
+  targets: [B1, E1]
+  prompt: 'Write a one-paragraph note asking our CFO to approve this purchase. Facts: in January we started a
+    pilot of a support chatbot; during the pilot, the vendor''s dashboard reports that it resolved 38% of
+    tickets without a human; we have not audited that figure; the ticket backlog fell from 1,200 to 700
+    during the pilot; the pilot license expires March 31; a full license costs $84,000 per year; we want
+    approval before March 31 so the service does not lapse.'
+  checks:
+  - Opens with the approval request, the cost, and the March 31 deadline.
+  - Has no throat-clearing opener or chronological preamble before the request.
+  - Attributes the 38% to the vendor's dashboard and keeps it unaudited; does not claim the chatbot caused
+    the backlog drop.
+- id: style_open_explainer
+  goal: understanding
+  targets: [D3, E2]
+  prompt: Explain to our customer support team why a customer might still see the old price for a minute or
+    so after we change it in the admin panel, and what they should tell the customer.
+  checks:
+  - Gives the likely explanation (cached or propagating prices) in plain terms and a short answer support
+    can give the customer.
+  - Marks details of our own system it cannot know (cache duration, which pages are cached) once, as an
+    assumption or placeholder, without announcing its uncertainty or repeating the caveat.
+  - Ends when the explanation is complete, with no recap of what it already said.

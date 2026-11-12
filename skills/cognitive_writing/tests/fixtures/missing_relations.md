@@ -1,0 +1,1 @@
+We tested the new log parser on 10,000 production logs. It parsed 9,940 correctly. The 60 failures were all multi-line stack traces. The old parser also fails on multi-line stack traces. Moreover, the new parser is three times faster. Moreover, it uses more memory: 1.4 GB versus 0.9 GB. We recommend adopting it. Multi-line support is a separate project.

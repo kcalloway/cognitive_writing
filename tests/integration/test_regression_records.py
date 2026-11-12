@@ -122,6 +122,9 @@ class ModeRegressionRecordTests(ClaudeRegressionRecordTests):
     def test_grading_policy_is_unchanged(self) -> None:
         """Hash the policy sections that shaped generation and grading; scheduling may change."""
         pinned = self.run["metadata"]["policy_sha256"]
-        policy = {key: self.policy[key] for key in pinned["keys"]}
+        policy = {
+            key: {k: self.policy["modes"][k] for k in ("checks", "note")} if key == "modes" else self.policy[key]
+            for key in pinned["keys"]
+        }
         digest = hashlib.sha256(json.dumps(policy, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         self.assertEqual(digest, pinned["sha256"])

@@ -1,10 +1,12 @@
 suites:
 - cases.yaml
 - challenge_cases.yaml
+- style_cases.yaml
 repeats:
   cases.yaml: 1
   challenge_cases.yaml: 2
-suite_version: 5
+  style_cases.yaml: 2
+suite_version: 6
 records:
   index: results/index.yaml
   note: Tag every run record in the index with the suite version it ran. Report a new version on its
@@ -44,13 +46,16 @@ modes:
       would need a fact the source lacks or contradicts, does not settle it silently; keeps the source's
       version and asks the author or lists the open question. Asks no question the source answers.
   cases:
-    open_authoring: [open_adr, open_budget, open_novice, open_expert, open_persuasion, open_plain_answer]
+    open_authoring: [style_open_explainer, open_adr, open_budget, open_novice, open_expert, open_persuasion, open_plain_answer]
     supplied_facts: [adr, budget, novice, expert, persuasion, plain_answer, ordered_instructions,
-      optional_learning, expert_depth, fresh_mixed, punct_draft_asides]
+      optional_learning, expert_depth, fresh_mixed, punct_draft_asides, style_unknowns_brief,
+      style_decision_note]
     editing: [incident, minimal_edit, restructure, unknown_actor, scoped_uncertainty, format_preference,
       implicit_actor, hedge_compression, open_incident, open_minimal_edit, open_restructure, fresh_retry,
       fresh_clear, fresh_requirements, punct_single_paragraph, punct_dash_tangle, punct_restraint,
-      ask_owner_gap]
+      ask_owner_gap, style_front_loaded, style_dense_cluster, style_inline_parameters,
+      style_buried_request, style_hidden_actors, style_caveat_sprawl, style_padded_email,
+      style_missing_relations, style_reference_drift, style_attachment_scope, style_over_signaled]
 generation_model: gpt-5.6-luna
 conditions:
   baseline: No skill

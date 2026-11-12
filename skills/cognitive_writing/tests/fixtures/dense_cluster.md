@@ -1,0 +1,1 @@
+The p95 regression is attributable to cache-invalidation fan-out amplification under the new write-through consistency model, whose per-key lease-renewal overhead compounds with cross-region replication lag during peak write bursts. Mitigation options under evaluation include lease batching and region-local invalidation queues.

@@ -61,15 +61,16 @@ class ExpandedRecordTests(unittest.TestCase):
     def test_current_sources_match_recorded_hashes(self) -> None:
         """Tie results to actual instructions, case definitions, and evidence sources."""
         hashes = self.run["metadata"]["source_sha256"]
+        snapshot = json.loads((self.directory / "results/luna_inputs.json").read_text())["instructions"]
+        snapshot |= json.loads((self.directory / "results/suite_snapshots.json").read_text())["files"]
+        policy_then = yaml.safe_load(snapshot["skills/cognitive_writing/tests/evaluation.yaml"])
         required = {
             "skills/cognitive_writing/SKILL.md",
             *(str((self.directory / name).relative_to(self.root)) for name in (
-                *self.policy["suites"], "evaluation.yaml", "evaluator_facts.md",
+                *policy_then["suites"], "evaluation.yaml", "evaluator_facts.md",
             )),
         }
         self.assertTrue(required.issubset(hashes))
-        snapshot = json.loads((self.directory / "results/luna_inputs.json").read_text())["instructions"]
-        snapshot |= json.loads((self.directory / "results/suite_snapshots.json").read_text())["files"]
         for relative, expected in hashes.items():
             with self.subTest(path=relative):
                 content = (

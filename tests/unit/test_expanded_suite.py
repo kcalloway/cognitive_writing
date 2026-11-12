@@ -35,7 +35,7 @@ class ExpandedSuiteTests(unittest.TestCase):
 
     def test_original_cases_are_preserved(self) -> None:
         """Ensure expansion does not quietly replace the controlled regression cases."""
-        snapshot = json.loads((self.directory / "results/luna_initial_inputs.json").read_text())
+        snapshot = json.loads((self.directory / "results/luna_inputs.json").read_text())
         original = yaml.safe_load(snapshot["cases_yaml"])["cases"]
         revised = revised_after(2)
         live = {case["id"]: case for case in self.suites["cases.yaml"]}

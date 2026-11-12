@@ -60,9 +60,14 @@ class RecordIndexTests(unittest.TestCase):
                     if case["id"] not in revised:
                         self.assertEqual(self.live[case["id"]], case)
         old_policy = yaml.safe_load(snapshot["skills/cognitive_writing/tests/evaluation.yaml"])
-        for key in ("cross_cutting_checks", "grading", "repeats", "suites"):
+        for key in ("cross_cutting_checks", "grading"):
             with self.subTest(key=key):
                 self.assertEqual(self.policy[key], old_policy[key])
+        # Later versions may add suites; the suites older records ran keep their order and repeats.
+        self.assertEqual(self.policy["suites"][: len(old_policy["suites"])], old_policy["suites"])
+        for name, repeats in old_policy["repeats"].items():
+            with self.subTest(suite=name):
+                self.assertEqual(self.policy["repeats"][name], repeats)
 
     def test_comparison_excludes_revised_cases(self) -> None:
         """Cases whose checks changed in place are not compared across that change."""

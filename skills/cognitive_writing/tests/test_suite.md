@@ -76,6 +76,25 @@ The modes came from a survey of 276 stored outputs. Most overstatements were add
 
 In a single-turn run, asking means a question to the author in the reply. The run cannot show whether the writer would wait for an answer or use it well; that needs a simulated author and is not yet built. Over-asking counts as a failure, so cases with clear sources (`punct_restraint`, `fresh_clear`, `minimal_edit`) also test that the writer does not ask. `ask_owner_gap` tests a requested edit that needs facts the source lacks.
 
+## Style cases
+
+`style_cases.yaml` (suite version 6) was added after the mode regression showed style faults that the suite measured poorly. The case checks had mostly tested fidelity and restraint, and only about 12 of 107 required better prose.
+
+Selection is systematic. The file's `taxonomy` lists 30 faults that the [research synthesis](../research/cognitive_science_for_clear_writing.md) or the skill's style rules name, grouped as follows:
+- working-memory load (A);
+- information order (B);
+- word choice and agency (C);
+- uncertainty (D);
+- empty wording (E);
+- coherence and reference (F);
+- structural ambiguity (G);
+- formatting (H);
+- restraint (I).
+
+Each fault records its source section and any earlier cases that test it. Every fault without such a case got a dedicated style case. The faults behind the regression (announced uncertainty, repeated caveats, recap summaries) have cases in all three writing modes, because the regression appeared in drafts as well as edits. Every style case also keeps one fidelity check, so a style gain cannot come from changing the meaning. `tests/unit/test_style_taxonomy.py` requires every fault to have a case.
+
+Style cases run twice per condition. Report their results separately from the other suites, by fault group, alongside a blind side-by-side judgment of which output reads more clearly for the stated reader.
+
 ## Controlled cases as a floor
 
 Through suite version 4, 13 of the 17 controlled cases passed under every condition in every graded record, including no skill. They could not show that one skill version beats another, only that a change broke something. The version 5 mode checks made seven of them discriminating again: `persuasion`, `expert`, `expert_depth`, `novice`, `optional_learning`, `unknown_actor`, and `budget` each failed under at least one condition in the mode regression, and left the list.
@@ -144,4 +163,5 @@ Of the six samples that passed before and failed after, two are fidelity faults:
 
 ## Evicted records
 
+- **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](../../../AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `049be98`.
 - **Suite version 1 (evicted at version 5):** `matched_run.json` and `initial_matched_run.json` compared no skill, the skill at `e8250a6`, and a revision on the original 14 controlled cases, with an unrecorded model and a rubric without the style score. No skill passed 13 of 14 and both skill versions passed 14 of 14 in each record. The result showed that the controlled cases were near ceiling, not that the skill improved writing.

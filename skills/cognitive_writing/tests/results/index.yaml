@@ -27,19 +27,20 @@ suite_versions:
     note: Adds writing modes and a mode check for every case. punct_draft_asides gains a check against
       invented counts. Prompts of revised_checks cases are
       unchanged, so their stored outputs can be regraded under the new checks.
+  6:
+    date: 2026-11-12
+    added: [style_front_loaded, style_dense_cluster, style_inline_parameters, style_buried_request,
+      style_hidden_actors, style_caveat_sprawl, style_padded_email, style_missing_relations,
+      style_reference_drift, style_attachment_scope, style_over_signaled, style_unknowns_brief,
+      style_decision_note, style_open_explainer]
+    note: Adds style_cases.yaml, selected from a fault taxonomy drawn from the research synthesis, after the
+      version 5 mode regression showed style faults the suite measured poorly.
 records:
-- run: luna_initial_run.json
-  suite_version: 2
-  date: 2026-11-09
-  files: [luna_initial_run.json, luna_initial_scores.json, luna_initial_inputs.json]
-- run: luna_run.json
-  suite_version: 2
-  date: 2026-11-09
-  files: [luna_run.json, luna_scores.json, luna_inputs.json]
 - run: expanded_luna_run.json
   suite_version: 3
   date: 2026-11-09
-  files: [expanded_luna_run.json, expanded_luna_scores.json, luna_inputs.json, suite_snapshots.json]
+  files: [expanded_luna_run.json, expanded_luna_scores.json, luna_inputs.json, luna_run.json, luna_scores.json,
+    suite_snapshots.json]
 - run: claude_regression_run.json
   suite_version: 3
   date: 2026-11-10
