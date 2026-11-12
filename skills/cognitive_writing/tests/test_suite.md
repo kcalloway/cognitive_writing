@@ -22,6 +22,7 @@ A pass is an editorial judgment, not proof that human readers comprehend, retain
 2. Generate outputs under the same host/model settings with no skill, the skill before the change, and the candidate skill. Pin the original revision and record the candidate instruction hashes. Keep each condition isolated from other outputs and evaluator notes.
 3. Prefer a fresh context per case. If cases share a batch context, record that limitation. Do not describe one sample per case as a reliability estimate.
 4. Save complete outputs, not just pass/fail labels. Randomize condition labels separately for each case before independent grading. Give the grader the prompt, factual input, rubric, and case checks, but no condition identities.
+   Also have the grader rank the outputs of each sample (or choose one of two) by how clearly they communicate to the stated reader, separately from fidelity. The pass/fail style checks rarely drop below full marks, so they miss a decline in clarity that a side-by-side judgment catches.
 5. Inspect scored outputs for unsupported facts, lost conditions, and over-editing. Report the initial findings; if a failed case motivates a fix, preserve it and rerun with a distinct record rather than overwriting it.
 6. Run the repository's structural and result-integrity tests. These check assets and evidence records, not writing quality. Behavioral failures must remain in the record; passing integrity tests does not mean all generated answers passed the editorial rubric. Compare behavior separately.
 
@@ -99,7 +100,7 @@ Style cases run twice per condition. Report their results separately from the ot
 
 Through suite version 4, 13 of the 17 controlled cases passed under every condition in every graded record, including no skill. They could not show that one skill version beats another, only that a change broke something. The version 5 mode checks made seven of them discriminating again: `persuasion`, `expert`, `expert_depth`, `novice`, `optional_learning`, `unknown_actor`, and `budget` each failed under at least one condition in the mode regression, and left the list.
 
-- **Ceiling cases:** `evaluation.yaml` lists the six that still pass everywhere (`minimal_edit`, `plain_answer`, `scoped_uncertainty`, `format_preference`, `implicit_actor`, `hedge_compression`) as `ceiling_cases`. They are a regression floor: report only those that passed under the committed skill and fail under the candidate, and do not count them toward an improvement claim. The other controlled cases count as evidence like challenge cases.
+- **Ceiling cases:** `evaluation.yaml` lists the five that still pass everywhere (`minimal_edit`, `scoped_uncertainty`, `format_preference`, `implicit_actor`, `hedge_compression`) as `ceiling_cases`. `plain_answer` left the list after failing under the control in the style regression. They are a regression floor: report only those that passed under the committed skill and fail under the candidate, and do not count them toward an improvement claim. The other controlled cases count as evidence like challenge cases.
 - **Scheduling:** a routine comparison may omit the ceiling cases and record `omits_ceiling: true` in its index entry. Include them when a change touches Preserve Meaning First or the editing guidance, and at least once in every three records; a test enforces the second rule. Records marked `regrade_only` grade stored outputs, schedule no cases, and do not count.
 - **Removal:** a ceiling case that fails under any condition, including the committed skill or no skill, leaves the list. A test checks every graded regression record against the current list.
 
@@ -160,6 +161,33 @@ The first blind pass graded the committed skill and candidates 1 and 2 together.
 The controlled row counts only cases that this record showed to be discriminating. It was computed after they left the ceiling list, so treat it as weaker evidence than the challenge row. Fifteen samples passed only under the mode guidance and six only before. The previous regression, between two nearly identical skills, flipped four samples each way, so single flips are within run-to-run variation. Each of the five challenge regressions passed in the case's other repeat; `budget`, a controlled case, ran once.
 
 Of the six samples that passed before and failed after, two are fidelity faults: an invented actor in `fresh_retry` ("we shortened") and an overstated Raft claim in `open_novice`. Four are style deductions: a throat-clearing lead-in in `budget`, a weak lead-in sentence in `open_incident`, questions repeated at the end of `open_expert`, and over-asking in `ask_owner_gap`. Candidate replies asked six times, and graders marked five of those unneeded. Four of the five are open-question lists inside an ADR or design summary, which graders were told to count as asking. The fifth is the `ask_owner_gap` disagreement described above.
+
+## Style recovery (2026-11-12)
+
+The mode guidance improved fidelity but cost clarity, and the pass/fail style checks did not show it. On the style suite plus the four cases that regressed (`budget`, `open_incident`, `expert_depth`, `open_expert`), graders ranking outputs side by side preferred the skill before the mode guidance (`a658dc7`) over the mode guidance 24 to 12. Both scored the same on the style checklist (30 and 31 of 36 at full style). The mode-guidance outputs were longer (median 95 words against 77) and added trailing notes to the author, placeholders, announcing sentences, and bold labels. No skill ranked last.
+
+`results/style_iteration_run.json` records four candidates, each graded with rankings in the same pass as the old skill:
+
+| Candidate | Change | Result |
+| :-- | :-- | :-- |
+| A | State each assumption once where it applies; no announcing, closing recap, or note when context settles the reading | Recovered about half the gap (mean rank 2.33 against 2.00 before and 3.00 current) |
+| B | A, plus five passes: plan, write, check meaning, edit for style, recheck changed claims | Most faithful (35 of 36 mode checks) but stiffer (mean rank 2.67) |
+| C | A, plus the mode table moved to [writing modes](../references/writing_modes.md), consulted when a fact is missing or before asking; placeholders only where the user fills them in | Best checklist pass rate (34 of 36), mean rank 2.67 |
+| D | C, plus three passes: write, check meaning, tighten (no recheck after tightening) | Tied the old skill head to head, 18 to 18, with 35 of 36 mode checks against 30; adopted |
+
+Splitting the work into passes helped only when the last pass tightened. B's final recheck pulled wording back toward the source.
+
+`results/style_regression_run.json` then compared D with the old skill on all scheduled suites, ceiling cases included (81 samples each), with a forced clarity preference per sample:
+
+| Measure | Before (`a658dc7`) | D |
+| :-- | :-- | :-- |
+| Preferred for clarity | 29 | 52 |
+| Preferred, style suite only | 10 | 18 |
+| All checks passed | 54 | 61 |
+| Mode check passed | 70 | 76 |
+| Full style score | 65 | 68 |
+
+The preference result (52 to 29) would arise by chance about once in seventy comparisons of equal skills (two-sided sign test, p = 0.014). The other rows point the same way but are individually within run-to-run variation. Eleven samples passed only under the old skill. Three repeat known issues: a novice Raft explanation that says a leader keeps its role only while it reaches a majority (`novice`, `open_novice`), and an adoption gate in `expert_depth`. Two are technical overclaims (`open_persuasion`, `open_plain_answer`). The other six are style deductions: three repeated points, a stacked hedge, a decorative bold sentence, and an unneeded question in `style_hidden_actors`. The ceiling case `plain_answer` failed under the old skill and left the list.
 
 ## Evicted records
 

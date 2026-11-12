@@ -21,10 +21,9 @@ controlled_floor:
     passed under the committed skill and fails under the candidate, and do not count ceiling passes
     toward an improvement claim. Other controlled cases discriminate between conditions and count as
     evidence like challenge cases.
-  ceiling_cases: [minimal_edit, plain_answer, scoped_uncertainty, format_preference, implicit_actor,
-    hedge_compression]
+  ceiling_cases: [minimal_edit, scoped_uncertainty, format_preference, implicit_actor, hedge_compression]
   schedule: Ceiling cases passed under every condition in every graded record, including no skill, through
-    the suite version 5 mode regression. A routine comparison may omit them; set omits_ceiling in its
+    the suite version 6 style regression. A routine comparison may omit them; set omits_ceiling in its
     index entry. Include them when a change touches Preserve Meaning First or the editing guidance, and
     in at least one of every max_consecutive_omissions + 1 records. A ceiling case that fails under any
     condition, including the committed skill or no skill, leaves this list.

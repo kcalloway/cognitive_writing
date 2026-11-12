@@ -128,3 +128,26 @@ class ModeRegressionRecordTests(ClaudeRegressionRecordTests):
         }
         digest = hashlib.sha256(json.dumps(policy, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         self.assertEqual(digest, pinned["sha256"])
+
+
+class StyleRegressionRecordTests(ModeRegressionRecordTests):
+    """The style recovery regression: the mode regression checks plus a clarity preference per sample."""
+
+    RUN = "style_regression_run.json"
+    SCORES = "style_regression_scores.json"
+
+    def test_control_instructions_match_snapshot(self) -> None:
+        """The candidate is the pinned skill; the control names its commit and may lack files added since."""
+        meta = self.run["metadata"]
+        self.assertEqual(meta["instruction_sha256"]["candidate"], meta["source_sha256"])
+        self.assertIn("a658dc7", meta["conditions"]["control"])
+        self.assertLessEqual(set(meta["instruction_sha256"]["control"]), set(meta["source_sha256"]))
+
+    def test_every_sample_has_one_preference(self) -> None:
+        """One forced A/B clarity preference per sample, with a reason."""
+        prefs = json.loads((self.tests / "results" / self.SCORES).read_text())["preferences"]
+        self.assertEqual(sorted(p["sample_id"] for p in prefs), sorted(self.run["blind_key"]))
+        for p in prefs:
+            with self.subTest(sample=p["sample_id"]):
+                self.assertIn(p["preferred"], {"A", "B"})
+                self.assertTrue(p["preference_reason"].strip())

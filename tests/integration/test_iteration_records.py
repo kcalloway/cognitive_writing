@@ -105,3 +105,53 @@ class ModeIterationRecordTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StyleIterationRecordTests(unittest.TestCase):
+    """Tie the style iteration's outputs, grades, and rankings to each other and to the live cases."""
+
+    def setUp(self) -> None:
+        """Load the record and the live case definitions."""
+        self.run = json.loads((TESTS / "results/style_iteration_run.json").read_text())
+        self.meta = self.run["metadata"]
+        self.cases = case_definitions(record("style_iteration_run.json")["suite_version"])
+
+    def test_index_tags_the_cases(self) -> None:
+        """The index entry covers exactly the cases run."""
+        self.assertEqual(record_cases("style_iteration_run.json"), set(self.meta["cases"]))
+
+    def test_every_condition_has_every_case_and_repeat(self) -> None:
+        """One non-empty output per condition, case, and repeat."""
+        keys = collections.Counter((o["case_id"], o["condition"], o["repeat"]) for o in self.run["outputs"])
+        expected = {(c, k, r) for c in self.meta["cases"] for k in self.meta["conditions"] for r in (1, 2)}
+        self.assertEqual(set(keys), expected)
+        self.assertEqual(max(keys.values()), 1)
+        self.assertTrue(all(o["text"].strip() for o in self.run["outputs"]))
+
+    def test_each_pass_grades_and_ranks_its_conditions(self) -> None:
+        """Every pass grades each output of its conditions once, on the stored text, and ranks every sample."""
+        text = {(o["case_id"], o["condition"], o["repeat"]): sha(o["text"]) for o in self.run["outputs"]}
+        for name, spec in self.meta["grading_passes"].items():
+            with self.subTest(grading_pass=name):
+                grades = [g for g in self.run["grades"] if g["grading_pass"] == name]
+                keys = [(g["case_id"], g["condition"], g["repeat"]) for g in grades]
+                self.assertEqual(len(keys), len(set(keys)))
+                self.assertEqual(set(keys), {k for k in text if k[1] in spec["conditions"]})
+                for g, k in zip(grades, keys):
+                    self.assertEqual(g["text_sha256"], text[k])
+                ranks = [r for r in self.run["rankings"] if r["grading_pass"] == name]
+                self.assertEqual({(r["case_id"], r["repeat"]) for r in ranks},
+                                 {(c, rep) for c in self.meta["cases"] for rep in (1, 2)})
+                for r in ranks:
+                    self.assertEqual(sorted(r["ranking"]), sorted(spec["conditions"]))
+
+    def test_grades_use_the_live_checks_with_evidence(self) -> None:
+        """Grades carry the live case checks, and every failure has evidence."""
+        for g in self.run["grades"]:
+            with self.subTest(sample=(g["grading_pass"], g["case_id"], g["condition"], g["repeat"])):
+                self.assertEqual(len(g["case_checks"]), len(self.cases[g["case_id"]]["checks"]))
+                if g["mode_check"]["status"] == "fail":
+                    self.assertTrue(g["mode_check"]["evidence"].strip())
+                for index, passed in enumerate(g["case_checks"]):
+                    if not passed:
+                        self.assertTrue(str(g["case_check_evidence"].get(str(index), "")).strip())

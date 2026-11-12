@@ -72,3 +72,19 @@ records:
   date: 2026-11-11
   note: Full scheduled suites including the ceiling cases; control a658dc7, candidate the mode guidance.
   files: [mode_regression_run.json, mode_regression_scores.json]
+- run: style_iteration_run.json
+  suite_version: 6
+  cases: [style_front_loaded, style_dense_cluster, style_inline_parameters, style_buried_request,
+    style_hidden_actors, style_caveat_sprawl, style_padded_email, style_missing_relations,
+    style_reference_drift, style_attachment_scope, style_over_signaled, style_unknowns_brief,
+    style_decision_note, style_open_explainer, budget, open_incident, expert_depth, open_expert]
+  date: 2026-11-12
+  note: Style iteration on the style suite and the four cases that regressed in mode_regression_run.json;
+    no skill, before, current, and candidates a to d, with clarity rankings. Candidate d was adopted.
+  files: [style_iteration_run.json]
+- run: style_regression_run.json
+  suite_version: 6
+  date: 2026-11-12
+  note: Full scheduled suites including the ceiling cases and the style suite; control a658dc7, candidate the
+    style recovery. Adds a forced clarity preference per sample.
+  files: [style_regression_run.json, style_regression_scores.json]

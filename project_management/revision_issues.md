@@ -9,16 +9,17 @@ Issues that may call for a change to the skill, its tests, or the evaluation met
 | 1 | "Not known" restated as "does not exist" | Skill guidance | open |
 | 2 | When editing mode should ask about blank fields | Skill guidance and case check | open |
 | 3 | Added benefits in persuasive writing | Skill guidance | open |
-| 4 | Added approval gates | Skill guidance | watch |
+| 4 | Added approval gates | Skill guidance | open |
 | 5 | Invented actor in an edit | Skill guidance | watch |
-| 6 | Simplification that overstates for novices | Skill guidance | watch |
-| 7 | Lead-ins and repetition | Skill guidance | watch |
+| 6 | Simplification that overstates for novices | Skill guidance | open |
+| 7 | Lead-ins and repetition | Skill guidance | watch (mostly fixed) |
 | 8 | Graders count in-document open questions as asking | Evaluation method | open |
 | 9 | Comma-pair check stricter than the rule it tests | Case check | open |
 | 10 | Generator instructions differ between regression records | Evaluation method | open |
 | 11 | Harder challenge cases | Test suite | planned |
 | 12 | Two-turn harness with a simulated author | Test harness | deferred |
 | 13 | Single grader and small samples | Evaluation method | open |
+| 14 | Pass/fail style checks missed a clarity regression | Evaluation method | resolved |
 
 ## Skill guidance
 
@@ -36,7 +37,7 @@ Issues that may call for a change to the skill, its tests, or the evaluation met
 
 **The question:** the user requested an owner column for every row, so under the current rule each blank owner is "information the request calls for". The graders read the request more narrowly: ask about gaps the source signals as open, and mark other blanks "not stated".
 
-**Possible revision:** decide which reading we want, then align `SKILL.md` (Editing row of the mode table) and `ask_owner_gap` check 3 to it. The case check and the guidance currently disagree, so one of them has to move.
+**Possible revision:** decide which reading we want, then align `references/writing_modes.md` (Editing row) and `ask_owner_gap` check 3 to it. The case check and the guidance currently disagree, so one of them has to move.
 
 ### 3. Added benefits in persuasive writing
 
@@ -50,7 +51,7 @@ Issues that may call for a change to the skill, its tests, or the evaluation met
 
 **Seen:** "needs to be verified before the move is approved" (candidate 2, `adr`, `mode_iteration_run.json`), and "Unresolved before approval" (old skill, `adr__1`, `mode_regression_run.json`). These are less frequent under the mode guidance, but they persist.
 
-**Act if:** it appears in two or more runs of the current skill. The shared rule already names "gate", so a fix would need an example, not a new rule.
+**Recurred** in `results/style_regression_run.json`: "Before adopting the index" (`expert_depth__1`) adds an adoption gate and status the facts do not give. The shared rule already names "gate", so a fix would need an example, not a new rule.
 
 ### 5. Invented actor in an edit
 
@@ -62,7 +63,7 @@ Issues that may call for a change to the skill, its tests, or the evaluation met
 
 **Seen:** "it stays leader only as long as it keeps in contact with a majority" (`open_novice__1`, candidate, `mode_regression_run.json`). This overstates Raft: a cut-off leader keeps believing it is leader. The other repeat passed. An earlier record had the opposite novice fault (undefined Raft terms).
 
-**Act if:** it recurs. A fix would belong in Fit the Reader: simplify by omitting detail, not by stating a stronger rule than the true one.
+**Recurred** in `results/style_regression_run.json`: `open_novice__1` again says a leader "keeps its job only while it can reach a majority", and `novice__1` opens with a claim the facts do not make. `open_plain_answer` and `open_persuasion` show the same pattern for experts (every sort reads all rows; type checking catches every query). **Possible revision:** in Fit the Reader, simplify by omitting detail, never by stating a stronger or more general rule than the true one.
 
 ### 7. Lead-ins and repetition
 
@@ -72,7 +73,7 @@ Issues that may call for a change to the skill, its tests, or the evaluation met
 - questions repeated at the end (`open_expert__2`);
 - the known/unknown split restated (`expert_depth__1`).
 
-**Possible cause:** the guidance now asks writers to state assumptions and open questions, and they may be announcing or repeating them. **Act if:** this recurs in the next full run.
+**Possible cause:** the guidance now asks writers to state assumptions and open questions, and they may be announcing or repeating them. **Outcome:** the style recovery (see issue 14) removed most of it. In the style regression, the remaining deductions were three repeated points, a stacked hedge, and a decorative bold sentence. **Act if:** repetition recurs in the next full run.
 
 ## Tests and evaluation method
 
@@ -109,3 +110,10 @@ Issues that may call for a change to the skill, its tests, or the evaluation met
 **Seen:** most records use one grader per sample and one to three runs per condition. The previous regression flipped four samples each way between two nearly identical skills. The one agreement check, a second grader on candidate 2, matched on the mode check (15 of 18) but disagreed on whether asking was needed.
 
 **Possible revision:** for decisions that rest on a few samples, add a second grader or more repeats on the focus cases, and report agreement.
+
+### 14. Pass/fail style checks missed a clarity regression
+
+**Seen:** after the mode guidance, both skill versions scored about the same on the style checklist (30 and 31 of 36 at full style). But graders ranking outputs side by side preferred the older skill 24 to 12. The checklist almost always scores 2, so it can catch a break but not a decline.
+
+**Resolution:** style comparisons now include a blind side-by-side ranking or forced preference per sample, recorded with the grades (`results/style_iteration_run.json`, `results/style_regression_run.json`). The adopted guidance won that comparison 52 to 29 against the older skill (see the style recovery section of the test suite notes). Keep the preference in every future regression; the checklist stays as the floor.
+

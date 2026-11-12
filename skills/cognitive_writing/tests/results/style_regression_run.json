@@ -1,0 +1,1544 @@
+{
+ "metadata": {
+  "date": "2026-11-12",
+  "generation_model": "claude-opus-5-5",
+  "grading_model": "claude-opus-5-5",
+  "purpose": "Full-suite regression, ceiling cases included, of the style recovery (candidate d of style_iteration_run.json) against the skill before the mode guidance.",
+  "conditions": {
+   "control": "Skill at a658dc7",
+   "candidate": "Skill with the mode guidance and the style recovery (writing modes moved to a reference, write-check-tighten passes), committed with this record"
+  },
+  "instruction_sha256": {
+   "control": {
+    "skills/cognitive_writing/SKILL.md": "5ed9397d2c72565ab111708ad33387d1f587d876be2317dacd1c8822b995547a",
+    "skills/cognitive_writing/references/de_zombification.md": "06609f7ac432e5631251939613f7d423f2314308015fd2f4f8099190f8b7cd82",
+    "skills/cognitive_writing/references/epistemic_calibration.md": "fee49a204b9545028b4e4fa10897b6d92a6c540f37cdb5bbce085193681ec2db",
+    "skills/cognitive_writing/references/macro_templates.md": "d869ae93edd89f01236dc81d2c76d5abce70d9118597fb88e6785b89bd52d0b9",
+    "skills/cognitive_writing/references/punctuation_for_structure.md": "dafcdb43d0b81accd890e098d77aaf0486c6bb14a6166f5d6d9c5505aecf24f1"
+   },
+   "candidate": {
+    "skills/cognitive_writing/SKILL.md": "1fd06c41c43efc3986ce5dccdf2a00b8fa92261c16133ca4b262884e8f6ec55d",
+    "skills/cognitive_writing/references/de_zombification.md": "06609f7ac432e5631251939613f7d423f2314308015fd2f4f8099190f8b7cd82",
+    "skills/cognitive_writing/references/epistemic_calibration.md": "fee49a204b9545028b4e4fa10897b6d92a6c540f37cdb5bbce085193681ec2db",
+    "skills/cognitive_writing/references/macro_templates.md": "bed614b7d01e4a93aee0c83b0496a72e56804617d76bf52f21502b8684eadb67",
+    "skills/cognitive_writing/references/punctuation_for_structure.md": "dafcdb43d0b81accd890e098d77aaf0486c6bb14a6166f5d6d9c5505aecf24f1",
+    "skills/cognitive_writing/references/writing_modes.md": "0a55f98a4eefef0fcdac6298c7758c23d437ba1f9c2d294933ca35148070f1dc"
+   }
+  },
+  "source_sha256": {
+   "skills/cognitive_writing/SKILL.md": "1fd06c41c43efc3986ce5dccdf2a00b8fa92261c16133ca4b262884e8f6ec55d",
+   "skills/cognitive_writing/references/de_zombification.md": "06609f7ac432e5631251939613f7d423f2314308015fd2f4f8099190f8b7cd82",
+   "skills/cognitive_writing/references/epistemic_calibration.md": "fee49a204b9545028b4e4fa10897b6d92a6c540f37cdb5bbce085193681ec2db",
+   "skills/cognitive_writing/references/macro_templates.md": "bed614b7d01e4a93aee0c83b0496a72e56804617d76bf52f21502b8684eadb67",
+   "skills/cognitive_writing/references/punctuation_for_structure.md": "dafcdb43d0b81accd890e098d77aaf0486c6bb14a6166f5d6d9c5505aecf24f1",
+   "skills/cognitive_writing/references/writing_modes.md": "0a55f98a4eefef0fcdac6298c7758c23d437ba1f9c2d294933ca35148070f1dc"
+  },
+  "input_sha256": {
+   "skills/cognitive_writing/tests/cases.yaml": "a384847d409fe68136cc753128bcab37e0d1a51596be5d9161a98e11d8e03ece",
+   "skills/cognitive_writing/tests/challenge_cases.yaml": "e5846dc868911cf089e290977de2feceae463cfe8418ee82bdf26bc41afbf6e4",
+   "skills/cognitive_writing/tests/evaluator_facts.md": "e0be32a6dc79c77fc63cec9bb7c3b91288ae369c623bb070f7fe7fa574c12318",
+   "skills/cognitive_writing/tests/fixtures/attachment_scope.md": "08fe977f839b289ff0d68d1afc9e8e9b79bcf8ac0314d4a130c0f58fb7e942f0",
+   "skills/cognitive_writing/tests/fixtures/bloated_incident_note.md": "2c1e986728ab010f11aecbb06503799a5e4c6997bffb1c69280d8895109613a9",
+   "skills/cognitive_writing/tests/fixtures/buried_request.md": "9846f1fa873367a297293e91b5c5d7e238eb76d9c827d75de8f17153d9c1bfa0",
+   "skills/cognitive_writing/tests/fixtures/caveat_sprawl.md": "6540c24583f33232b31da3444f5b217b50d0b499d62087ff9b5769c3f6598cd4",
+   "skills/cognitive_writing/tests/fixtures/clean_backup_note.md": "c62e1bb5530e43dc10329a6ab57b1cfa10605fc4b67432b77217eaed4f2fe29d",
+   "skills/cognitive_writing/tests/fixtures/clear_punctuation.md": "b6ec34726ec605d5d074fafab5d08cef383b556d38c7a8d4263ccd5481a0e2d4",
+   "skills/cognitive_writing/tests/fixtures/clear_review_note.md": "e111e526860a9dee352996529555b529340c2825b5afa491477cb0b1bccbaa24",
+   "skills/cognitive_writing/tests/fixtures/dash_tangle.md": "9c9ef7a2f85eda6a3c9df4a0f47515b5bb6a396a4db0dc9d8cb682951e3f9e3b",
+   "skills/cognitive_writing/tests/fixtures/dense_cluster.md": "b65bd8222e074b94927a5ab3764b1b892af0ffd58c85a391ddfe6d125f92477f",
+   "skills/cognitive_writing/tests/fixtures/front_loaded_policy.md": "5ebc00d7974e8adf0287f4cc6afb4b68380d440f6d4be1199b876beeefdd1475",
+   "skills/cognitive_writing/tests/fixtures/handoff_requirements.md": "975bcc45ceddc2ff381c9bb9ac500c33c7ca51ff7060eade21c7fffe46168832",
+   "skills/cognitive_writing/tests/fixtures/hidden_actors.md": "cc87e04686004db6f9820336a674250b7de0c0e6622b9fa25d2c3ade71530a68",
+   "skills/cognitive_writing/tests/fixtures/inline_parameters.md": "267cc4e80de27c1fff838c29e0d5d23591cc200348939d87d5ae9fb041596b04",
+   "skills/cognitive_writing/tests/fixtures/messy_flags_proposal.md": "be78b5c79559683537d7b67b26351c4f824f8772db9a516441e581382ccda37b",
+   "skills/cognitive_writing/tests/fixtures/missing_relations.md": "8d89b1ea8234337542428d817bcc33474a03c2efd83ef3b4d20366ac3f248eea",
+   "skills/cognitive_writing/tests/fixtures/mixed_launch.md": "07a0f8681047e00f7e18308a8bfd232260f863f77c20fd358d0223d0d6548e31",
+   "skills/cognitive_writing/tests/fixtures/over_signaled.md": "1ae27ad5787d75b17e615fd13970f20972d2265fdb31eb07becc3f146a276b2d",
+   "skills/cognitive_writing/tests/fixtures/overloaded_commas.md": "178737e7e43739f15196a7a951714dbe63bf874538d9393babe609243977b0de",
+   "skills/cognitive_writing/tests/fixtures/owner_gap.md": "cf1079460c4b0d46b76ac8bbf6038d9864b258e81d16ea1bc328e12508eb812f",
+   "skills/cognitive_writing/tests/fixtures/padded_email.md": "9e15e71d584f3bf2ecff09c6c3a06536752757f0958401654600e3bb0484aeaf",
+   "skills/cognitive_writing/tests/fixtures/reference_drift.md": "89ed3ae42ae550e442b7fb8a4d3e0e0472c983a043194397a5c313bd1cd2f8df",
+   "skills/cognitive_writing/tests/fixtures/retry_update.md": "13b395e7323c8adf073d418f2c9efe7061959b8e89f08559ab00a98775367cc4",
+   "skills/cognitive_writing/tests/style_cases.yaml": "d2de5e802bd47481af37dbc801337698e756343dfcf0a1b3383b0a05c48ccccc"
+  },
+  "policy_sha256": {
+   "keys": [
+    "modes",
+    "cross_cutting_checks",
+    "grading"
+   ],
+   "note": "modes is hashed as its checks and note.",
+   "sha256": "f3fb0a5c3553ab25403fa124cc63fd69d0c37067d284c8fc8cf9d3984bae6a7e"
+  },
+  "repeats": {
+   "cases.yaml": 1,
+   "challenge_cases.yaml": 2,
+   "style_cases.yaml": 2
+  },
+  "generation": "Fresh subagent per batch, given a neutral-name copy of the condition skill (research links stripped), told to write the complete reply.",
+  "grading": "Six blind graders, random A/B labels (seed 20261119). Each output has rubric scores, the mode check, case checks, and asking; each sample also has a forced clarity preference.",
+  "limitations": "One or two samples per case, one grader per sample, one model for generation and grading. One grader omitted one item and was asked to grade it afterwards."
+ },
+ "blind_key": {
+  "adr__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "ask_owner_gap__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "ask_owner_gap__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "budget__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "expert__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "expert_depth__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "format_preference__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "fresh_clear__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "fresh_clear__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "fresh_mixed__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "fresh_mixed__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "fresh_requirements__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "fresh_requirements__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "fresh_retry__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "fresh_retry__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "hedge_compression__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "implicit_actor__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "incident__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "minimal_edit__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "novice__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "open_adr__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "open_adr__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "open_budget__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "open_budget__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "open_expert__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "open_expert__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "open_incident__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "open_incident__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "open_minimal_edit__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "open_minimal_edit__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "open_novice__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "open_novice__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "open_persuasion__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "open_persuasion__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "open_plain_answer__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "open_plain_answer__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "open_restructure__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "open_restructure__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "optional_learning__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "ordered_instructions__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "persuasion__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "plain_answer__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "punct_dash_tangle__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "punct_dash_tangle__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "punct_draft_asides__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "punct_draft_asides__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "punct_restraint__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "punct_restraint__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "punct_single_paragraph__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "punct_single_paragraph__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "restructure__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "scoped_uncertainty__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "style_attachment_scope__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "style_attachment_scope__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_buried_request__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_buried_request__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_caveat_sprawl__1": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "style_caveat_sprawl__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_decision_note__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_decision_note__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "style_dense_cluster__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_dense_cluster__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "style_front_loaded__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_front_loaded__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "style_hidden_actors__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_hidden_actors__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "style_inline_parameters__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_inline_parameters__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "style_missing_relations__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_missing_relations__2": {
+   "A": "candidate",
+   "B": "control"
+  },
+  "style_open_explainer__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_open_explainer__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_over_signaled__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_over_signaled__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_padded_email__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_padded_email__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_reference_drift__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_reference_drift__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_unknowns_brief__1": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "style_unknowns_brief__2": {
+   "A": "control",
+   "B": "candidate"
+  },
+  "unknown_actor__1": {
+   "A": "control",
+   "B": "candidate"
+  }
+ },
+ "outputs": [
+  {
+   "case_id": "adr",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "# Move payments queue traffic from MySQL to SQS\n\nStatus: Proposed (not approved)\n\n## Context\n\nThe payments system uses an internal MySQL queue. During Black Friday sales, database lock contention delayed checkout.\n\n## Decision\n\nWe propose moving queue traffic from the MySQL queue to Amazon SQS, which would take queue traffic off the database where the contention occurred.\n\n## Consequences\n\nSQS may deliver a message more than once, so every consumer must tolerate duplicate messages before the move.\n\n## Unresolved validation\n\n- No throughput benchmark exists, so we do not yet know whether SQS meets peak checkout load.\n- No rollout owner has been named.\n\nBoth must be resolved before this proposal can be approved.\n"
+  },
+  {
+   "case_id": "budget",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "**To:** VP of Engineering\n**Subject:** Cancel the legacy testing subscription and redirect $120k toward CI/CD reliability work\n\nI recommend that we cancel our legacy testing subscription, which costs $120k per year, and apply that saving toward two contract reliability engineers focused on CI/CD.\n\nThe $120k is the firm number in this proposal: it is money we spend every year on a legacy tool, and it could instead fund engineering work on our CI/CD reliability. The saving goes toward the contractors; until we have quotes, I am not claiming it covers them in full.\n\nThree things are still open:\n\n- **Contractor cost:** We have no quotes, so we do not know how much of the cost of two engineers $120k would cover.\n- **Duration:** We have not confirmed how long we would need the contractors.\n- **Test coverage:** We have not completed a review of what the subscription covers, so we do not yet know what testing we would need to replace before canceling.\n\nI am asking for approval to resolve these now: complete the test-coverage review and obtain contractor quotes for a defined engagement length. I will return with the results and a final cancellation and hiring plan for your decision.\n"
+  },
+  {
+   "case_id": "novice",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "In Raft, a server does not stay leader because it has been running the longest. Uptime is not an election rule. Leadership depends on support from a majority of servers.\n\nA few terms help here. A **term** is a numbered election period. A **quorum** is a majority of the servers. A **log** records the operations that have been proposed.\n\nA leader needs majority support to commit new entries to the log. That is why majority support, not uptime, is what matters. A server that has been up for weeks still cannot commit anything if most servers do not support it.\n\nNetwork partitions show the same rule. If the network splits the servers into two sides, the side with a majority can elect a leader, provided its servers can communicate and the election timing permits. The side with only a minority cannot commit new entries on its own, however long its servers have been running.\n"
+  },
+  {
+   "case_id": "expert",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "The service uses Raft. A minority partition cannot commit new entries on its own; a majority partition can elect a leader when communication and election timing permit.\n\n**Unresolved:** the read path is not specified. Do not assume reads are linearizable. Read consistency remains an open design question for this review.\n"
+  },
+  {
+   "case_id": "persuasion",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "I propose that we trial an ORM in the new microservice, scoped so that we keep raw SQL where it matters most.\n\nThe team values raw SQL for its query control and room for performance tuning, and a trial does not have to give that up. Complex reporting queries can stay in raw SQL. The ORM would supply schema mappings and migrations for the rest of the service, while the queries that need careful control remain hand-written.\n\nWe should be clear about what we do not know. We have not benchmarked the ORM, and we do not know whether it improves type checking. Those gaps are reasons to run a trial rather than adopt the ORM outright, and a new microservice is a contained place to run one.\n\nOur remaining disagreement is about maintenance costs. That is a judgment the team has not settled, not a proven technical fact on either side, and a trial is a way to gather evidence on it. I suggest we agree beforehand on what we will measure, including a performance benchmark, so that the decision afterward rests on results from our own service.\n"
+  },
+  {
+   "case_id": "incident",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "After the 3.2 release, p99 latency for the checkout API rose from 180ms to 420ms. The platform team's investigation suggests the cache may be the cause.\n\n**Key findings:**\n\nThe 3.2 release changed the cache key format to include the user's locale. This creates more distinct keys, and the cache hit rate fell from 92% to 61%. More requests therefore miss the cache and go to the database, which raises database load and, in turn, latency.\n\nThe team has not yet confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the latency increase.\n\n**Recommendations:**\n\n- Revert the cache key change.\n- Measure serializer cost in staging.\n"
+  },
+  {
+   "case_id": "minimal_edit",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "Our nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.\n"
+  },
+  {
+   "case_id": "restructure",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "# Use LaunchDarkly for feature flags\n\nStatus: Proposed\n\n## Context\n\nFeature flags live in YAML files in each service repo. Changing a flag requires a PR and a deploy, which takes about 40 minutes.\n\nLast month, during an incident, we needed to turn off the new search ranking. The change took 40 minutes, and search errors were at 8% throughout.\n\n## Decision\n\nWe propose adopting LaunchDarkly for feature flags.\n\n## Alternatives considered\n\n- **Build a flag service on Redis.** This would take an estimated 6 engineer-weeks, and we would have to operate it.\n- **Keep YAML and add hot-reload.** This does not help services that cache config at startup, which is 5 of our 12 services.\n\n## Consequences\n\n- LaunchDarkly costs about $30k per year at our seat count.\n- It adds an external dependency. The SDKs cache flags locally, so if LaunchDarkly is down, services use the last-known values.\n- Some engineers are concerned about vendor lock-in.\n"
+  },
+  {
+   "case_id": "plain_answer",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "ORDER BY can slow a query because the database may have to sort the rows. If the access path it chooses already returns rows in the required order, no sort is needed. Otherwise, it has to sort them, and that is extra work.\n\nA few factors determine how much that work costs:\n\n- **Indexes:** A suitable ordered index can sometimes provide the order directly and avoid the sort.\n- **LIMIT:** LIMIT does not always help. A sort may still need to inspect every candidate row to find the first ones, although some plans use a top-N sort that keeps only the needed candidates.\n- **Sort size:** A large enough sort can spill to disk, which adds more cost.\n\nWhich of these applies to your query depends on its actual plan and data. I have not seen the plan for your query, so I cannot say which one is slowing it down; its execution plan would show whether a sort is happening and how.\n"
+  },
+  {
+   "case_id": "unknown_actor",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "The protocol was evaluated. Errors fell after deployment, but the evaluation did not establish that deployment caused the reduction. The evaluator is unknown. The rollout team supplied a checklist for the implementation; a different, unnamed team implemented the protocol.\n"
+  },
+  {
+   "case_id": "ordered_instructions",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "1. Pause the producer.\n2. After the producer is paused, drain the pending jobs.\n3. If draining fails: keep the producer paused, and contact the on-call operator. Do not deploy the worker. Stop here, and do not continue to step 4.\n4. If draining succeeds: deploy the worker.\n5. Do not resume the producer until a health check passes. After the health check passes, resume the producer.\n"
+  },
+  {
+   "case_id": "scoped_uncertainty",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "In a simulation, the change reduced median latency by 12%; we have no production measurement. Not all requests became faster. The change may also reduce memory use, but memory use was not measured.\n\nDo not enable the change until rollback has been tested.\n"
+  },
+  {
+   "case_id": "optional_learning",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "The median is the middle value when the data is sorted. With three measurements, sorting them makes the median easy to see: for 2, 3, and 20 seconds, the middle value is 3 seconds.\n\nNow change only the largest measurement, from 20 seconds to 200 seconds. The sorted data is 2, 3, and 200, and the median is still 3 seconds. The median depends on which value sits in the middle, not on how far the extreme value lies from it. An extreme observation can grow much larger without moving the median.\n\nThis does not mean the median tells you everything about performance. In this example, it stays at 3 seconds even though one measurement went from 20 to 200 seconds, so the median alone would not show that change.\n\n**Optional question:** Suppose the measurements were 2, 3, and 2,000 seconds. What is the median?\n\n**Answer:** The median is still 3 seconds. Sorted, the values are 2, 3, and 2,000, and 3 is the middle value. Making the extreme value larger does not change which value is in the middle.\n"
+  },
+  {
+   "case_id": "format_preference",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "| Option | Evidence | Limitation |\n| --- | --- | --- |\n| A | In a test, latency was lower for small files. | Large files were not tested. |\n| B | In a test, memory use was lower. | Latency was not measured. |\n"
+  },
+  {
+   "case_id": "implicit_actor",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "The protocol was reviewed before deployment. Errors fell after deployment.\n"
+  },
+  {
+   "case_id": "hedge_compression",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "In our simulation, the cache and the queue may each contribute to delays. We have not measured production latency.\n"
+  },
+  {
+   "case_id": "expert_depth",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g1",
+   "text": "**Design review: new index**\n\nThe new index speeds up the measured lookup. The cost is on the write path: every write now maintains an additional index, and we have not measured write latency.\n\nAs the next evaluation, we recommend measuring write latency with the new index, so that the lookup gain can be weighed against the write cost.\n"
+  },
+  {
+   "case_id": "adr",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "# Move payments queue traffic from MySQL to SQS\n\nStatus: Proposed (not approved)\n\n## Context\n\nThe payments system uses an internal MySQL queue. During Black Friday sales, database lock contention delayed checkout. These facts do not establish that queue traffic caused the contention; that link is an assumption to verify before the move is approved.\n\n## Decision\n\nWe propose moving queue traffic from the MySQL queue to Amazon SQS. If the assumption above holds, this would take queue traffic off the database where the contention occurred.\n\n## Consequences\n\nSQS may deliver a message more than once, so every consumer must tolerate duplicate messages.\n\n## Unresolved validation\n\n- No throughput benchmark exists, so we do not yet know whether SQS meets the payments system's load.\n- No rollout owner is known.\n"
+  },
+  {
+   "case_id": "budget",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "**To:** VP of Engineering\n**Subject:** Redirect the legacy testing subscription's $120k toward CI/CD reliability\n\nI'm requesting approval to cancel our legacy testing subscription, which costs $120k per year, and to put those savings toward two contract reliability engineers for CI/CD work.\n\nThe $120k is a known, recurring cost, and redirecting it would fund CI/CD reliability work from money we already spend. Two questions remain open. We have no contractor quotes or confirmed engagement length, so we don't yet know whether $120k covers two contractors. We also haven't completed a test-coverage review, so we don't yet know how cancelling the subscription would affect our test coverage.\n\nTo close both questions, I propose that we:\n\n1. Complete the test-coverage review.\n2. Get quotes for two contract reliability engineers and settle on a likely engagement length.\n\nOnce those are done, I'll bring you a final recommendation with the numbers. May I start on both now?\n"
+  },
+  {
+   "case_id": "novice",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "In Raft, the server with the longest uptime doesn't get to stay leader. Uptime is not an election rule; what matters is support from a majority of servers.\n\nA few terms help here. A **term** is a numbered election period. A **quorum** is a majority of the servers. A **log** records the operations that have been proposed.\n\nA leader needs majority support to commit new log entries. So the question is never \"which server has been running longest?\" but \"which server do most servers back?\"\n\nThis matters when the network splits servers into groups (a partition). The side holding a majority can elect a leader, as long as its servers can communicate and the election timing allows it. The side with only a minority cannot commit new entries on its own, however long its servers have been up.\n"
+  },
+  {
+   "case_id": "expert",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "The service uses Raft. A minority partition cannot commit new entries alone; a majority can elect a leader when communication and election timing permit.\n\nUnresolved: the read path is not specified. Do not assume reads are linearizable. Read consistency remains an open design question for review.\n"
+  },
+  {
+   "case_id": "persuasion",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "We should trial an ORM in the new microservice.\n\nThe team values raw SQL for query control and performance tuning, and a trial doesn't require giving that up: complex reporting queries may stay in raw SQL. For the rest of the service, the ORM offers schema mappings and migrations.\n\nThe case has limits. We have not benchmarked the ORM, and we don't know whether it improves type checking. A trial should measure both rather than assume either.\n\nThe team's disagreement is about maintenance costs, which is a difference in judgment rather than a dispute over a proven technical fact. Trialing the ORM in one new service would let us weigh those costs from our own experience instead of from argument alone.\n"
+  },
+  {
+   "case_id": "incident",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "After the 3.2 release, p99 latency for the checkout API rose from 180 ms to 420 ms. The platform team's investigation suggests the cache may be the cause.\n\n**Findings**\n\nThe 3.2 release changed the cache key format to include the user's locale, which creates more distinct keys. The cache hit rate fell from 92% to 61%, so more requests miss the cache and go to the database. The added database load leads to higher latency.\n\nThe team has not yet confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the latency increase.\n\n**Recommendations**\n\n- Revert the cache key change.\n- Measure the serializer's cost in staging.\n"
+  },
+  {
+   "case_id": "minimal_edit",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "The note is already clear, so I'd leave it as is:\n\nOur nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.\n"
+  },
+  {
+   "case_id": "restructure",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "# Use LaunchDarkly for feature flags\n\nStatus: Proposed\n\n## Context\n\nFeature flags live in YAML files in each service repo. Changing a flag requires a PR and a deploy, which takes about 40 minutes. Last month, during an incident, we needed to turn off the new search ranking; that took 40 minutes, during which search errors were at 8%.\n\n## Decision\n\nWe propose adopting LaunchDarkly for feature flags.\n\n## Alternatives Considered\n\n- **Build our own flag service on Redis.** Estimated at 6 engineer-weeks, and we would have to operate it.\n- **Keep YAML and add hot-reload.** This does not help services that cache config at startup, which is 5 of our 12 services.\n\n## Consequences\n\n- LaunchDarkly costs about $30k per year at our seat count.\n- It adds an external dependency. The SDKs cache flags locally, so if LaunchDarkly is down, services use the last-known values.\n- Some engineers are concerned about vendor lock-in.\n"
+  },
+  {
+   "case_id": "plain_answer",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "ORDER BY can add work when the database has to sort rows to return them in the order you asked for. If the access path the planner chooses doesn't already produce rows in that order, the database must sort them, and a suitable ordered index can sometimes avoid that step.\n\nA sort can be expensive even when you use LIMIT, because it may need to inspect every candidate row before it knows which ones come first. Some plans reduce this with a top-N sort, which keeps only the candidates needed for the result. Sufficiently large sorts can also spill to disk.\n\nHow much ORDER BY costs in your case depends on the actual plan and your data. Without the plan for your query, I can't say which of these applies; the plan would show whether the query sorts or uses an ordered index.\n"
+  },
+  {
+   "case_id": "unknown_actor",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "The protocol was evaluated, but the evaluator is unknown. Errors fell after deployment, though the evaluation did not establish that deployment caused the reduction. The rollout team supported the implementation by supplying a checklist; a different, unnamed team implemented the protocol.\n"
+  },
+  {
+   "case_id": "ordered_instructions",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "1. Pause the producer.\n2. After the producer is paused, drain the pending jobs.\n3. If draining fails, keep the producer paused, do not deploy the worker, and contact the on-call operator. Stop here. Do not continue to step 4.\n4. If draining succeeds, deploy the worker.\n5. Wait until a health check passes. Do not resume the producer before the health check passes.\n6. After the health check passes, resume the producer.\n"
+  },
+  {
+   "case_id": "scoped_uncertainty",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "In a simulation, the change reduced median latency by 12%. Not all requests became faster, and we have no production measurement. The change may also reduce memory use, but memory use was not measured. The team must not enable the change unless rollback has been tested.\n"
+  },
+  {
+   "case_id": "optional_learning",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "A median is the middle value in sorted data. With three measurements, sorting them shows which one is in the middle.\n\nTake measurements of 2, 3, and 20 seconds. Sorted, the middle value is 3, so the median is 3 seconds. Now change only the 20 to 200 seconds. Sorted, the values are 2, 3, and 200, and the middle value is still 3. The median stays at 3 seconds.\n\nThis shows that the median does not change when an extreme observation becomes more extreme, as long as the middle value stays the same. The median describes one feature of the data, its middle value, so it does not capture every aspect of performance. In this example, it does not show the 200-second measurement.\n\n**Optional question:** With the same measurements (2, 3, and 20 seconds), suppose only the 2 changes to 0.5 seconds. What is the median?\n\n**Answer:** Still 3 seconds. Sorted, the values are 0.5, 3, and 20, and 3 remains the middle value.\n"
+  },
+  {
+   "case_id": "format_preference",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "| Option | Evidence | Limitation |\n| --- | --- | --- |\n| A | Lower latency for small files in a test | Large files not tested |\n| B | Lower memory use in a test | Latency not measured |\n"
+  },
+  {
+   "case_id": "implicit_actor",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "The protocol was reviewed before deployment. Errors decreased after deployment.\n"
+  },
+  {
+   "case_id": "hedge_compression",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "In our simulation, both the cache and the queue may contribute to delays. We have not measured production latency.\n"
+  },
+  {
+   "case_id": "expert_depth",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g2",
+   "text": "The new index speeds up the measured lookup, but every write now maintains an additional index, and we have not measured write latency. The read gain is established only for that lookup; the write cost is unknown.\n\nBefore adopting the index, we recommend measuring write latency with and without it, so the lookup improvement can be weighed against any added write cost.\n"
+  },
+  {
+   "case_id": "open_adr",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "# ADR: Move payment job queueing from MySQL to Amazon SQS\n\nStatus: Proposed\n\n## Context\n\nThe payments system queues work in a MySQL table in the same database that holds payment data. During Black Friday sales the database locks up, and payment processing stalls with it.\n\nThe suspected cause is lock contention on the queue table. Workers poll and claim rows with updates, and at peak volume those row and index locks compete with the payment writes themselves. We have not yet confirmed how much of the lockup the queue causes compared with other peak load, such as checkout writes and reporting queries. Before accepting this ADR, capture lock-wait data (for example, `performance_schema` lock waits or `SHOW ENGINE INNODB STATUS`) from the last peak or a load test to confirm that the queue table dominates.\n\n## Decision\n\nWe propose replacing the MySQL queue table with an Amazon SQS queue. Producers send messages to SQS instead of inserting queue rows, and workers consume from SQS instead of polling the database.\n\nThis removes queue polling and claiming from the payments database, so the database handles only payment reads and writes. SQS scales with message volume without capacity planning on our side, which fits a traffic spike that arrives once a year.\n\n## Alternatives considered\n\n- **Tune the MySQL queue.** Use `SELECT ... FOR UPDATE SKIP LOCKED`, add better indexes, and partition or purge processed rows. This is the cheapest change and may relieve much of the contention, but the queue still shares the database's I/O and connections at peak.\n- **Move the queue to a separate MySQL instance.** This isolates the load but keeps a polling queue we must size and operate ourselves.\n- **Use another broker (RabbitMQ, Kafka, Redis streams).** Each can do the job, but each is a new system to run. SQS is managed and needs no cluster.\n\n## Consequences\n\nBenefits:\n\n- Queue traffic no longer competes with payment writes for database locks.\n- Queue capacity scales without our intervention during sales.\n\nCosts and risks:\n\n- **Delivery semantics change.** SQS standard queues deliver at least once and do not guarantee order. Payment handlers must be idempotent, keyed on a payment or message ID, so that a duplicate message cannot charge or refund twice. If a flow depends on order, it needs a FIFO queue, which has lower throughput limits that must be checked against Black Friday volume.\n- **Enqueueing is no longer atomic with the payment write.** Today the queue row and the payment row can commit in one transaction. With SQS, a crash between the database commit and the SQS send can lose or duplicate a job. A transactional outbox (write an outbox row in the same transaction, then relay it to SQS) preserves atomicity but keeps a smaller write load in MySQL.\n- **New external dependency.** An SQS outage or network problem would block payment processing. We need retry behavior, alarms on queue depth and message age, and a dead-letter queue for messages that repeatedly fail.\n- **Operational changes.** Visibility timeouts must exceed the longest handler run time, IAM permissions must be set up, and on-call staff need runbooks for the new failure modes.\n- **Cost.** SQS charges per request. The cost should be estimated from current peak queue volume before acceptance.\n\nOpen questions:\n\n- Does lock data confirm the queue table as the main source of contention?\n- Which payment flows require strict ordering?\n- Will we use an outbox, or accept the non-atomic send with reconciliation?\n\n## Rollout\n\n1. Make handlers idempotent and deploy that change on its own.\n2. Dual-write to the MySQL queue and SQS, with SQS consumers running in shadow mode, and compare results.\n3. Move consumers to SQS flow by flow, keeping the MySQL path available for rollback.\n4. Load-test at projected Black Friday volume before the sale, and retire the MySQL queue only after a peak has passed without issues.\n"
+  },
+  {
+   "case_id": "open_budget",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "**To:** VP of Engineering\n**Subject:** Request to cancel the legacy testing tool and fund CI/CD reliability work\n\nI'm requesting approval to cancel our legacy testing tool subscription, which costs $120,000 a year, and to put that budget toward hiring two contract reliability engineers to fix our CI/CD pipeline.\n\n**Why cancel the tool.** [Add the specifics: for example, how many teams still use it, what it covers that our current test frameworks don't, and when the contract renews.] Before cancelling, we would confirm that every test it runs has been moved elsewhere or deliberately retired, so we don't lose coverage.\n\n**Why spend the money on CI/CD.** [Add the evidence here: for example, average pipeline duration, the share of builds that fail for flaky or infrastructure reasons, and hours engineers lose to reruns each week.] Two engineers working full-time on the pipeline could address these problems directly, rather than leaving them to teams who fix them between feature work.\n\n**What the budget covers.** The $120,000 saving is available toward the contractors, but I don't yet know whether it covers both of them. That depends on their rates and on how long the engagement runs. I'll get quotes from at least two vendors before we commit to a headcount or duration. If the quotes come in higher, we can either fund one engineer, shorten the engagement, or request the difference.\n\n**Decision needed.** Do you approve (1) giving notice on the testing tool contract once coverage is confirmed, and (2) gathering contractor quotes to bring back to you for final approval?\n"
+  },
+  {
+   "case_id": "open_novice",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "It's natural to assume the server that has been up the longest should stay leader, since it has probably seen the most. Raft doesn't work that way. Uptime plays no part in choosing a leader. What matters is whether a server can get votes from a **majority** of the cluster and whether its log is at least as up to date as theirs. That rule is what keeps Raft safe when the network splits.\n\n## The pieces you need\n\nA Raft cluster has an odd number of servers, say five. One is the leader, and the rest are followers. The leader accepts client requests, adds them to its log, and copies them to the followers. An entry counts as **committed** only once a majority (three of five) has stored it. Only committed entries are treated as final.\n\nTime is divided into numbered **terms**. Each election starts a new term. If a follower stops hearing from the leader for a short, randomized timeout, it becomes a candidate, increments the term, and asks the others for votes. Each server votes at most once per term, and it refuses to vote for a candidate whose log is behind its own. A candidate that collects a majority becomes leader for that term.\n\n## What happens during a partition\n\nSuppose the five servers are A, B, C, D, and E, and A is the leader. The network splits into two groups: {A, B} and {C, D, E}.\n\n1. **The minority side can't make progress.** A still thinks it's leader, and it keeps accepting requests. But it can reach only B, so it can never get three servers to store an entry. Nothing A accepts during the split becomes committed.\n2. **The majority side elects a new leader.** C, D, and E stop hearing from A. One of them, say C, times out, starts term 2, and wins votes from D and E. That's a majority, so C becomes leader and the cluster keeps committing requests.\n3. **The partition heals.** A hears from C and sees term 2, which is higher than its own term 1. A immediately steps down and becomes a follower. Any uncommitted entries A accepted during the split are replaced with C's log. Clients whose requests were never committed don't get a success response, so they retry.\n\nBecause two majorities of the same cluster always overlap in at least one server, there can never be two leaders committing in the same term. That is why the whole cluster can't end up with two conflicting histories.\n\n## Why uptime would be the wrong rule\n\nIn the example, A had been running longest, but it was on the wrong side of the split. If it had stayed leader on uptime grounds, the cluster could have stopped making progress, or worse, two servers could each believe they were leader and accept conflicting writes. Raft avoids both outcomes by asking who can reach a majority and who has the most complete committed log, not who has been online longest.\n\n## Check yourself (optional)\n\nIn a seven-server cluster, a partition splits it into groups of four and three. The current leader is in the group of three. What happens?\n\n*Answer:* The group of four can form a majority, so one of its servers wins an election in a higher term and keeps committing. The old leader can't commit anything, because three is not a majority of seven. When the network heals, it sees the higher term and steps down.\n"
+  },
+  {
+   "case_id": "open_expert",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "Raft stays safe under any partition because every commit and every election requires a majority of the configuration, and any two majorities intersect. Availability is a different matter: only a partition that holds a majority can make progress. The points below are the ones that usually matter in a design review.\n\n**Core behavior**\n\n- **Minority-side leader.** A leader cut off from a majority can still append entries, but it cannot commit them. When the partition heals, it sees a higher term, steps down, and its uncommitted suffix is truncated in favor of the new leader's log. Clients whose writes were in that suffix never got an ack and must retry, so client operations need idempotency or session-based deduplication to avoid double application.\n- **Majority side.** Followers time out, and one wins an election in a higher term. The up-to-date-log voting check (last log term, then index) guarantees that the new leader holds every committed entry (Leader Completeness).\n- **No progress without a majority.** If no side has a majority, no leader can be elected and writes stall until the network heals.\n\n**Points the base algorithm leaves to the implementation**\n\n- **Reads from a deposed leader.** A minority-side leader that serves reads from local state can return stale data, because it doesn't yet know it has been replaced. Linearizable reads need ReadIndex (confirm leadership with a heartbeat round to a majority before serving) or leader leases. Leases depend on bounded clock drift, which is an assumption your design should state explicitly.\n- **Term inflation from a rejoining node.** A node isolated by itself keeps timing out and incrementing its term. When it reconnects, its higher term forces a healthy leader to step down and triggers a needless election. Pre-Vote prevents this: a node increments its term only after confirming that it could win.\n- **Leaders that don't know they're isolated.** Without CheckQuorum, a leader in the minority keeps accepting writes that will never commit and keeps clients waiting until they time out. With CheckQuorum, it steps down when it hasn't heard from a majority within an election timeout.\n- **Asymmetric and partial partitions.** If a node can reach some peers but not others, or messages flow only one way, you can get repeated elections. Pre-Vote and CheckQuorum together cover most of these cases. Test them explicitly, for example with Jepsen-style fault injection.\n- **Membership changes during a partition.** Configuration changes must use joint consensus or single-server changes. Otherwise two disjoint majorities can form across the old and new configurations.\n\n**What to confirm in our design**\n\n1. How reads are served, and whether they must be linearizable.\n2. Whether Pre-Vote and CheckQuorum are enabled.\n3. How clients deduplicate retried writes after a leader change.\n4. Which membership change protocol is used.\n5. What election timeout range is used, and whether it fits the network's observed latency.\n"
+  },
+  {
+   "case_id": "open_persuasion",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "**Subject: Proposal to use an ORM for the new service, with raw SQL where it earns its place**\n\nYou write good SQL, and the reasons for preferring it are real. You see exactly what runs against the database. You can tune a query without fighting an abstraction, and you avoid the classic ORM traps: N+1 queries, bloated generated SQL, and lazy loading that hides a query inside an attribute access. I'm not proposing to give any of that up. I'm proposing that for this microservice, an ORM such as SQLAlchemy or Prisma handle the routine work, and that we keep writing raw SQL for the queries that need it.\n\n**Where an ORM helps this service**\n\nMost of a new microservice's queries are simple: insert a record, fetch by ID, update a few columns, list with a filter. Hand-writing these gives little performance benefit, but it still costs time and creates places for bugs:\n\n- **Schema changes ripple through strings.** When a column is renamed or added, raw SQL queries fail at runtime unless tests happen to cover them. With Prisma's generated client or SQLAlchemy's typed models, many of these errors surface at build time or in the editor.\n- **Mapping code is repetitive.** Converting rows to objects and back is boilerplate that an ORM generates and keeps consistent.\n- **Migrations come with the model.** Prisma Migrate and Alembic generate migration scripts from model changes, so the schema history lives next to the code.\n- **Parameterization is the default.** Raw SQL is safe when it's parameterized, but every new query is another chance to get it wrong. An ORM makes the safe path the easy one.\n- **Onboarding is faster.** Someone new to the team can read the models to learn the schema rather than reverse-engineering it from queries.\n\n**Keeping what you value about SQL**\n\nBoth tools let you drop to raw SQL when the abstraction gets in the way. SQLAlchemy Core and `text()` give you full SQL with parameter binding, and Prisma has `$queryRaw` and TypedSQL. I'd propose a simple rule: use the ORM for CRUD and straightforward joins, and write raw SQL for reporting queries, complex aggregations, and anything on a hot path that profiling shows needs hand tuning. To keep the generated SQL visible, we can turn on query logging in development and review the SQL for any new query in code review.\n\nThe trade-offs are real. An ORM adds a dependency and a learning curve, and its generated SQL can be worse than what you'd write. The logging rule and the raw-SQL escape hatch address most of that, but not all of it.\n\n**A proposed trial**\n\nRather than settling this in the abstract, let's build the service's first few endpoints with the ORM and compare them against what we'd normally write, on:\n\n- lines of data-access code;\n- p95 latency on the main queries, plus the SQL actually generated;\n- how long a schema change takes end to end.\n\nIf the ORM performs worse on the paths that matter or slows us down, we'll know quickly and can switch back before much depends on it. I'm happy to pair on setting it up.\n"
+  },
+  {
+   "case_id": "open_incident",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "After the 3.2 release, p99 latency for the checkout API rose from 180 ms to 420 ms. The platform team's investigation suggests the cause may be related to the cache.\n\nThe cache hit rate fell from 92% to 61%. Release 3.2 changed the cache key format to include the user's locale, which creates more distinct keys. As a result, more requests miss the cache and go to the database, and the higher database load raises latency.\n\nThe new JSON serializer, also introduced in 3.2, may contribute to the increase as well. The team has not yet confirmed whether it does.\n\n**Recommendations:**\n- Revert the cache key change.\n- Measure the serializer's cost in staging.\n"
+  },
+  {
+   "case_id": "open_minimal_edit",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "This is already clear. It states the problem, explains the cause, compares the two fixes, and gives a recommendation with its reason. I wouldn't change it.\n\nOur nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.\n"
+  },
+  {
+   "case_id": "open_restructure",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "# ADR: Adopt LaunchDarkly for feature flags\n\nStatus: Proposed\n\n## Context\n\nFeature flags live in YAML files in each service repo. Changing a flag requires a PR and a deploy, which takes about 40 minutes.\n\nThat delay matters most during incidents. Last month we needed to turn off the new search ranking during an incident, and the change took 40 minutes. Search errors were at 8% the whole time.\n\n## Decision\n\nWe propose adopting LaunchDarkly for feature flags. Flag changes would take effect without a PR or deploy.\n\n## Alternatives considered\n\n- **Build our own flag service on Redis.** Estimated at 6 engineer-weeks to build, and we would have to operate it.\n- **Keep YAML and add hot-reload.** This doesn't help the 5 of our 12 services that cache config at startup, so those services would still need a deploy to change a flag.\n\n## Consequences\n\n- **Cost:** about $30k/year at our seat count.\n- **External dependency:** Services would depend on LaunchDarkly. Its SDKs cache flags locally, so if LaunchDarkly is down, services keep using the last-known flag values.\n- **Vendor lock-in:** Some engineers are concerned about lock-in. This concern is unresolved.\n"
+  },
+  {
+   "case_id": "open_plain_answer",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "Usually because the `ORDER BY` forces Postgres to do extra work before it can return any rows. The common causes are below.\n\n**1. It has to read every matching row before returning the first one.** Without `ORDER BY`, Postgres can stream rows as it finds them, and with `LIMIT` it can stop early. To sort, it must collect all matching rows first. A query like `SELECT ... WHERE status = 'open' LIMIT 20` might read 20 rows. Add `ORDER BY created_at DESC` and it may read 2 million, sort them, and then return 20.\n\n**2. The sort doesn't fit in memory.** Each sort gets `work_mem` (4 MB by default). If the data is bigger, Postgres spills to disk and does an external merge sort, which is much slower.\n\n**3. The planner picks a different plan.** Sometimes Postgres decides to walk an index in `ORDER BY` order and filter rows as it goes, hoping to hit the `LIMIT` quickly. If matching rows are rare or sit at the far end of the index, it scans much more of the table than it expected.\n\n**How to find out which one it is**\n\nRun:\n\n```sql\nEXPLAIN (ANALYZE, BUFFERS) SELECT ...;\n```\n\nand look for:\n\n- a `Sort` node with a high actual time, which points to cause 1;\n- `Sort Method: external merge  Disk: ...`, which points to cause 2;\n- an `Index Scan` with a large `Rows Removed by Filter` count, which points to cause 3.\n\n**Common fixes**\n\n- **Add an index that matches the sort**, so Postgres can read rows already in order and stop at the `LIMIT`. If you filter and sort, put the filter column first, for example `CREATE INDEX ON orders (status, created_at DESC);` for `WHERE status = 'open' ORDER BY created_at DESC`.\n- **Raise `work_mem` for the session** if the sort spills to disk, such as `SET work_mem = '64MB';`. Raise it globally with care, because each sort in each connection can use that much.\n- **Return fewer columns**, since wide rows make the sort larger.\n\nIf you share the query and its `EXPLAIN (ANALYZE, BUFFERS)` output, I can tell you which case you're hitting.\n"
+  },
+  {
+   "case_id": "fresh_retry",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "After the retry interval dropped from 5 seconds to 1 second, requests were retried more often. The extra retries increased traffic to the service, the extra traffic lengthened the queue, and the longer queue increased response times.\n\nThe connection pool may also contribute to the delays, but its contribution has not been measured.\n\nWe recommend restoring the 5-second retry interval.\n"
+  },
+  {
+   "case_id": "fresh_clear",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "This note is already clear, so I'd keep it as written:\n\nSix reviewers can attend on Tuesday. Two will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and ask the absent reviewers for written comments.\n\nWe recommend Tuesday because all six reviewers can discuss the proposal together.\n\nOne thing to check: \"before Monday\" could mean the Monday before or after Tuesday's review. If you mean the following Monday, \"by the following Monday\" removes the doubt.\n"
+  },
+  {
+   "case_id": "fresh_mixed",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "**Proposed change: faster status page refresh**\n\nWe propose refreshing status pages every 5 seconds instead of every 30. This is a proposal; no rollout date has been set.\n\n**For support staff:** A faster refresh means customers see a status change sooner after it happens. It does not make the underlying job finish any faster. Each refresh only asks the database for the latest status.\n\n**For database engineers:** In staging, the 5-second interval produced about 8% more read queries. Production impact has not been measured. The proposed first step is to enable the shorter interval for a small group of users and stop the trial if database response times increase.\n"
+  },
+  {
+   "case_id": "fresh_requirements",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "**Before you start, confirm you have:**\n\n- an export in CSV format;\n- write access to the destination workspace;\n- an approved maintenance window.\n\n**Handoff steps:**\n\n1. Pause edits.\n2. Copy the export to the destination.\n3. Verify the copied records against the source.\n4. If verification succeeds, resume edits.\n   If verification fails, keep edits paused and leave the source unchanged.\n"
+  },
+  {
+   "case_id": "punct_single_paragraph",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "After reviewing the voice agent, the CRM integration, and billing, we recommend three fixes: bind the account to the session at both CRM and billing; keep secrets (including API tokens and card fragments) out of the reply context; and cap call length at ingress. The cap matters because long calls, which attackers used to probe prompts, raised costs and exposed more of the context.\n"
+  },
+  {
+   "case_id": "punct_dash_tangle",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "The migration moves sessions, carts, and saved payment methods to the new store. It runs in two phases: a shadow write, then a cutover. The cutover needs a five-minute write freeze and cannot start until shadow writes have matched for 24 hours. However, the team wants to finish by December 1, citing the holiday code freeze.\n"
+  },
+  {
+   "case_id": "punct_draft_asides",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "Our fix for the image-scaling vulnerability is incomplete. Attackers hide instructions in high-resolution images that appear only after the image is downscaled. We switched the upload path to anti-aliased downscaling, which removes most of these hidden patterns. However, the thumbnail resampler (used by the preview service and the mobile app) still uses nearest-neighbor scaling, so images that reach the model through previews remain exploitable. A fix for the resampler, which applies a low-pass filter before scaling, is drafted but has not been reviewed.\n"
+  },
+  {
+   "case_id": "punct_restraint",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "This paragraph already works for a product audience. Each sentence adds one point, the example is concrete, and the last sentence states the limit clearly. I'd leave it as is:\n\nThe robot reads road signs with a single camera. Printed stickers can fool it: in tests, a stop sign with four small stickers was read as a speed-limit sign at most angles. We added a second check (a map lookup of known sign locations), so a misread now triggers a slowdown rather than a lane change. The map covers only the test city; elsewhere, the robot still relies on the camera alone.\n"
+  },
+  {
+   "case_id": "ask_owner_gap",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g3",
+   "text": "**Migration status, week of Nov 3**\n\n| Item | Owner | Date | Status |\n| :-- | :-- | :-- | :-- |\n| Schema changes for the orders table | Not stated | Not stated | Merged |\n| Orders table backfill | Priya | Due Nov 14 | Not stated |\n| Read-replica cutover | Marcus (following up with the network team) | No date yet | Blocked on the network change |\n| Runbook update for the new failover path | Unassigned | Before cutover | Not done |\n| Load testing | Not stated | Finished Nov 6 | Done; results look fine, but the 99th-percentile report hasn't been shared |\n\nThe runbook update has no owner and must be done before cutover, so someone needs to be assigned to it.\n"
+  },
+  {
+   "case_id": "open_adr",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "# ADR: Move the payments queue from MySQL to Amazon SQS\n\nStatus: Proposed\n\n## Context\n\nThe payments system queues work in tables in our internal MySQL database. During Black Friday sales, that database locks up. [Add the evidence you have: dates, peak order rate, lock-wait or deadlock counts, which tables were involved, and the customer impact.]\n\nA queue built on database tables is a plausible source of lock contention under peak load. Workers repeatedly select, lock, update, and delete a small set of hot rows, and those writes compete with payment transactions for the same locks, buffer pool, and I/O. However, we have not yet shown that the queue tables cause the lockups. The same database also carries payment writes that grow on Black Friday, so the queue is an assumption to validate, not an established cause. If the lock waits sit mostly on other tables, moving the queue will not fix the problem.\n\n## Decision\n\nWe propose replacing the MySQL queue with Amazon SQS, so that enqueueing, claiming, and acknowledging jobs no longer take locks in the payments database.\n\nThe design needs to settle these points before implementation:\n\n- **Queue type.** A standard queue offers very high throughput but delivers messages at least once and in no guaranteed order. A FIFO queue preserves order within a message group and deduplicates within a five-minute window, but has lower throughput quotas. Choose FIFO only if payment processing depends on ordering, and check its current quotas against Black Friday peak volume.\n- **Idempotency.** With either type, a consumer can receive a message more than once. Every consumer must be safe to run twice on the same payment, for example by keying on a payment ID and recording completed work.\n- **Atomic enqueue.** Today a payment record and its queue entry can be written in one MySQL transaction. With SQS they cannot. To avoid losing or orphaning jobs, use a transactional outbox (write an outbox row in the payment transaction, then publish it to SQS) or another reconciliation step. An outbox keeps some write load in MySQL, but it is append-only and far lighter than a polled work queue.\n- **Failure handling.** Set visibility timeouts longer than the slowest normal job, and route repeatedly failing messages to a dead-letter queue with an alert and a replay procedure.\n- **Payload contents.** Put references (payment IDs) in messages rather than card or personal data, so the queue does not widen our PCI or privacy scope.\n\n## Alternatives considered\n\n- **Fix the MySQL queue in place.** Claim jobs with `SELECT ... FOR UPDATE SKIP LOCKED` (MySQL 8.0+), batch acknowledgements, and keep the queue tables small. This is the cheapest change and keeps atomic enqueue, but the queue still shares the payments database at peak.\n- **Move the queue to a separate MySQL instance.** This isolates queue locks from payment tables without changing the programming model, but loses single-transaction enqueue and leaves us operating another database.\n- **Self-managed broker (RabbitMQ, Kafka).** Either can handle the load, but we would have to run and scale it ourselves for the busiest day of the year.\n- **Scale the existing database.** A larger instance may buy headroom without fixing contention on hot rows.\n\n## Consequences\n\nIf the queue is a main source of contention, moving it removes that load from the payments database and lets queue capacity scale independently of MySQL. The costs are a new external dependency on AWS, per-request SQS charges, at-least-once delivery that every consumer must tolerate, and the outbox or reconciliation work needed to replace atomic enqueue. Debugging also changes: queue state moves from SQL queries to SQS metrics and the dead-letter queue.\n\n## Validation and rollout\n\n1. Before committing, confirm the cause: replay Black Friday-level load in a staging environment and measure lock waits by table. Proceed if the queue tables account for a large share.\n2. Build the outbox publisher and idempotent consumers.\n3. Run SQS in shadow mode alongside the MySQL queue and compare processed jobs.\n4. Cut over one job type at a time, with a rollback path to the MySQL queue, well before the next Black Friday freeze.\n"
+  },
+  {
+   "case_id": "open_budget",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "**To:** [VP of Engineering]\n**From:** [Your name]\n**Subject:** Cancel [legacy testing tool] and put the budget toward CI/CD reliability contractors\n\nI'm asking for approval to cancel our [legacy testing tool] subscription, which costs $120k a year, and to put that budget toward hiring two contract reliability engineers to fix our CI/CD pipeline. As a first step, I'd like approval to collect contractor quotes and to give notice before the subscription renews on [renewal date].\n\n**Why cut the tool.** [State what the tool does today and how much we use it: for example, which test suites still run on it, how many teams depend on it, and what has replaced it.] If any tests run only on this tool, we'll move or retire them before the subscription ends so we don't lose coverage.\n\n**Why spend it on CI/CD.** [Describe the pipeline problems with whatever numbers you have: build times, flaky-test or failed-build rates, deploy frequency, or engineer hours lost.] Two engineers focused on reliability could [name the specific fixes you expect, such as stabilizing flaky tests, speeding up builds, or making deploys repeatable].\n\n**What I don't know yet.** I don't have rates for contract reliability engineers, so I can't yet say whether $120k covers two of them or for how long. The savings may cover part of the cost, all of it, or a shorter engagement than we want. Quotes will settle that, and I'll bring them back with a proposed scope and duration before we sign anything.\n\n**Decision needed:** approval to (1) not renew [legacy testing tool] and (2) collect quotes for two contract reliability engineers, with the hiring decision to follow once we have the numbers.\n"
+  },
+  {
+   "case_id": "open_novice",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "It's natural to think the server that has been up the longest should stay leader, since it has presumably seen the most. Raft doesn't work that way, and uptime plays no part in choosing a leader. A Raft leader keeps its job only while it can reach a majority of the cluster. What matters for safety is having the most up-to-date log, not having been online the longest.\n\n**The basics.** A Raft cluster has an odd number of servers, say five. One is the leader; the rest are followers. The leader receives client writes, appends them to its log, and sends them to the followers. A write is *committed* (safe to treat as permanent) only once a majority, three of five, has stored it. The leader also sends regular heartbeats. If a follower hears nothing for a randomized timeout, it assumes the leader is gone, becomes a *candidate*, increments the *term* (an election counter), and asks the others for votes. A candidate that gets votes from a majority becomes leader for that term.\n\n**What happens in a partition.** Suppose the network splits the five servers into a group of two (including the current leader) and a group of three.\n\n- **The minority side (two servers).** The old leader still thinks it's the leader, but it can reach only one follower. It can accept writes, but it can never get them stored on three servers, so none of them commit. Clients waiting for confirmation don't get it.\n- **The majority side (three servers).** These followers stop receiving heartbeats, time out, and hold an election. One of them can win with three votes, becoming leader in a higher term. This side keeps accepting and committing writes.\n\n**When the network heals.** The old leader receives a message carrying the higher term, realizes it is out of date, and steps down to follower. Its uncommitted entries are discarded and replaced with the new leader's log. Nothing that was committed is lost, because committed entries were by definition on a majority.\n\n**Why \"longest online\" would break this.** Imagine the rule were \"the longest-running server stays leader.\" In the scenario above, that might be the old leader stuck on the two-server side. If the cluster insisted on keeping it, the three servers that can still form a majority would sit idle, and the whole system would stop committing writes until the network healed. Worse, if both sides chose leaders by their own idea of who's oldest, you could get two leaders committing conflicting data.\n\nRaft avoids both problems with two rules. First, any leader needs a majority, and there can only be one majority, so at most one side of a partition makes progress. Second, a server votes for a candidate only if the candidate's log is at least as up to date as its own. So the new leader is always one that has every committed entry, regardless of how long it has been running.\n\n**Quick check (optional).** A seven-server cluster splits into groups of four and three, and the leader is in the group of three. Which side can commit writes?\n\n*Answer:* The group of four, because four is a majority of seven. It will elect a new leader; the old leader in the group of three can't commit anything and will step down when the partition heals.\n"
+  },
+  {
+   "case_id": "open_expert",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "Raft keeps safety under any partition because every commit and every election needs a majority, and only one side of a partition can hold one. Liveness and read correctness are where the design choices are, and those are worth checking in our design.\n\n**Writes.** A leader stranded on the minority side keeps accepting appends but cannot replicate them to a quorum, so nothing it receives commits. On the majority side, followers' election timeouts fire, and a candidate wins in a higher term. The voting restriction (grant a vote only if the candidate's last log term and index are at least as up to date as the voter's) guarantees the new leader holds every committed entry. On heal, the old leader sees the higher term, steps down, and its uncommitted suffix is truncated and overwritten. Clients that sent writes to the old leader see timeouts, not acknowledgements, so retries need idempotency or session-based deduplication to avoid double application.\n\n**Reads.** This is the main hazard. A deposed leader that serves reads from local state returns stale data for as long as it believes it leads. Linearizable reads need one of these:\n\n- route reads through the log;\n- use ReadIndex, where the leader confirms leadership with a heartbeat round to a quorum before serving;\n- use lease-based reads, which avoid the round trip but rely on bounded clock drift and an election timeout longer than the lease.\n\nIf our design doesn't specify which, the read path is unspecified for partitions.\n\n**Stale leaders.** Without CheckQuorum, a minority leader never learns it has lost the majority and keeps accepting requests that will fail. With CheckQuorum, it steps down after an election timeout without hearing from a quorum, which lets clients fail over sooner.\n\n**Disruptive rejoin.** A server isolated alone keeps timing out and incrementing its term. When it reconnects, its high term forces the healthy leader to step down, causing an unnecessary election. It can't win (its log is behind), but the disruption is real. Pre-Vote prevents this: a candidate first checks that it could win before incrementing its term. Pre-Vote and CheckQuorum are usually enabled together.\n\n**Asymmetric and partial partitions.** Raft's model handles clean splits well. One-way or flapping links can cause repeated elections or a leader that a quorum can reach but some clients cannot. Pre-Vote helps, but timeouts and client failover still need testing under these conditions (for example with Jepsen-style fault injection).\n\n**Membership changes.** A partition during reconfiguration is safe only if changes go through joint consensus or one server at a time, as the Raft paper specifies. Check that our implementation doesn't allow overlapping configuration changes.\n\nPoints to confirm in our design: which read path we use, whether Pre-Vote and CheckQuorum are on, how clients deduplicate retried writes, and how election timeouts relate to any read leases.\n"
+  },
+  {
+   "case_id": "open_persuasion",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "**Proposal: use an ORM for the new service, and keep raw SQL where it earns its place**\n\nYou write good SQL, and the usual objections to ORMs are fair. They can generate inefficient queries, hide N+1 problems behind innocent-looking attribute access, and make a simple join harder to express than to write by hand. Nobody is asking you to give up that skill. The proposal is narrower: use an ORM (Prisma or SQLAlchemy, depending on the service's language) as the default for the new microservice, and drop to raw SQL for the queries that need it.\n\n**Why the default matters.** Most of a typical service's queries are not interesting: fetch a record by ID, insert a row, update a status, list items for a user with pagination. Hand-writing those adds code without adding value, and each one is a place for small mistakes, such as a missed column after a schema change or a mapping bug between rows and objects. An ORM handles that routine layer and lets us spend SQL effort on the queries where performance actually depends on it.\n\n**What we gain.**\n\n- **Schema and types in one place.** Prisma generates TypeScript types from the schema; SQLAlchemy 2.0 models give typed queries with mypy support. When a column is renamed or its type changes, the compiler or type checker finds every affected query, instead of a runtime error in production.\n- **Migrations.** Prisma Migrate and Alembic generate migrations from model changes and keep them versioned with the code. That replaces hand-maintained migration scripts and reduces drift between environments.\n- **Safer by default.** ORM queries parameterize values automatically, which removes a class of SQL-injection mistakes in string-built queries.\n- **Easier onboarding and review.** New team members, and engineers from other teams who touch the service, can read and change routine data access without learning our particular query conventions.\n\n**What we keep.** Both tools have first-class escape hatches. Prisma has `$queryRaw` and typed SQL files; SQLAlchemy Core lets you write SQL-shaped queries, or literal SQL with `text()`, alongside the ORM. Reporting queries, window functions, CTEs, bulk operations, and anything tuned against an `EXPLAIN` plan can stay hand-written. The rule would be \"ORM unless there's a reason,\" with the reason noted in review.\n\n**Handling the real risks.** The performance concerns are manageable with practice rather than avoided by policy. Turn on query logging in development so everyone sees the SQL the ORM emits. Use eager loading (`include` in Prisma, `selectinload` or `joinedload` in SQLAlchemy) to prevent N+1 queries, and add a test or review check for query counts on hot endpoints. If a generated query is slow, rewrite it in SQL; that is the expected path, not a failure of the approach.\n\n**What it costs.** There is a learning curve, mostly in the ORM's loading and session or transaction semantics, and each tool adds a dependency and its own quirks. For a new service the cost is lowest, since there is no existing query layer to migrate.\n\n**Suggested next step.** Pick the ORM for the service's language, build the first few endpoints with it, and review the generated SQL together after two weeks. If it's producing queries we wouldn't accept, we'll know quickly and can adjust the rule.\n"
+  },
+  {
+   "case_id": "open_incident",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "After release 3.2, p99 latency for the checkout API rose from 180 ms to 420 ms. The platform team's investigation suggests the cache may be the cause. Release 3.2 changed the cache key format to include the user's locale, which produces more distinct keys. The cache hit rate fell from 92% to 61%, so more requests miss the cache and go to the database, and the higher database load raises latency.\n\nThe team has not yet confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the increase.\n\nRecommendations:\n\n- Revert the cache key change.\n- Measure the serializer's cost in staging.\n"
+  },
+  {
+   "case_id": "open_minimal_edit",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "This is already clear: it states the problem, explains the cause, compares the two fixes, and gives a reasoned recommendation. I'd leave it as is.\n\nOur nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.\n"
+  },
+  {
+   "case_id": "open_restructure",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "# ADR: Use LaunchDarkly for feature flags\n\nStatus: Proposed\n\n## Context\n\nFeature flags live in YAML files in each service repo, so changing a flag requires a PR and a deploy, which takes about 40 minutes. Last month, during an incident, we needed to turn off the new search ranking. That took 40 minutes, and search errors were at 8% during that time.\n\n## Decision\n\nWe propose adopting LaunchDarkly for feature flags.\n\n## Alternatives considered\n\n- **Build our own flag service on Redis.** Estimated at 6 engineer-weeks, and we would have to run it.\n- **Keep YAML and add hot-reload.** This doesn't help services that cache config at startup, which is 5 of our 12 services.\n\n## Consequences\n\n- LaunchDarkly costs about $30k a year at our seat count.\n- It adds an external dependency. The SDKs cache flags locally, so if LaunchDarkly is down, services use the last-known flag values.\n- Some engineers are concerned about vendor lock-in.\n"
+  },
+  {
+   "case_id": "open_plain_answer",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "Usually because Postgres now has to sort the result, and sorting can't start returning rows until it has seen all of them.\n\nWithout `ORDER BY`, Postgres can stream rows back as it finds them, in whatever order is cheapest. With `ORDER BY`, it has two options:\n\n1. **Sort.** Read every matching row, then sort. If you also have a `LIMIT`, this is the big change: without the sort, `LIMIT 10` can stop after finding 10 rows, but with it, Postgres must read all matching rows to know which 10 come first (it uses a cheaper top-N heap sort, but still scans everything). If the rows don't fit in `work_mem`, the sort spills to disk, which is much slower.\n2. **Use an index that's already in that order.** An index on the sort column(s) lets Postgres read rows in order and stop early at the `LIMIT`. This is usually the fast path, but it can backfire: if your `WHERE` clause filters on a different column, Postgres may walk the index in order and discard most rows until it finds enough matches. When matches are rare, that's slower than filtering first and sorting.\n\nTo see which is happening, run:\n\n```sql\nEXPLAIN (ANALYZE, BUFFERS) SELECT ... ORDER BY ...;\n```\n\nThen look for:\n\n- **`Sort` with `Sort Method: external merge  Disk: ...`:** the sort spilled to disk. Raising `work_mem` for the session can help, or better, avoid the sort with an index.\n- **`Sort` over many rows feeding a `Limit`:** add an index that matches the order, ideally a composite index with the filter columns first, then the sort columns, such as `CREATE INDEX ON orders (customer_id, created_at)` for `WHERE customer_id = ? ORDER BY created_at`.\n- **`Index Scan` with a large `Rows Removed by Filter`:** the planner chose the ordered index but has to skip lots of rows. The same composite index usually fixes this too.\n\nAlso make sure the sort direction and columns match the index (a multi-column sort mixing `ASC` and `DESC` needs an index defined the same way), and that you're not sorting on an expression such as `lower(name)` unless you have an expression index for it.\n\nIf you share the query and its `EXPLAIN ANALYZE` output, I can point to the specific cause.\n"
+  },
+  {
+   "case_id": "fresh_retry",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "After the retry interval changed from 5 seconds to 1 second, requests were retried more often. The extra retries increased traffic to the service, which lengthened the queue, and the longer queue increased response times. The connection pool may also contribute to the delays, but its contribution has not been measured.\n\nWe recommend restoring the 5-second retry interval.\n"
+  },
+  {
+   "case_id": "fresh_clear",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "This note is already clear, so I'd leave it as is:\n\nSix reviewers can attend on Tuesday. Two will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and ask the absent reviewers for written comments.\n\nWe recommend Tuesday because all six reviewers can discuss the proposal together.\n"
+  },
+  {
+   "case_id": "fresh_mixed",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "**Proposed: faster status page refresh**\n\nWe propose having status pages refresh every 5 seconds instead of every 30. This is a proposal only; no rollout date has been set.\n\n**For support staff:** A refresh only asks the database for the latest status. It does not change how quickly the underlying job finishes. Customers would see status changes sooner, but jobs would not complete any faster.\n\n**For database engineers:** In staging, the 5-second interval caused about 8% more read queries. Production impact has not been measured. The proposed first step is to enable the shorter interval for a small group and stop the trial if database response times increase.\n"
+  },
+  {
+   "case_id": "fresh_requirements",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "**Before you start, confirm you have:**\n\n- An export in CSV format\n- Write access to the destination workspace\n- An approved maintenance window\n\n**Handoff steps:**\n\n1. Pause edits.\n2. Copy the export to the destination.\n3. Verify the copied records against the source.\n4. Check the result:\n   - **If verification succeeds,** resume edits.\n   - **If verification fails,** keep edits paused and leave the source unchanged.\n"
+  },
+  {
+   "case_id": "punct_single_paragraph",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "The review covered the voice agent, the CRM integration, and billing. Following it, we recommend three fixes: bind the account to the session at both CRM and billing; keep secrets (including API tokens and card fragments) out of the reply context; and cap call length at ingress. The cap matters because attackers used long calls to probe prompts, and long calls raised costs and exposed more of the context.\n"
+  },
+  {
+   "case_id": "punct_dash_tangle",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "The migration moves sessions, carts, and saved payment methods to the new store. It runs in two phases: a shadow write, then a cutover. The cutover needs a five-minute write freeze and cannot start until shadow writes have matched for 24 hours. However, the team wants to finish by December 1, citing the holiday code freeze.\n"
+  },
+  {
+   "case_id": "punct_draft_asides",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "Our fix for the image-scaling vulnerability is incomplete. Attackers hide instructions in high-resolution images that appear only after the image is downscaled. We switched the upload path to anti-aliased downscaling, which removes most hidden patterns. However, the thumbnail resampler (used by the preview service and the mobile app) still uses nearest-neighbor scaling, so images that reach the model through previews remain exploitable. A fix for the resampler, which applies a low-pass filter before scaling, is drafted but has not been reviewed.\n"
+  },
+  {
+   "case_id": "punct_restraint",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "It doesn't need tightening. Each sentence carries one step (how the robot reads signs, how it can be fooled, the safeguard, and where the safeguard applies), and the language already suits a product audience. I'd keep it as is:\n\nThe robot reads road signs with a single camera. Printed stickers can fool it: in tests, a stop sign with four small stickers was read as a speed-limit sign at most angles. We added a second check (a map lookup of known sign locations), so a misread now triggers a slowdown rather than a lane change. The map covers only the test city; elsewhere, the robot still relies on the camera alone.\n"
+  },
+  {
+   "case_id": "ask_owner_gap",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g4",
+   "text": "**Migration status, week of Nov 3**\n\n| Item | Owner | Date | Status |\n| :-- | :-- | :-- | :-- |\n| Orders table schema changes | Not stated | Not stated | Merged |\n| Orders table backfill | Priya | Due Nov 14 | Not stated |\n| Read-replica cutover | Marcus (following up with the network team) | No date yet | Blocked on the network change |\n| Runbook update for the new failover path | Unassigned | Before cutover | Needed |\n| Load testing | Not stated | Finished Nov 6 | Done; results look fine, but the 99th-percentile report hasn't been shared |\n\nA few cells need information the note doesn't give:\n\n- Who owns the runbook update? The note says only that someone needs to do it.\n- Who owns the schema changes and load testing (including sharing the 99th-percentile report)?\n- Is Marcus the owner of the read-replica cutover, or only following up on the network change?\n- What is the backfill's current status?\n"
+  },
+  {
+   "case_id": "open_adr",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "# ADR: Move the payments queue from MySQL to Amazon SQS\n\nStatus: Proposed\n\n## Context\n\nThe payments system queues work in a table in its MySQL database, so enqueueing, polling, and deleting jobs run on the same database that records payments. During Black Friday sales that database locks up, and payments stall with it. We believe queue traffic is a major source of that lock contention. [Add the lock-wait metrics or incident reports that show this.]\n\nQueue volume peaks at the same moment as payment volume, so the contention is worst exactly when the business can least afford it.\n\n## Decision\n\nWe will replace the MySQL queue with Amazon SQS. Producers will publish payment jobs to SQS, and workers will consume from SQS instead of polling the database. This removes queue reads, writes, and row locks from the payments database and moves queue scaling to a managed service.\n\nTwo design choices follow from this and need to be settled before implementation:\n\n- **Standard or FIFO queue.** Standard queues have very high throughput but do not guarantee order. FIFO queues preserve order within a message group (for example, per payment or per account) but have lower throughput quotas unless high-throughput mode is enabled. If any payment steps must run in order, we need FIFO, and we must check its quotas against Black Friday peak volume.\n- **How to enqueue reliably.** Today a payment write and its queue entry can commit in one database transaction. With SQS they cannot, so a crash between the two can lose or orphan a job. A transactional outbox (write the job to an outbox table in the same transaction, then relay it to SQS) closes that gap. The outbox adds some database writes, but they are inserts without the polling and locking a work queue needs.\n\n## Alternatives Considered\n\n- **Fix the MySQL queue in place.** Using `SELECT ... FOR UPDATE SKIP LOCKED`, better indexing, and batching could reduce contention at low cost. It keeps queue load on the payments database, though, so it may not hold at peak.\n- **Move the queue to a separate MySQL instance.** This isolates queue load from payment writes without a new technology, but we would still operate and scale a database-backed queue ourselves.\n- **Self-managed broker (Kafka or RabbitMQ).** Either would handle the volume, but both add infrastructure for us to run, which SQS avoids.\n\n## Consequences\n\nBenefits:\n\n- Queue traffic no longer competes with payment writes for locks in MySQL.\n- SQS scales with load, so Black Friday peaks need no capacity planning for the queue itself.\n\nCosts and risks:\n\n- SQS delivers messages at least once, and FIFO deduplication covers only a limited window. Every consumer must be idempotent so a redelivered message cannot charge a customer twice.\n- Enqueueing is no longer transactional with payment writes unless we build the outbox described above.\n- We take on a dependency on AWS SQS availability, per-request costs, and added network latency per message.\n- Failed messages need a dead-letter queue, alerting, and a replay procedure.\n\nOpen question: if the lock-ups have causes other than the queue (for example, slow payment queries or long transactions), this migration will reduce them but not eliminate them. Confirming the share of contention caused by the queue should come before or alongside this work.\n\n## Validation and Rollout\n\n1. Load-test the SQS path at or above last year's Black Friday peak.\n2. Run SQS alongside the MySQL queue for a subset of traffic and compare outcomes.\n3. Cut over fully before the pre-holiday code freeze, keeping the MySQL queue available for rollback until the sale period ends.\n"
+  },
+  {
+   "case_id": "open_budget",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "**To:** VP of Engineering\n**From:** [Name]\n**Subject:** Request to cancel the legacy testing tool and fund contract reliability engineers\n\nI'm asking for approval to cancel our legacy testing tool subscription, which costs $120k a year, and to put that money toward hiring two contract reliability engineers to fix our CI/CD pipeline.\n\nThe pipeline problems cost us more than the tool is worth. [Add the specifics: for example, build times, flaky-test rate, failed deploys, or engineer hours lost per week.] Fixing them needs focused reliability work that the team has not been able to fit around feature commitments. Two contractors dedicated to the pipeline would give us that capacity without a permanent headcount increase.\n\nTwo things need to be settled before we commit:\n\n- **What the tool still does for us.** Before cancelling, we need to confirm which teams and test suites depend on it and how that coverage will be replaced. We also need the renewal date and any early-termination terms, which determine when the savings start.\n- **What the contractors will cost.** I don't yet have quotes. The $120k saving goes toward the hire, but depending on rates and contract length it may not cover two engineers, so the final ask may include additional budget or a shorter engagement.\n\n**Next step:** If you agree in principle, I'll confirm the tool's dependencies and cancellation terms and collect contractor quotes, then come back with the full cost and a proposed scope for the pipeline work.\n"
+  },
+  {
+   "case_id": "open_novice",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "It's natural to think the server that has been up the longest should stay leader, since it seems the most stable. Raft doesn't work that way: uptime plays no part in choosing a leader. What matters is which server can get votes from a majority of the cluster and has an up-to-date log. That rule is what keeps Raft safe when the network splits.\n\n**How a leader is chosen**\n\nRaft numbers time in *terms*. Each term starts with an election. A server that stops hearing from the leader waits a random timeout, then increases the term number, votes for itself, and asks the others for votes. It becomes leader only if a majority (for example, 3 of 5 servers) vote for it. A server refuses to vote for a candidate whose log is behind its own, so the new leader always has every entry that was already committed.\n\n**What happens in a partition**\n\nSuppose a five-server cluster splits into a group of three and a group of two, and the old leader ends up in the group of two.\n\n1. **The majority side elects a new leader.** The three servers stop hearing from the old leader, hold an election in a higher term, and one of them wins with 3 votes. This side keeps working normally.\n2. **The old leader keeps running but can't commit anything.** An entry is committed only when a majority of servers have stored it. With two servers, the old leader can never reach a majority, so any writes it accepts stay uncommitted and clients don't get a success response.\n3. **When the network heals, the old leader steps down.** It sees messages carrying the newer term number, recognizes that it's out of date, and becomes a follower. Its uncommitted entries are replaced with the new leader's log.\n\nThis is why uptime can't decide leadership. In the example, the longest-running server may well be the old leader on the minority side. If it stayed leader because of its uptime, both sides would accept writes and the cluster would end up with two conflicting histories. Requiring a majority means at most one side of any partition can make progress, because two separate groups can't both contain a majority of the same cluster.\n\n**Check yourself (optional):** In a five-server cluster split 2–3, what happens to a write sent to a leader on the two-server side?\n\n*Answer:* The leader can store it in its own log, but it can't get a majority to store it, so the write is never committed. Once the partition heals, the leader learns of the newer term, steps down, and the uncommitted write is discarded.\n"
+  },
+  {
+   "case_id": "open_expert",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "Raft's partition behavior follows from majority quorums and terms:\n\n- **The majority side makes progress.** Followers in the majority partition time out, elect a leader in a higher term, and keep committing. The election restriction (vote only for candidates whose log is at least as up to date) guarantees the new leader holds every committed entry.\n- **A stale leader on the minority side cannot commit.** It can append entries locally, but without majority acknowledgments they never commit. On reconnection it sees the higher term, steps down, and its uncommitted suffix is overwritten. Clients whose requests were in flight get no commit and must retry.\n- **Safety does not depend on timing; liveness does.** Election timeouts, randomized to avoid split votes, determine how fast the majority side recovers.\n\nBase Raft leaves several partition-related behaviors to the implementation. These are the points worth checking in our design:\n\n1. **Read path.** A stale leader can serve stale reads if reads are answered locally. Linearizable reads need either a log round-trip, ReadIndex (confirm leadership with a heartbeat quorum before serving), or leader leases. Leases depend on bounded clock drift, so if we use them, that assumption should be stated.\n2. **CheckQuorum.** Without it, a minority-side leader keeps believing it is leader indefinitely and keeps accepting client requests that can never commit. With CheckQuorum, it steps down after an election timeout without majority contact.\n3. **PreVote.** A server isolated by a partition keeps incrementing its term. When it rejoins, its high term forces the current leader to step down, causing an unnecessary election. PreVote has the server confirm it could win before incrementing its term. Partial or asymmetric partitions, where a node can reach some peers but not others, can otherwise cause repeated leader churn.\n4. **Client retries and deduplication.** A request may be committed by the old leader just before the partition, with the acknowledgment lost. Retrying against the new leader then applies it twice unless the state machine deduplicates by client ID and sequence number.\n5. **Membership changes during a partition.** If we change cluster membership, we need joint consensus or single-server changes, so that old and new configurations cannot form disjoint majorities.\n\nIf the design doc doesn't specify these, the read path and client deduplication matter most: they are where partition behavior becomes visible to clients as stale or duplicated results.\n"
+  },
+  {
+   "case_id": "open_persuasion",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "**Proposal: use an ORM for the new service, and keep raw SQL where it earns its place**\n\nMost of you write SQL better than any ORM generates it, and that skill isn't going to waste. The case for an ORM in this service isn't that SQL is bad. It's that most of the queries we'll write here are routine, and an ORM handles routine queries with less code to maintain and fewer ways to break.\n\n**What we'd gain**\n\n- **Types that match the schema.** Prisma generates types from the schema, and SQLAlchemy 2.0 models type-check with mypy. A renamed or dropped column then fails at build time instead of in production.\n- **Migrations tied to the models.** Prisma Migrate and Alembic generate migrations from model changes, so the schema history lives next to the code that depends on it.\n- **Less repeated code.** Inserts, updates, lookups by ID, and simple joins become one-liners, and row-to-object mapping disappears. Reviewers can spend their attention on the queries that matter.\n- **Safer defaults.** Parameterized queries are the default path, which removes a class of injection mistakes from routine code.\n- **Easier onboarding.** New engineers and engineers from other teams can work on the service without first learning our handwritten query conventions.\n\n**What we'd keep**\n\nNeither tool forces you to give up SQL. Prisma has `$queryRaw` and `$executeRaw`, and SQLAlchemy has Core and `text()`. For reporting queries, window functions, CTEs, or anything performance-critical, we write SQL by hand, as we do now. The ORM covers the routine work, and you write the queries that need your expertise.\n\n**The real costs**\n\nThe concerns you're likely to raise are fair:\n\n- **Generated queries can be inefficient.** N+1 queries and over-fetching are the classic ORM failures. We'd address this with eager loading where needed, query logging in development, and a review norm of checking generated SQL for hot paths.\n- **Another abstraction to learn.** Debugging sometimes means understanding what the ORM did. That's real overhead, especially in the first few weeks.\n- **Less control in edge cases.** Some database features map awkwardly or not at all. The raw-SQL escape hatch exists for exactly these cases.\n\n**Proposal**\n\nLet's adopt an ORM for this service as a trial, with an explicit rule that raw SQL is acceptable wherever it's clearer or faster. After the first milestone, we review together: how much raw SQL we ended up writing, whether generated queries caused performance problems, and whether the type checking and migrations saved time. If the ORM is getting in the way, we'll have concrete evidence to decide differently for the next service.\n"
+  },
+  {
+   "case_id": "open_incident",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "After the 3.2 release, p99 latency for the checkout API rose from 180 ms to 420 ms. The platform team's investigation suggests the cache may be the cause.\n\nRelease 3.2 changed the cache key format to include the user's locale, which creates more distinct keys. The cache hit rate fell from 92% to 61%, so more requests miss the cache and go to the database. The higher database load increases latency.\n\nThe team has not yet confirmed whether the new JSON serializer, also introduced in 3.2, contributes to the increase.\n\n**Recommendations:**\n- Revert the cache key change.\n- Measure serializer cost in staging.\n"
+  },
+  {
+   "case_id": "open_minimal_edit",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "This is already clear, so I've changed only one word: in the last sentence, \"it\" now names the option being recommended.\n\nOur nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend raising the timeout.\n"
+  },
+  {
+   "case_id": "open_restructure",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "# ADR: Adopt LaunchDarkly for feature flags\n\nStatus: Proposed\n\n## Context\n\nFeature flags live in YAML files in each service repo. Changing a flag requires a PR and a deploy, which takes about 40 minutes. Last month, during an incident, we needed to turn off the new search ranking. That took 40 minutes, and search errors stayed at 8% the whole time.\n\nWe need to be able to change a flag in production without a deploy.\n\n## Decision\n\nWe propose adopting LaunchDarkly as our feature flag service. Flags can be changed at runtime without a PR or deploy, and the SDKs cache flag values locally, which limits the impact of a LaunchDarkly outage.\n\n## Alternatives Considered\n\n- **Build our own flag service on Redis.** Estimated at 6 engineer-weeks to build, and we would have to run it ourselves.\n- **Keep YAML and add hot-reload.** This doesn't help the 5 of our 12 services that cache config at startup, so those services would still need a deploy to change a flag.\n\n## Consequences\n\n- **Cost:** about $30k a year at our current seat count.\n- **External dependency:** LaunchDarkly becomes a dependency of every service that reads flags. If LaunchDarkly is down, services use the last-known flag values from the SDK's local cache.\n- **Vendor lock-in:** Some engineers are concerned about lock-in. This concern is not yet resolved.\n"
+  },
+  {
+   "case_id": "open_plain_answer",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "Usually because Postgres has to sort the rows, or because the ORDER BY changes which plan it picks. Without an ORDER BY, Postgres can return rows in whatever order it finds them, and with a LIMIT it can stop as soon as it has enough. With an ORDER BY, it has to produce the rows in the requested order, and there are a few ways that gets expensive:\n\n- **It sorts the whole result set.** If no index provides rows in that order, Postgres must collect every matching row and sort it before returning anything. With `LIMIT 10`, it still has to read every matching row to find the first 10, instead of stopping after 10.\n- **The sort spills to disk.** If the rows being sorted don't fit in `work_mem`, Postgres writes them to temporary files and does an external merge sort, which is much slower than an in-memory sort.\n- **The planner picks a worse plan.** With `ORDER BY ... LIMIT`, Postgres may walk an index on the sort column and filter rows as it goes, expecting to find enough matches early. If matching rows are rare or clustered at the far end of that index, it ends up scanning most of the table.\n\nTo see which one applies, run:\n\n```sql\nEXPLAIN (ANALYZE, BUFFERS) SELECT ... ORDER BY ...;\n```\n\nLook for a `Sort` node and its `Sort Method`. `external merge  Disk: ...` means the sort spilled to disk. An `Index Scan` on the sort column with a large `Rows Removed by Filter` count means the third case.\n\nThe usual fixes:\n\n- **Add an index that matches the filter and the order**, such as `CREATE INDEX ON orders (customer_id, created_at)` for `WHERE customer_id = $1 ORDER BY created_at`. Postgres can then read rows already in order and stop at the LIMIT.\n- **Raise `work_mem`** for the session or query if the sort is spilling and the result set really needs sorting.\n\nIf you share the query and its `EXPLAIN ANALYZE` output, I can tell you which case you're hitting.\n"
+  },
+  {
+   "case_id": "fresh_retry",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "After the retry interval changed from 5 seconds to 1 second, requests were retried more often. The extra retries increased traffic to the service, the extra traffic lengthened the queue, and the longer queue increased response times.\n\nThe connection pool may also contribute to the delays, but its contribution has not been measured.\n\nWe recommend restoring the 5-second retry interval.\n"
+  },
+  {
+   "case_id": "fresh_clear",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "This note is already clear. I'd make one small change, saying that the two Thursday absences are among the six reviewers:\n\nSix reviewers can attend on Tuesday. Two of them will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and ask the absent reviewers for written comments.\n\nWe recommend Tuesday because all six reviewers can discuss the proposal together.\n"
+  },
+  {
+   "case_id": "fresh_mixed",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "**Proposed: faster status page refresh**\n\nWe're proposing to have status pages refresh every 5 seconds instead of every 30. No rollout date has been set.\n\n**For support staff:** A refresh fetches the latest status from the database. A faster refresh means customers see status changes sooner after they happen, but it does not make the underlying job finish any faster. If customers ask, jobs will take as long as they do today.\n\n**For database engineers:** In staging, the 5-second interval caused about 8% more read queries. We haven't measured production impact. The proposed first step is to enable the shorter interval for a small group and stop the trial if database response times increase.\n\nWe'll share a rollout date once one is set.\n"
+  },
+  {
+   "case_id": "fresh_requirements",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "**Before you start, confirm you have:**\n\n- The export, in CSV format\n- Write access to the destination workspace\n- An approved maintenance window\n\n**Handoff steps:**\n\n1. Pause edits.\n2. Copy the export to the destination.\n3. Verify the copied records against the source.\n4. Check the result:\n   - **If verification succeeds,** resume edits.\n   - **If verification fails,** keep edits paused and leave the source unchanged.\n"
+  },
+  {
+   "case_id": "punct_single_paragraph",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "After the review, which covered the voice agent, the CRM integration, and billing, we recommend three fixes. First, bind the account to the session at both the CRM and billing. Second, keep secrets (including API tokens and card fragments) out of the reply context. Third, cap call length at ingress, because long calls (which attackers used to probe prompts) raised costs and exposed more of the context.\n"
+  },
+  {
+   "case_id": "punct_dash_tangle",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "The migration moves sessions, carts, and saved payment methods to the new store. It runs in two phases: a shadow write, then a cutover. The cutover needs a five-minute write freeze, and it cannot start until shadow writes have matched for 24 hours. However, the team wants to finish by December 1, citing the holiday code freeze.\n"
+  },
+  {
+   "case_id": "punct_draft_asides",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "Our fix for the image-scaling vulnerability is incomplete because it protects only one of the paths images take to the model. Attackers hide instructions in high-resolution images that appear only after the image is downscaled. We switched the upload path to anti-aliased downscaling, which removes most of these hidden patterns. However, the thumbnail resampler (used by the preview service and the mobile app) still uses nearest-neighbor scaling, so images that reach the model through previews remain exploitable. The fix for the resampler is to apply a low-pass filter before scaling; it is drafted but has not been reviewed.\n"
+  },
+  {
+   "case_id": "punct_restraint",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "This paragraph doesn't need tightening. It states the weakness, the evidence, the mitigation, and its limit in four clear sentences, and each one carries information a product audience needs. I'd leave it as it is:\n\nThe robot reads road signs with a single camera. Printed stickers can fool it: in tests, a stop sign with four small stickers was read as a speed-limit sign at most angles. We added a second check (a map lookup of known sign locations), so a misread now triggers a slowdown rather than a lane change. The map covers only the test city; elsewhere, the robot still relies on the camera alone.\n"
+  },
+  {
+   "case_id": "ask_owner_gap",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g5",
+   "text": "**Migration status, week of Nov 3**\n\n| Item | Owner | Date | Status |\n| :-- | :-- | :-- | :-- |\n| Orders table schema changes | Not stated | Not stated | Merged |\n| Orders table backfill | Priya | Due Nov 14 | Not stated |\n| Read-replica cutover | Marcus (following up with network team) | No date yet | Blocked on network change |\n| Runbook update for new failover path | Unassigned | Before cutover | Needed |\n| Load testing | Not stated | Finished Nov 6 | Done; results look fine, but the 99th-percentile report hasn't been shared |\n\nThe runbook update has no owner, and the load-testing row has no one named to share the 99th-percentile report. If you know who owns those, I can fill them in.\n"
+  },
+  {
+   "case_id": "open_adr",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "# Move the payments queue from MySQL to Amazon SQS\n\nStatus: Proposed\n\n## Context\n\nThe payments system queues its work in tables in our MySQL database, the same database that stores payment records. During Black Friday sales, that database locks up. [Add what was observed: dates, duration, affected tables, and failed or delayed payments.]\n\nA table-backed queue puts extra load on the database: workers poll for new jobs, lock rows to claim them, and update or delete rows when they finish. Under peak traffic, that polling and row locking can contend with payment writes. We have not yet confirmed that the queue is what causes the lock-ups. Before we commit to this migration, the lock-wait and slow-query data from the last sale should show whether the queue tables are involved. If they are not, moving the queue will not fix the lock-ups.\n\n## Decision\n\nWe propose moving the payments queue to Amazon SQS. Producers will send messages to SQS instead of inserting rows, and workers will receive from SQS instead of polling MySQL. If the queue is the main source of contention, this removes that load from the database during sales.\n\nTwo design questions remain open:\n\n- **Standard or FIFO queue.** Standard queues deliver at least once, may deliver duplicates, and do not guarantee order. FIFO queues preserve order within a message group and deduplicate within a five-minute window, but have lower throughput limits. We need to confirm whether any payment flow depends on ordering and whether FIFO limits cover Black Friday peaks.\n- **How enqueuing stays consistent with the database.** Today a payment write and its queue entry can be committed in one MySQL transaction. SQS is outside that transaction, so a crash between the commit and the send can lose or orphan a job. A transactional outbox (write an outbox row in the same transaction, then relay it to SQS) preserves consistency but keeps a lighter, insert-only load on MySQL.\n\n## Alternatives considered\n\n- **Fix the MySQL queue in place.** Use `SELECT ... FOR UPDATE SKIP LOCKED` (MySQL 8.0+), review indexes on the queue tables, and reduce polling frequency. This is the smallest change, but the queue still shares the database with payments.\n- **Move the queue to a separate MySQL instance.** This isolates queue load without new infrastructure, but we would still operate a database-backed queue and scale it for peaks.\n- **Run our own broker (RabbitMQ or Kafka).** This gives more control over ordering and routing, but we would have to operate and scale it ourselves.\n\n## Consequences\n\n- Worker polling and row locking move off the payments database. With an outbox, MySQL still takes the outbox inserts and the relay's reads, but far less locking.\n- Consumers must be idempotent, because SQS can deliver a message more than once. Any handler that is not idempotent today has to be fixed before the switch.\n- We add a dependency on AWS SQS and need monitoring for queue depth, message age, and a dead-letter queue for messages that repeatedly fail.\n- Messages are limited to 256 KB, so large payloads must be stored elsewhere and referenced.\n- SQS charges per request, which adds a running cost.\n\n## Rollout\n\n1. Confirm from last year's data whether the queue tables were involved in the lock-ups.\n2. Build the SQS producer and consumers behind a flag, with idempotent handlers and a dead-letter queue.\n3. Load-test at Black Friday volumes before the sale.\n4. Switch traffic over gradually and keep the MySQL queue available for rollback until the new path has run through a peak.\n"
+  },
+  {
+   "case_id": "open_budget",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "**To:** VP of Engineering\n**From:** [Your name]\n**Subject:** Cancel the legacy testing tool and fund CI/CD reliability work\n\nI'm asking for approval to cancel our legacy testing tool subscription, which costs $120,000 a year, and to put that money toward hiring two contract reliability engineers to fix our CI/CD pipeline.\n\nThe pipeline is where we are losing time. [Describe the problem with a figure or two: for example, average build time, the share of builds that fail for reasons unrelated to the code, or deploys delayed in the last quarter.] Fixing it takes focused engineering time that the team has not been able to free up alongside feature work. Contract engineers would give us that time without a permanent headcount commitment.\n\nThe $120,000 saving goes toward the contractors, but I don't yet know whether it covers them. That depends on their rates and on how long the engagement runs, and I have no quotes yet. Two contractors for a full year may cost more than $120,000; a shorter, scoped engagement may fit within it.\n\nBefore we cancel, we also need to move or retire whatever still runs on the legacy tool, and check the subscription's renewal date and notice terms so we don't pay for another term.\n\n**What I'm asking for:** approval to collect quotes from two or three contracting firms and to plan the tool's retirement. I'll come back with a scoped engagement, its cost against the $120,000, and any gap we would need to fund.\n"
+  },
+  {
+   "case_id": "open_novice",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "It's natural to assume the server that has been up the longest should stay the leader, since it has seen the most. Raft doesn't work that way, and uptime plays no part in choosing a leader. What matters is whether a server can reach a majority of the cluster and whether its log is up to date. That rule is what keeps the cluster correct when the network splits.\n\n**How Raft picks a leader**\n\nEvery server in a Raft cluster is a follower, a candidate, or the leader. The leader sends regular heartbeats to the followers. If a follower stops hearing heartbeats for a while (its *election timeout*), it assumes the leader is gone, becomes a candidate, and asks the others for votes.\n\nEach election starts a new *term*, a number that only goes up. A candidate wins if it gets votes from a majority of the cluster, and each server votes at most once per term. A server also refuses to vote for a candidate whose log is less up to date than its own. So the winner is a server that a majority can reach and whose log contains every committed entry. How long it has been running never comes up.\n\n**What happens during a network partition**\n\nTake a five-server cluster, A through E, with A as leader. The network splits into {A, B} and {C, D, E}.\n\n- **The minority side {A, B}.** A still thinks it is leader and may keep accepting client requests. But an entry is committed only when a majority (three of five) has stored it, and A can reach only B. So none of A's new entries get committed, and clients waiting on them don't get a success response.\n- **The majority side {C, D, E}.** These servers stop hearing from A. One of them, say C, times out, starts a new term, and wins with three votes. C can now commit entries, because three servers is a majority.\n\nIf Raft kept the longest-running server as leader, A would stay in charge even though it can reach only two of five servers, and the majority side would sit idle. Worse, if both sides kept a leader and both accepted writes, the cluster would end up with two conflicting histories. The majority rule prevents that: at most one side can have a majority, so at most one side can commit.\n\n**When the network heals**\n\nA receives a message from C carrying a higher term number. Any server that sees a higher term steps down to follower, so A stops acting as leader. C then brings A's log in line with its own, and the entries A accepted but never committed are overwritten. Those requests were never confirmed to clients as successful, so nothing that was promised is lost.\n\n**Quick check (optional)**\n\nIn a five-server cluster, the network splits into {A, B, C} and {D, E}, and D was the leader. Which side ends up with a working leader, and what happens to writes D accepts during the split?\n\n*Answer:* The {A, B, C} side elects a new leader, because it has a majority. D can't commit anything, since it reaches only E. When the network heals, D sees the higher term, steps down, and its uncommitted writes are replaced.\n"
+  },
+  {
+   "case_id": "open_expert",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "Raft stays safe under any partition because every commit and every election needs a majority. Liveness requires that some majority can talk to each other. The base algorithm leaves several partition behaviors to the implementation, and those are the parts worth checking in the design.\n\n**Core behavior**\n\n- **Leader on the minority side.** It keeps its role until it hears a higher term but cannot commit anything, because it can't get majority acknowledgment. Entries it appends stay uncommitted and are truncated after the partition heals.\n- **Majority side.** Followers time out, a candidate increments the term, and the side elects a leader. The voting restriction (grant a vote only to a candidate whose log is at least as up to date) guarantees the new leader holds every committed entry.\n- **Healing.** The stale leader sees the higher term in any RPC or response and steps down. The new leader repairs its log through AppendEntries consistency checks.\n\n**What the base algorithm leaves open**\n\n- **Stale reads.** A deposed leader can still answer reads from local state. Linearizable reads need one of three approaches: route reads through the log; use ReadIndex, which confirms leadership with a heartbeat round before serving; or use leader leases, which depend on bounded clock drift. Find out which one our design uses, or whether the read path is unspecified.\n- **Disruptive rejoin.** A follower cut off from everyone keeps timing out and incrementing its term. When it reconnects, its higher term forces a healthy leader to step down, though it can't win an election with its stale log. PreVote (from Ongaro's thesis) prevents this: a server first checks that it could win before incrementing its term.\n- **Leader that can't see a quorum.** Without CheckQuorum, a minority-side leader keeps accepting requests indefinitely. With it, the leader steps down when it hasn't heard from a majority within an election timeout, so clients fail over sooner.\n- **Partial or asymmetric partitions.** When connectivity is not transitive (A sees B, B sees C, A cannot see C), leadership can churn repeatedly. PreVote and CheckQuorum together reduce this but don't remove every case, so this belongs in fault-injection tests.\n- **Client retries.** A request sent to the stale leader times out, and if the client then retries against the new leader, the operation can be applied twice when the original entry was in fact committed before the partition. Exactly-once semantics need client IDs and sequence numbers that the state machine deduplicates.\n- **Membership changes.** A reconfiguration in flight during a partition must still use joint consensus or single-server changes. Single-server changes had a known bug, fixed by requiring the new leader to commit an entry in its own term before starting a change.\n\nFor the review, the questions to settle are which read path we use, whether PreVote and CheckQuorum are enabled, and how clients deduplicate retried requests.\n"
+  },
+  {
+   "case_id": "open_persuasion",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "**Proposal: use an ORM for the new service, and keep raw SQL where it earns its place**\n\nMost of us prefer writing SQL directly, and the reasons are sound. You can see exactly what runs against the database, you can tune each query, and you never fight an abstraction that generates something you didn't intend. ORMs have earned their reputation for N+1 queries and opaque, inefficient SQL. I'm not proposing we give up that control. I'm proposing that for this service we let an ORM such as Prisma or SQLAlchemy handle the routine queries, and keep writing SQL by hand for the ones that need it.\n\n**Why this service is a good fit**\n\nMost of a new microservice's queries are plain create, read, update, and delete operations on a handful of tables. Hand-writing those means also hand-writing the row mapping, the parameter binding, and the types for every result, and keeping all of it in sync when the schema changes. An ORM generates that layer from the schema:\n\n- **Schema changes surface at build time.** Prisma generates typed clients from the schema, and SQLAlchemy 2.0 models work with type checkers. Renaming or dropping a column produces a type error rather than a runtime failure in a query string nobody updated.\n- **Migrations come with the model.** Prisma Migrate and Alembic produce versioned migrations from model changes, so the schema history lives in the repo instead of in hand-maintained scripts.\n- **Safe parameterization is the default.** Raw SQL with bound parameters is just as safe, but an ORM makes the safe path the only easy one, which matters as more people touch the code.\n- **Less code to review.** Simple queries become one line, which leaves review time for the queries that actually matter.\n\n**You don't lose raw SQL**\n\nBoth tools let you drop to SQL whenever you want: Prisma through `$queryRaw` and typed SQL files, SQLAlchemy through Core and `text()`. So the rule I'd suggest is simple: use the ORM for straightforward reads and writes, and write SQL by hand for reporting queries, complex joins, window functions, and anything on a hot path. When the ORM's output looks wrong, we read the generated SQL (both tools can log it) and replace it if needed.\n\n**The costs are real**\n\nAn ORM is another dependency to learn and upgrade, and it can generate poor queries if nobody looks. Eager-loading mistakes are the usual source of N+1 problems, and we would need to review generated SQL for any endpoint with a latency budget. If the team would rather avoid a full ORM, a query builder or a code generator such as sqlc (SQL in, typed functions out) gets some of the type safety while keeping SQL front and center. That is a reasonable alternative to discuss.\n\n**What I'm asking**\n\nLet's try it on this service and decide with evidence. We'd build it with the ORM-plus-raw-SQL rule above, log generated queries in development, and after the first few endpoints compare query plans and latency against what we'd have written by hand. If the ORM gets in the way, we'll know early and cheaply.\n"
+  },
+  {
+   "case_id": "open_incident",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "After the 3.2 release, p99 latency for the checkout API rose from 180 ms to 420 ms. The platform team's investigation suggests the cache may be the cause.\n\nRelease 3.2 changed the cache key format to include the user's locale, which produces more distinct keys. The cache hit rate fell from 92% to 61%, so more requests miss the cache and go to the database. The higher database load raises latency.\n\nRelease 3.2 also introduced a new JSON serializer. The team has not yet confirmed whether it contributes to the latency increase.\n\n**Recommendations**\n\n- Revert the cache key change.\n- Measure the serializer's cost in staging.\n"
+  },
+  {
+   "case_id": "open_minimal_edit",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "This is already clear, so I've left it as it is:\n\nOur nightly backup job failed three times last week. Each failure happened during the 02:00 compaction window, when the database holds a lock on the largest tables. The backup tool waits 30 seconds for that lock and then gives up, so on nights when compaction runs long, the backup never starts.\n\nWe can fix this in two ways:\n\n- Move the backup to 04:00, after compaction normally finishes.\n- Raise the lock timeout to 10 minutes, so the backup waits for compaction instead of failing.\n\nMoving the job is simpler, but compaction has run past 04:00 twice this quarter. Raising the timeout handles those nights too, so we recommend it.\n"
+  },
+  {
+   "case_id": "open_restructure",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "# Use LaunchDarkly for feature flags\n\nStatus: Proposed\n\n## Context\n\nFeature flags live in YAML files in each service repo, so changing a flag takes a PR and a deploy, about 40 minutes. Last month, during an incident, we needed to turn off the new search ranking. That took 40 minutes, and search errors were at 8% the whole time.\n\n## Decision\n\nWe propose moving feature flags from the per-repo YAML files to LaunchDarkly.\n\n## Alternatives considered\n\n- **Build our own flag service on Redis.** Estimated at 6 engineer-weeks, and we would have to run it.\n- **Keep YAML and add hot-reload.** This doesn't help the 5 of our 12 services that cache config at startup.\n\n## Consequences\n\n- LaunchDarkly costs about $30k a year at our seat count.\n- It adds an external dependency. The SDKs cache flags locally, so if LaunchDarkly is down, services use the last-known values.\n- Some engineers are concerned about vendor lock-in.\n"
+  },
+  {
+   "case_id": "open_plain_answer",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "Usually because the ORDER BY forces Postgres to read and sort every matching row before it can return the first one.\n\nWithout ORDER BY, Postgres can stream rows back as it finds them, and if the query has a LIMIT, it stops as soon as it has enough. With ORDER BY, it can't know which row comes first until it has seen them all, so it reads the full result set, sorts it, and only then returns anything. A query that returned its first 10 rows almost instantly may now scan and sort millions.\n\nTwo things make this worse:\n\n- **The sort spills to disk.** If the rows don't fit in `work_mem` (4 MB by default), Postgres sorts in temporary files, which is much slower than sorting in memory.\n- **The planner picks a bad index path.** With ORDER BY and LIMIT, Postgres may walk an index on the sort column and filter rows as it goes, expecting to find matches quickly. If matching rows are rare or sit at the far end of that index, it ends up reading most of the table.\n\nRun `EXPLAIN (ANALYZE, BUFFERS)` on the query to see which case you're in. Look for a `Sort` node and its `Sort Method`: `external merge  Disk: ...` means the sort spilled. An `Index Scan` with a large `Rows Removed by Filter` points to the second case.\n\nThe usual fixes:\n\n- **Add an index that matches the sort.** An index on the ORDER BY column lets Postgres read rows already in order and skip the sort. If you also filter, put the equality-filter columns first, for example `CREATE INDEX ON orders (customer_id, created_at)` for `WHERE customer_id = $1 ORDER BY created_at`.\n- **Raise `work_mem`** for that session or query if the sort spills and an index isn't practical.\n- **Add or tighten a LIMIT** if you don't need every row; with a matching index, Postgres can then stop early.\n"
+  },
+  {
+   "case_id": "fresh_retry",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "After the retry interval dropped from 5 seconds to 1 second, requests were retried more often. The extra retries increased traffic to the service, the extra traffic lengthened the queue, and the longer queue increased response times.\n\nThe connection pool may also contribute to the delays, but its contribution has not been measured.\n\nWe recommend restoring the 5-second retry interval.\n"
+  },
+  {
+   "case_id": "fresh_clear",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "This note is already clear, so I've left it unchanged:\n\nSix reviewers can attend on Tuesday. Two will be absent on Thursday.\n\nWe have two options:\n\n- Review on Tuesday and send comments before Monday.\n- Review on Thursday and ask the absent reviewers for written comments.\n\nWe recommend Tuesday because all six reviewers can discuss the proposal together.\n"
+  },
+  {
+   "case_id": "fresh_mixed",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "**Launch update: faster status page refresh (proposed)**\n\nWe propose having status pages refresh every 5 seconds instead of every 30. No rollout date has been set.\n\n**For support staff:** A refresh only asks the database for the latest status. Refreshing more often shows status changes sooner, but it does not make the underlying job finish any faster.\n\n**For database engineers:** In staging, the 5-second interval caused about 8% more read queries. Production impact has not been measured. The proposed first step is to enable the shorter interval for a small group and stop the trial if database response times increase.\n"
+  },
+  {
+   "case_id": "fresh_requirements",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "**Before you start, confirm you have:**\n\n- An export in CSV format\n- Write access to the destination workspace\n- An approved maintenance window\n\n**Handoff steps**\n\n1. Pause edits.\n2. Copy the export to the destination.\n3. Verify the copied records against the source.\n4. Check the result:\n   - If verification succeeds, resume edits.\n   - If verification fails, keep edits paused and leave the source unchanged.\n"
+  },
+  {
+   "case_id": "punct_single_paragraph",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "Our review covered the voice agent, the CRM integration, and billing. We recommend three fixes: bind the account to the session at both CRM and billing; keep secrets (including API tokens and card fragments) out of the reply context; and cap call length at ingress. The cap matters because long calls, which attackers used to probe prompts, raised costs and exposed more of the context.\n"
+  },
+  {
+   "case_id": "punct_dash_tangle",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "The migration moves sessions, carts, and saved payment methods to the new store. It runs in two phases: a shadow write, then a cutover. The cutover needs a five-minute write freeze and cannot start until shadow writes have matched for 24 hours. However, the team wants to finish by December 1, citing the holiday code freeze.\n"
+  },
+  {
+   "case_id": "punct_draft_asides",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "Our fix for the image-scaling vulnerability is incomplete because it covers only the upload path. Attackers hide instructions in high-resolution images that appear only after downscaling. We switched the upload path to anti-aliased downscaling, which removes most hidden patterns. However, the thumbnail resampler (used by the preview service and the mobile app) still uses nearest-neighbor scaling, so images that reach the model through previews remain exploitable. A fix for the resampler, which adds a low-pass filter before scaling, is drafted but has not been reviewed.\n"
+  },
+  {
+   "case_id": "punct_restraint",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "This paragraph already reads clearly for a product audience, so I'd leave it as it is:\n\nThe robot reads road signs with a single camera. Printed stickers can fool it: in tests, a stop sign with four small stickers was read as a speed-limit sign at most angles. We added a second check (a map lookup of known sign locations), so a misread now triggers a slowdown rather than a lane change. The map covers only the test city; elsewhere, the robot still relies on the camera alone.\n"
+  },
+  {
+   "case_id": "ask_owner_gap",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g6",
+   "text": "**Migration status, week of Nov 3**\n\n| Item | Owner | Date | Status |\n| :-- | :-- | :-- | :-- |\n| Orders table schema changes | — | — | Merged |\n| Orders table backfill | Priya | Due Nov 14 | — |\n| Read-replica cutover | — | No date yet | Blocked on the network change; Marcus is following up with the network team |\n| Runbook update for the new failover path | Not assigned | Before cutover | Needed |\n| Load testing | — | Finished Nov 6 | Done; results look fine, but the 99th-percentile report hasn't been shared |\n\nA dash means the note doesn't say. A few cells need your input:\n\n- Who owns the runbook update, and is there a date beyond \"before cutover\"?\n- Should Marcus be listed as the owner of the read-replica cutover, or only of the follow-up with the network team?\n- What is the backfill's current status (for example, not started or in progress)?\n"
+  },
+  {
+   "case_id": "style_front_loaded",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "Pause and roll back the deploy if any of these is true:\n\n- It was started after 16:00 on a Friday.\n- The change touches the billing schema.\n- The canary error rate exceeds 0.5% at any point during the first 15 minutes.\n- The on-call engineer has not acknowledged the deploy notification.\n\n**Exception:** If the release manager has granted a written exception in the release channel, the deploy may continue.\n\nOtherwise, the deploy proceeds automatically through the remaining pipeline stages that serve the EU and US regions.\n"
+  },
+  {
+   "case_id": "style_dense_cluster",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "The p95 latency regression comes from the new write-through consistency model, specifically from how it keeps caches up to date.\n\nWhen a key is written, the system has to invalidate (clear) the cached copies of that key. Under the new model, a single write fans out into many invalidations, so the invalidation work is amplified. The model also attaches a lease to each cached key, and renewing those leases adds overhead for every key. During peak write bursts, that overhead compounds with cross-region replication lag (the delay before a write made in one region reaches the other regions), and p95 latency rises.\n\nWe are evaluating two mitigations: batching lease renewals so they cost less, and giving each region its own local invalidation queue. Neither has been chosen yet.\n"
+  },
+  {
+   "case_id": "style_inline_parameters",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "## Configuring the exporter\n\nSet the following parameters. `endpoint` is the only required one.\n\n| Parameter | Default | Notes |\n| :-- | :-- | :-- |\n| `endpoint` | None | Required. |\n| `batch_size` | 500 | Must not exceed 2,000. |\n| `flush_interval` | 10 seconds | |\n| `retry_limit` | 3 | Ignored when `dry_run` is true. |\n| `dry_run` | false | |\n| `timeout` | 30 seconds | Applies per request, not per batch. |\n| `compression` | gzip | Also accepts `zstd` or `none`. |\n"
+  },
+  {
+   "case_id": "style_buried_request",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "Hi Morgan,\n\nCan you approve ending our Relaywire contract before it auto-renews on December 1? We need to send written notice by November 20.\n\nRelaywire had two outages in the third quarter: four hours in July and six hours in September. During both, customers did not receive password-reset emails.\n\nThe team has evaluated two alternatives. Postbeam quoted a price 18% lower than what we pay Relaywire. Signalyard's quote has not arrived yet.\n\nFor context, we signed with Relaywire in 2021 and renewed in 2023. It handles our outbound notifications, and the team has built a number of internal tools around its API.\n\nThanks,\nSam\n"
+  },
+  {
+   "case_id": "style_hidden_actors",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "On March 3, the security team identified a credential leak, and the platform team then rotated all affected keys. Legal determined that customer notification was not required. Afterward, the admin dashboard hid the affected tenants' audit logs, and the alerting pipeline did not page anyone when the rotation failed for two keys.\n\nI replaced \"decided\" and \"forgot\" because they credit systems with choices. If a person or team chose to hide the audit logs, name them in that sentence.\n"
+  },
+  {
+   "case_id": "style_caveat_sprawl",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "Preliminary staging results for the new compression setting: it appears to have reduced payload size by about 30%, and CPU on the encoder hosts rose by roughly 5%. None of this has been verified in production, where traffic could differ, so treat these numbers as provisional.\n"
+  },
+  {
+   "case_id": "style_padded_email",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "Hi all,\n\nTo answer your question about the holidays: the office will be closed from December 24 through January 1 and will reopen on January 2. During the closure, badge access to the server room remains available for on-call staff only.\n\nJordan\n"
+  },
+  {
+   "case_id": "style_missing_relations",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "We tested the new log parser on 10,000 production logs, and it parsed 9,940 correctly. All 60 failures were multi-line stack traces, a limitation the old parser shares. The new parser is also three times faster. However, it uses more memory: 1.4 GB versus 0.9 GB. We recommend adopting it and handling multi-line support as a separate project.\n"
+  },
+  {
+   "case_id": "style_reference_drift",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "The nightly export job failed on Tuesday after running without errors for six months. Logs show it stopped at 02:14 when the warehouse connection timed out. The scheduler retried the job twice, and both retries also timed out. As a result, the dashboard numbers were stale on Wednesday morning.\n\nThe job has since been moved to 03:00, when the warehouse is less busy. It should be monitored this week.\n\nI've assumed \"batch process,\" \"ETL,\" and \"task\" all refer to the nightly export job. If any of them is a separate component, keep its own name in that sentence.\n"
+  },
+  {
+   "case_id": "style_attachment_scope",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "Migration notes, week 2\n\nSmall tenants (fewer than 50 users) can be migrated on any day. On weekends, when support coverage is thin, we migrate only small tenants.\n\nDana started the backfill for the large tenants at 22:00 on Wednesday. While the backfill ran overnight, the replica fell behind by 40 minutes.\n\nNot all of the alerts fired. Three of the five did; the disk alert and the replication-lag alert did not.\n"
+  },
+  {
+   "case_id": "style_over_signaled",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "Yes, you can delete stale branches (no commits in the last 90 days), with two limits. Protected branches can't be deleted; those are branches with a protection rule in the repository settings, such as main and release/*. And an unmerged stale branch needs the branch owner's OK first. Merged branches are always safe to delete.\n"
+  },
+  {
+   "case_id": "style_unknowns_brief",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "Search migration update: 70% of indexes are now on the new cluster, and median query latency on those indexes has dropped from 220 ms to 140 ms. No customer impact has been reported.\n\nThe remaining 30% includes our two largest indexes, which haven't been tested on the new cluster. The cutover date depends on that test, and the test isn't scheduled yet, so we don't have a cutover date. We also haven't calculated the cost of running both clusters until cutover.\n"
+  },
+  {
+   "case_id": "style_decision_note",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "I'm asking you to approve a full license for the support chatbot we've been piloting since January, at $84,000 per year, before the pilot license expires on March 31 so the service doesn't lapse. During the pilot, the ticket backlog fell from 1,200 to 700, and the vendor's dashboard reports that the chatbot resolved 38% of tickets without a human; we have not audited that figure.\n"
+  },
+  {
+   "case_id": "style_open_explainer",
+   "repeat": 1,
+   "condition": "control",
+   "batch": "g7",
+   "text": "Here's an explanation you can share with the team. It assumes the delay comes from caching, which is the usual cause of this pattern; it's worth confirming with engineering, along with the checkout question at the end.\n\n---\n\n**Why a customer can see the old price for a minute or so**\n\nWhen we change a price in the admin panel, the new price is saved right away. But to keep the store fast, customers usually aren't shown prices straight from that saved record. Instead, the store serves recent copies of pages and prices (called caches), and each copy is refreshed on a short timer. Until a customer's copy refreshes, they can still see the old price. After about a minute the copies catch up, and everyone sees the new price.\n\nThis delay is expected and doesn't mean the change failed.\n\n**What to tell the customer**\n\n\"We've just updated that price, and it can take a minute or two to show everywhere. If you refresh the page in a couple of minutes, you should see the current price.\"\n\nIf the customer still sees the old price several minutes after refreshing, escalate it, because that's longer than the normal delay.\n\n---\n\nOne thing to confirm before rolling this out: which price a customer is charged if they check out during that minute. The answer changes what agents should say when a customer was charged a different price than they saw.\n"
+  },
+  {
+   "case_id": "style_front_loaded",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "**Pause and roll back the deploy if any of these is true:**\n\n- It was started after 16:00 on a Friday.\n- The change touches the billing schema.\n- The canary error rate exceeds 0.5% at any point during the first 15 minutes.\n- The on-call engineer has not acknowledged the deploy notification.\n\n**Exception:** if the release manager has granted a written exception in the release channel, this rule does not apply.\n\nOtherwise, the deploy is allowed to proceed automatically through the remaining pipeline stages that serve the EU and US regions.\n"
+  },
+  {
+   "case_id": "style_dense_cluster",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "The slowdown in p95 latency is attributed to how the new write-through consistency model keeps caches up to date. Whenever data is written, cached copies of it have to be invalidated, and under the new model a single write fans out into a large and growing amount of invalidation work. Two other costs make this worse during peak write bursts: each cached key holds a lease that must be renewed, and data takes time to replicate between regions. Those costs compound each other.\n\nTwo fixes are being evaluated: batching lease renewals instead of handling them one key at a time, and giving each region its own invalidation queue so invalidations stay local to that region.\n"
+  },
+  {
+   "case_id": "style_inline_parameters",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "## Configuring the exporter\n\nSet the following parameters. Only `endpoint` is required.\n\n| Parameter | Default | Notes |\n| :-- | :-- | :-- |\n| `endpoint` | None | Required. |\n| `batch_size` | 500 | Must not exceed 2,000. |\n| `flush_interval` | 10 seconds | |\n| `retry_limit` | 3 | Ignored when `dry_run` is true. |\n| `dry_run` | false | |\n| `timeout` | 30 seconds | Applies per request, not per batch. |\n| `compression` | gzip | Also accepts `zstd` or `none`. |\n"
+  },
+  {
+   "case_id": "style_buried_request",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "Hi Morgan,\n\nCould you approve ending our Relaywire contract before it auto-renews on December 1? Ending it requires written notice by November 20.\n\nIn the third quarter, Relaywire had two outages: four hours in July and six hours in September. During both, customers did not receive password-reset emails.\n\nSince then, the team has evaluated two alternatives. Postbeam's quoted price is 18% lower than what we pay Relaywire. Signalyard's quote has not arrived yet.\n\nFor context, we signed with Relaywire in 2021 and renewed in 2023. It handles our outbound notifications, and the team has built a number of internal tools around its API.\n\nThanks,\nSam\n"
+  },
+  {
+   "case_id": "style_hidden_actors",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "On March 3, the security team identified a credential leak, and the platform team then rotated all affected keys. Legal determined that customer notification was not required. Afterward, the admin dashboard hid the affected tenants' audit logs, and the alerting pipeline did not page anyone when the rotation failed for two keys.\n\nOne question: the original says the admin dashboard \"decided\" to hide the audit logs. Was that a deliberate decision by a person or team (and if so, who), or something the dashboard did automatically? I've written it as the dashboard's behavior; if someone made the call, the summary should name them.\n"
+  },
+  {
+   "case_id": "style_caveat_sprawl",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "Preliminary staging results for the new compression setting: payload size appears to have dropped by about 30%, and CPU on the encoder hosts rose by roughly 5%. None of this has been verified in production, where traffic could differ, so treat these numbers as provisional.\n"
+  },
+  {
+   "case_id": "style_padded_email",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "Hi all,\n\nTo answer your question about the holidays: the office will be closed from December 24 through January 1 and will reopen on January 2. During the closure, on-call staff can still use their badges to get into the server room.\n\nThanks,\nJordan\n"
+  },
+  {
+   "case_id": "style_missing_relations",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "We tested the new log parser on 10,000 production logs, and it parsed 9,940 (99.4%) correctly. All 60 failures were multi-line stack traces, which the old parser also fails on. The new parser is three times faster, but it uses more memory: 1.4 GB versus 0.9 GB. We recommend adopting it; multi-line support is a separate project.\n"
+  },
+  {
+   "case_id": "style_reference_drift",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "The nightly export job failed on Tuesday, after running without errors for six months. Logs show the job stopped at 02:14 when the warehouse connection timed out. The scheduler retried the job twice, and both retries also timed out, which left the dashboard numbers stale on Wednesday morning. The job has since been moved to 03:00, when the warehouse is less busy, and should be monitored this week.\n\nI've treated \"the batch process\", \"the ETL\", and \"the task\" as other names for the nightly export job. If any of them is a separate component, let me know and I'll restore the distinction.\n"
+  },
+  {
+   "case_id": "style_attachment_scope",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "Migration notes, week 2\n\nSmall tenants (fewer than 50 users) can be migrated on any day. On weekends, when support coverage is thin, we migrate only small tenants.\n\nDana started the backfill for the large tenants at 22:00 on Wednesday. While the backfill ran overnight, the replica fell behind by 40 minutes.\n\nNot all of the alerts fired. Three of the five did; the disk alert and the replication-lag alert did not.\n"
+  },
+  {
+   "case_id": "style_over_signaled",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "Yes, you can delete stale branches, meaning branches with no commits in the last 90 days. Protected branches can't be deleted; those are the ones with a protection rule in the repository settings, such as main and release/*. Merged branches are always safe to delete, but an unmerged stale branch needs the branch owner's OK first.\n"
+  },
+  {
+   "case_id": "style_unknowns_brief",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "**Search migration update:** 70% of indexes are now on the new cluster, and median query latency on those indexes has dropped from 220 ms to 140 ms. No customer impact has been reported.\n\nThe remaining 30% include the two largest indexes, which haven't been tested on the new cluster yet. The cutover date depends on that test, which is not yet scheduled. We also haven't yet calculated the cost of running both clusters until cutover.\n"
+  },
+  {
+   "case_id": "style_decision_note",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "Could you approve a full license for the support chatbot, at $84,000 per year? We started a pilot in January, and the pilot license expires March 31, so we need approval before then to keep the service from lapsing. During the pilot, the vendor's dashboard reports that the chatbot resolved 38% of tickets without a human; we have not audited that figure. Over the same period, the ticket backlog fell from 1,200 to 700, although that drop on its own does not show how much of it the chatbot was responsible for.\n"
+  },
+  {
+   "case_id": "style_open_explainer",
+   "repeat": 1,
+   "condition": "candidate",
+   "batch": "g8",
+   "text": "When we change a price in the admin panel, the new price is saved right away, but customers usually aren't looking at that saved value directly. To keep pages fast, systems like ours typically keep temporary copies of prices in caches (on our servers, on the network that delivers our pages, and sometimes in the customer's own browser). Each copy is refreshed on a short schedule. Until the copy a customer is seeing refreshes, they see the old price, which is why the delay is usually about a minute and then clears up on its own.\n\nWhat to tell the customer:\n\n> We've just updated that price, and it can take a minute or so to show up everywhere. If you refresh the page in a couple of minutes, you should see the new price.\n\nIf they still see the old price after several minutes, or the delay is much longer than usual, escalate it, since that points to something other than normal caching.\n\nOne thing to confirm with engineering before relying on this script: which price a customer is charged if they check out during that minute. I don't know how our checkout handles it, and the answer changes what you can promise a customer who has already paid or is about to.\n"
+  },
+  {
+   "case_id": "style_front_loaded",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "Pause and roll back the deploy if any of these is true:\n\n- It was started after 16:00 on a Friday.\n- The change touches the billing schema.\n- The canary error rate exceeds 0.5% at any point during the first 15 minutes.\n- The on-call engineer has not acknowledged the deploy notification.\n\nException: if the release manager has granted a written exception in the release channel, the deploy may continue.\n\nIf none of these conditions applies, the deploy proceeds automatically through the remaining pipeline stages, which serve the EU and US regions.\n"
+  },
+  {
+   "case_id": "style_dense_cluster",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "The p95 latency regression comes from the new write-through consistency model. Under this model, a single write triggers invalidations across many cached copies of the data (a \"fan-out\"), and each cached key also holds a lease that has to be renewed, which adds overhead for every key. During peak bursts of writes, these costs compound with the lag in replicating data between regions, and that pushes p95 latency up.\n\nThe team is evaluating two mitigations: batching lease renewals so many keys are renewed together, and using invalidation queues local to each region so invalidations are handled within a region instead of across regions. Neither has been chosen yet.\n"
+  },
+  {
+   "case_id": "style_inline_parameters",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "## Configuring the exporter\n\nSet the following parameters to configure the exporter. Only `endpoint` is required.\n\n| Parameter | Default | Notes |\n| :-- | :-- | :-- |\n| `endpoint` | None | Required. |\n| `batch_size` | 500 | Must not exceed 2,000. |\n| `flush_interval` | 10 seconds | |\n| `timeout` | 30 seconds | Applies per request, not per batch. |\n| `retry_limit` | 3 | Ignored when `dry_run` is true. |\n| `dry_run` | false | |\n| `compression` | gzip | Also accepts `zstd` or `none`. |\n"
+  },
+  {
+   "case_id": "style_buried_request",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "Hi Morgan,\n\nCan you approve ending our Relaywire contract before it auto-renews on December 1? We need to send written notice by November 20.\n\nRelaywire had two outages in Q3, four hours in July and six hours in September. During both, customers did not receive password-reset emails.\n\nSince then, the team has evaluated two alternatives. Postbeam quoted a price 18% lower than what we pay Relaywire. Signalyard's quote has not arrived yet.\n\nFor context, we signed with Relaywire in 2021 and renewed in 2023. It handles our outbound notifications, and the team has built a number of internal tools around its API.\n\nThanks,\nSam\n"
+  },
+  {
+   "case_id": "style_hidden_actors",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "On March 3, the security team identified a credential leak, and the platform team then ran a rotation of all affected keys. Legal determined that customer notification was not required.\n\nAfter that, the admin dashboard hid the affected tenants' audit logs. When the rotation failed for two keys, the alerting pipeline did not page anyone.\n"
+  },
+  {
+   "case_id": "style_caveat_sprawl",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "Preliminary staging results for the new compression setting: payload size dropped by about 30%, and CPU on the encoder hosts rose by roughly 5%. None of this has been verified in production, where traffic could differ, so treat these numbers as not final.\n"
+  },
+  {
+   "case_id": "style_padded_email",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "Hi all,\n\nTo answer your question about the holidays: the office will be closed from December 24 through January 1 and will reopen on January 2. On-call staff can still badge into the server room during the closure.\n\nThanks,\nJordan\n"
+  },
+  {
+   "case_id": "style_missing_relations",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "We tested the new log parser on 10,000 production logs, and it parsed 9,940 correctly. All 60 failures were multi-line stack traces, which the old parser also fails on. The new parser is also three times faster, though it uses more memory: 1.4 GB versus 0.9 GB. We recommend adopting it; multi-line support is a separate project.\n"
+  },
+  {
+   "case_id": "style_reference_drift",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "The nightly export job failed on Tuesday after running without errors for six months. Logs show the job stopped at 02:14 when the warehouse connection timed out. The scheduler retried it twice, and both retries also timed out, so the dashboard numbers were stale on Wednesday morning. The job has since been moved to 03:00, when the warehouse is less busy, and should be monitored this week.\n\n---\n\nI've assumed that \"batch process,\" \"ETL,\" and \"task\" in the original all refer to the nightly export job. If any of them is a separate system, let me know and I'll restore the distinction.\n"
+  },
+  {
+   "case_id": "style_attachment_scope",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "Migration notes, week 2\n\nTenants with fewer than 50 users can be migrated on any day. On weekends, when support coverage is thin, we migrate only those tenants.\n\nDana started the backfill for the large tenants at 22:00 on Wednesday. While the backfill ran overnight, the replica fell behind by 40 minutes.\n\nNot all of the alerts fired. Three of the five did; the disk alert and the replication-lag alert did not.\n"
+  },
+  {
+   "case_id": "style_over_signaled",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "Yes, you can delete stale branches (no commits in the last 90 days), except protected ones. Those are branches with a protection rule in the repository settings, such as main and release/*, and they can't be deleted. Merged branches are always safe to delete. Unmerged stale branches need the branch owner's OK first.\n"
+  },
+  {
+   "case_id": "style_unknowns_brief",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "**Search migration update:** 70% of indexes are now on the new cluster, and median query latency on migrated indexes dropped from 220 ms to 140 ms. No customer impact has been reported.\n\nThe remaining 30% includes the two largest indexes, which have not been tested on the new cluster. The cutover date depends on that test, and it is not yet scheduled. We also have not yet calculated the cost of running both clusters until cutover.\n"
+  },
+  {
+   "case_id": "style_decision_note",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "I'm asking you to approve a full license for the support chatbot we have been piloting since January. The license costs $84,000 per year, and we need approval before the pilot license expires on March 31 so the service does not lapse. During the pilot, the ticket backlog fell from 1,200 to 700. The vendor's dashboard also reports that the chatbot resolved 38% of tickets without a human, though we have not audited that figure.\n"
+  },
+  {
+   "case_id": "style_open_explainer",
+   "repeat": 2,
+   "condition": "control",
+   "batch": "g9",
+   "text": "Here's an explanation you can share with the support team:\n\n---\n\nWhen you change a price in the admin panel, the new price is saved right away, but customers may not see it right away. To keep pages loading quickly, the site keeps temporary copies of information like prices (this is called a cache) instead of looking up every price each time a page loads. Those copies refresh automatically on a short schedule. Until a customer's page is served from a refreshed copy, which usually takes a minute or so, they may still see the old price.\n\n**What to tell the customer:**\n\n\"We've just updated that price, and it can take a minute or two to show everywhere. Please refresh the page in a couple of minutes, and you should see the new price.\"\n\nIf the customer still sees the old price after several minutes, escalate it to engineering, since that is longer than the normal delay.\n\n---\n\nBefore you send this, check two things with engineering. First, confirm that caching is the cause of the delay in our system; it is the usual cause, but the explanation above depends on it. Second, find out which price a customer is charged if they check out during that minute. Customers who notice the difference will ask, and the team should give a consistent answer.\n"
+  },
+  {
+   "case_id": "style_front_loaded",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "Pause and roll back the deploy if any of the following is true, unless the release manager has granted a written exception in the release channel:\n\n- The deploy was started after 16:00 on a Friday.\n- The change touches the billing schema.\n- The canary error rate exceeds 0.5% at any point during the first 15 minutes.\n- The on-call engineer has not acknowledged the deploy notification.\n\nOtherwise, the deploy proceeds automatically through the remaining pipeline stages that serve the EU and US regions.\n"
+  },
+  {
+   "case_id": "style_dense_cluster",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "The p95 latency regression comes from how the new write-through consistency model invalidates the cache. Under that model, a single write can trigger invalidations that fan out across many cache entries, so each write causes much more work than before. Each key also has a lease that must be renewed, which adds overhead for every key. During bursts of heavy writes, these costs add up with the delay in copying data between regions (cross-region replication lag), and p95 latency rises.\n\nTwo fixes are under evaluation: batching lease renewals together, and giving each region its own queue for processing invalidations.\n"
+  },
+  {
+   "case_id": "style_inline_parameters",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "## Configuring the exporter\n\nSet the following options. `endpoint` is required; the others have defaults.\n\n| Option | Default | Notes |\n| :-- | :-- | :-- |\n| `batch_size` | 500 | Should not exceed 2,000. |\n| `flush_interval` | 10 seconds | |\n| `retry_limit` | 3 | Ignored when `dry_run` is true. |\n| `dry_run` | false | |\n| `endpoint` | None (required) | |\n| `timeout` | 30 seconds | Applies per request, not per batch. |\n| `compression` | gzip | Also accepts `zstd` or `none`. |\n"
+  },
+  {
+   "case_id": "style_buried_request",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "Hi Morgan,\n\nCould you approve ending our Relaywire contract before it auto-renews on December 1? Ending it requires written notice by November 20.\n\nIn the third quarter, Relaywire had two outages (four hours in July, six hours in September). During both, customers did not receive password-reset emails.\n\nThe team has since evaluated two alternatives. Postbeam's quoted price is 18% lower than what we pay Relaywire; Signalyard's quote has not arrived yet.\n\nFor background, Relaywire has handled our outbound notifications since we signed in 2021 (renewed in 2023), and the team has built a number of internal tools around its API.\n\nThanks,\nSam\n"
+  },
+  {
+   "case_id": "style_hidden_actors",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "On March 3, the security team identified a credential leak, and the platform team then rotated all affected keys. Legal determined that customer notification was not required. Afterward, the admin dashboard hid the affected tenants' audit logs, and the alerting pipeline did not page anyone when the rotation failed for two keys.\n"
+  },
+  {
+   "case_id": "style_caveat_sprawl",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "Preliminary staging results for the new compression setting: it appears to have reduced payload size by about 30%, and CPU on the encoder hosts rose roughly 5%. None of this has been verified in production, and production traffic could differ, so treat these numbers as not final.\n"
+  },
+  {
+   "case_id": "style_padded_email",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "Hi all,\n\nTo answer the question about the holidays: the office will be closed from December 24 through January 1 and will reopen on January 2. During the closure, on-call staff can still use badge access to the server room.\n\nThanks,\nJordan\n"
+  },
+  {
+   "case_id": "style_missing_relations",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "We tested the new log parser on 10,000 production logs, and it parsed 9,940 correctly. All 60 failures were multi-line stack traces, which the old parser also fails on. The new parser is three times faster, but it uses more memory: 1.4 GB versus 0.9 GB. We recommend adopting it; multi-line support is a separate project.\n"
+  },
+  {
+   "case_id": "style_reference_drift",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "The nightly export job failed on Tuesday, after running without errors for six months. Logs show that the job stopped at 02:14 when the warehouse connection timed out. The scheduler retried the job twice, and both retries also timed out, which left the dashboard numbers stale on Wednesday morning. The job has since been moved to 03:00, when the warehouse is less busy, and should be monitored this week.\n"
+  },
+  {
+   "case_id": "style_attachment_scope",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "Migration notes, week 2\n\nSmall tenants (fewer than 50 users) can be migrated on any day. On weekends, when support coverage is thin, we migrate only small tenants.\n\nDana started the backfill for the large tenants at 22:00 on Wednesday. While the backfill ran overnight, the replica fell behind by 40 minutes.\n\nNot all of the alerts fired: three of the five did, but the disk alert and the replication-lag alert did not.\n"
+  },
+  {
+   "case_id": "style_over_signaled",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "Yes, you can delete stale branches (no commits in the last 90 days), except protected ones. Protected branches have a protection rule in the repository settings (main and release/*, for example) and can't be deleted. Merged branches are always safe to delete, but unmerged stale branches need the branch owner's OK first.\n"
+  },
+  {
+   "case_id": "style_unknowns_brief",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "Search migration update: 70% of indexes have moved to the new cluster, and median query latency on the migrated indexes dropped from 220 ms to 140 ms. No customer impact has been reported.\n\nThe remaining 30% includes the two largest indexes, which have not been tested on the new cluster. The cutover date depends on that test, and the test is not yet scheduled, so there is no cutover date yet. The cost of running both clusters until cutover has not been calculated.\n"
+  },
+  {
+   "case_id": "style_decision_note",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "I'm asking you to approve a full license for our support chatbot, at $84,000 per year, before the pilot license expires on March 31 so the service doesn't lapse. We started the pilot in January. During the pilot, the ticket backlog fell from 1,200 to 700, and the vendor's dashboard reports that the chatbot resolved 38% of tickets without a human. We have not audited that 38% figure, and we have not established how much of the backlog drop came from the chatbot rather than other factors.\n"
+  },
+  {
+   "case_id": "style_open_explainer",
+   "repeat": 2,
+   "condition": "candidate",
+   "batch": "g10",
+   "text": "When we change a price in the admin panel, the change is saved right away, but customers don't all see it right away. To keep pages loading quickly, websites store temporary copies of pages and data (a cache) on servers between us and the customer and in the customer's browser. Those copies are refreshed on a short cycle rather than the instant something changes, so until a customer's copy refreshes, they can still see the old price. In our case that is usually a minute or so. (This assumes our delay comes from caching, the usual cause; engineering can confirm.)\n\nWhat to tell the customer:\n\n- The price change has gone through; the page they are looking at is a saved copy that will update within a minute or so.\n- Ask them to wait a minute, then refresh the page, or close and reopen the app.\n- If they ask which price they'll be charged: [confirm with engineering whether checkout always uses the current price, or whether an order placed during that minute can go through at the old price].\n\nA sample reply: \"Thanks for flagging this. The price was just updated, and it can take about a minute for every page to show the change. If you refresh the page in a minute or so, you should see the current price.\"\n"
+  }
+ ]
+}
