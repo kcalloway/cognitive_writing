@@ -54,7 +54,20 @@ records:
   files: [punctuation_probe_run.json, punctuation_probe_scores.json, suite_snapshots.json]
 - run: mode_regrade.json
   suite_version: 5
+  regrade_only: true
   cases: [adr, open_incident, open_restructure, punct_dash_tangle, punct_draft_asides]
   date: 2026-11-11
   note: Regrade of stored outputs from the listed records under the version 5 checks; no new generation.
   files: [mode_regrade.json, expanded_luna_run.json, claude_regression_run.json, punctuation_probe_run.json]
+- run: mode_iteration_run.json
+  suite_version: 5
+  cases: [adr, open_incident, open_restructure, punct_dash_tangle, punct_draft_asides, ask_owner_gap]
+  date: 2026-11-11
+  note: Focused iteration on the mode guidance (committed skill and three candidates); candidate_3
+    became the live skill. Pins the live skill until a later run records it.
+  files: [mode_iteration_run.json]
+- run: mode_regression_run.json
+  suite_version: 5
+  date: 2026-11-11
+  note: Full scheduled suites including the ceiling cases; control a658dc7, candidate the mode guidance.
+  files: [mode_regression_run.json, mode_regression_scores.json]

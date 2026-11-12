@@ -15,7 +15,7 @@ Status: [Known status; distinguish proposed from accepted]
 [The problem, relevant evidence, and constraints. Distinguish an observed symptom from a suspected cause.]
 
 ## Decision
-[The choice or proposed choice and why it fits the evidence.]
+[The choice or proposed choice and how it relates to the evidence. A cause the evidence does not establish is an assumption to validate, not the rationale.]
 
 ## Alternatives Considered
 [Relevant alternatives and trade-offs. Use paragraphs, lists, or a comparison table as useful.]
@@ -27,7 +27,7 @@ Status: [Known status; distinguish proposed from accepted]
 [Include only when useful: proposed checks or steps, clearly separated from completed actions.]
 ```
 
-Do not suppress a material design uncertainty because the audience is expert. A proposed migration can address one source of contention without guaranteeing that all outages disappear.
+Do not suppress a material design uncertainty because the audience is expert. A proposal to move a batch job off a shared server that slowed down should say what the evidence shows (the job runs on that server) and treat “the job causes the slowdown” as an assumption to validate. Even when validated, the move need not remove every slowdown.
 
 ## Decision Memo
 

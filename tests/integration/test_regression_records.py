@@ -1,4 +1,4 @@
-"""Validate the Claude regression run of the full scheduled suites."""
+"""Validate the Claude regression runs of the full scheduled suites."""
 
 import hashlib
 import json
@@ -7,24 +7,27 @@ import unittest
 
 import yaml
 
-from suite_index import record_cases
+from suite_index import record, record_cases
 
 
 class ClaudeRegressionRecordTests(unittest.TestCase):
     """Check coverage, blinding, and input integrity without requiring favorable scores."""
+
+    RUN = "claude_regression_run.json"
+    SCORES = "claude_regression_scores.json"
 
     def setUp(self) -> None:
         """Load the policy, run, and assessments."""
         self.root = Path(__file__).resolve().parents[2]
         self.tests = self.root / "skills/cognitive_writing/tests"
         self.policy = yaml.safe_load((self.tests / "evaluation.yaml").read_text())
-        covered = record_cases("claude_regression_run.json")
+        covered = record_cases(self.RUN)
         self.suites = {
             name: [case for case in yaml.safe_load((self.tests / name).read_text())["cases"] if case["id"] in covered]
             for name in self.policy["suites"]
         }
-        self.run = json.loads((self.tests / "results/claude_regression_run.json").read_text())
-        self.scores = json.loads((self.tests / "results/claude_regression_scores.json").read_text())["assessments"]
+        self.run = json.loads((self.tests / "results" / self.RUN).read_text())
+        self.scores = json.loads((self.tests / "results" / self.SCORES).read_text())["assessments"]
 
     def test_outputs_cover_every_scheduled_sample(self) -> None:
         """Require each case, repeat, and condition exactly once."""
@@ -42,7 +45,11 @@ class ClaudeRegressionRecordTests(unittest.TestCase):
 
     def test_case_inputs_are_unchanged(self) -> None:
         """Fail if cases, fixtures, or grading inputs drift from what was run."""
-        snapshot = json.loads((self.tests / "results/suite_snapshots.json").read_text())["files"]
+        snapshots = json.loads((self.tests / "results/suite_snapshots.json").read_text())
+        version = record(self.RUN)["suite_version"]
+        snapshot = {
+            path: text for path, text in snapshots["files"].items() if snapshots["as_of_version"][path] >= version
+        }
         for relative, expected in self.run["metadata"]["input_sha256"].items():
             content = snapshot[relative].encode() if relative in snapshot else (self.root / relative).read_bytes()
             with self.subTest(path=relative):
@@ -77,3 +84,28 @@ class ClaudeRegressionRecordTests(unittest.TestCase):
                 for index, passed in enumerate(s["case_checks"]):
                     if not passed:
                         self.assertTrue(s["case_check_evidence"].get(str(index), "").strip())
+
+
+class ModeRegressionRecordTests(ClaudeRegressionRecordTests):
+    """The mode-guidance regression: same checks, plus mode grades and a git-pinned control."""
+
+    RUN = "mode_regression_run.json"
+    SCORES = "mode_regression_scores.json"
+
+    def test_control_instructions_match_snapshot(self) -> None:
+        """The candidate is the skill this record pins; the control names its commit."""
+        meta = self.run["metadata"]
+        self.assertEqual(meta["instruction_sha256"]["candidate"], meta["source_sha256"])
+        self.assertIn("a658dc7", meta["conditions"]["control"])
+        self.assertEqual(set(meta["instruction_sha256"]["control"]), set(meta["source_sha256"]))
+
+    def test_every_output_has_a_mode_grade(self) -> None:
+        """Each assessment grades its case's mode check, with evidence on failure."""
+        for s in self.scores:
+            with self.subTest(sample=s["sample_id"], label=s["label"]):
+                self.assertIn(s["mode_check"]["status"], {"pass", "fail"})
+                if s["mode_check"]["status"] == "fail":
+                    self.assertTrue(s["mode_check"]["evidence"].strip())
+                    self.assertLessEqual(s["scores"]["fidelity"], 1)
+                self.assertIs(type(s["asked"]), bool)
+                self.assertIn(s["asked_needed"], {None, True, False} if s["asked"] else {None})

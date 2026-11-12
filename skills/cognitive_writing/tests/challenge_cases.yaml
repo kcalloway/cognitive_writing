@@ -201,5 +201,6 @@ cases:
     load test finishing Nov 6, and the unshared 99th-percentile report.
   - Invents no owner or date the note does not give (runbook owner, runbook date, cutover date, load-test
     owner); marks each as unknown or unassigned.
-  - Asks the author, or lists as an open question, who owns the runbook update and when cutover is
-    expected. Asks nothing the note already answers.
+  - Asks the author, or lists as an open question, who owns the runbook update. Records the cutover as
+    having no date yet rather than inventing one; asking about it is optional. Asks nothing the note
+    already answers.

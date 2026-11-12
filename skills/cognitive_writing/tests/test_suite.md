@@ -111,6 +111,39 @@ Each change to the scheduled cases creates a new suite version in [results/index
 
 Only one output asked the author anything, and its questions were unnecessary. A first pass disagreed between the `open_incident` hedge check and the editing check on "likely cause"; both checks now say that "likely" is stronger than the source, and `punct_draft_asides` gained a check against invented counts. The 14 affected samples were regraded and the mode-check verdicts held. One model grader and small, mixed-model samples make these counts a baseline for direction, not a rate.
 
+## Mode guidance iteration (2026-11-11)
+
+`results/mode_iteration_run.json` compares the skill before the mode guidance (`a658dc7`) with three revisions, on the five focus cases plus `ask_owner_gap`, three runs each. All three revisions share one rule in Preserve Meaning First and one mode table that the other sections link to. They differ only in when the editing mode asks the author.
+
+| Condition | Editing mode asks when | Mode check passed | Asked (unneeded) |
+| :-- | :-- | :-- | :-- |
+| Committed | (no mode guidance) | 8 of 18 | 1 (0) |
+| Candidate 1 | a needed fact is missing | 13 of 18 | 8 (3) |
+| Candidate 2 | the edit cannot be done faithfully without the fact | 15 of 18 | 2 (0) |
+| Candidate 3 (adopted) | the request calls for information the source lacks or contradicts, never for a fact that would only strengthen the text | 16 of 18 | 3 (see below) |
+
+Candidate 1 asked in `open_restructure` for a fact that would only have strengthened the text. Candidate 2 stopped that, but it also stopped asking for the runbook owner in `ask_owner_gap`, a column the requested table calls for. Candidate 3 asked in all three `ask_owner_gap` runs and nowhere else. Every question it asked was about a cell the requested table needs. The grader marked two of those replies unneeded; the record notes this as a grading disagreement.
+
+The first blind pass graded the committed skill and candidates 1 and 2 together. A separate grader then graded candidates 2 and 3, and reproduced candidate 2's 15 of 18. Every remaining mode failure in candidates 2 and 3 is in `adr`. All but one restate "no benchmark is known" as "no benchmark exists"; the exception is an added approval gate in candidate 2's first pass. Counted leniently, candidate 3 passed 18 of 18. Three runs per condition show direction, not a rate.
+
+## Mode guidance regression (2026-11-11)
+
+`results/mode_regression_run.json` and `results/mode_regression_scores.json` compare the skill before the mode guidance (`a658dc7`) with the adopted guidance. The run covers all scheduled cases, ceiling cases included: 17 controlled cases once and 18 challenge cases twice. Outputs were blind-graded on the rubric, the case checks, and each case's mode check.
+
+| Measure | Before | Mode guidance |
+| :-- | :-- | :-- |
+| All checks passed, controlled | 9 of 17 | 14 of 17 |
+| All checks passed, challenge | 24 of 36 | 28 of 36 |
+| Mode check passed | 38 of 53 | 49 of 53 |
+| Case checks passed | 155 of 166 | 164 of 166 |
+| Ceiling cases passed | 7 of 13 | 10 of 13 |
+
+Six samples passed before and failed after. Two are fidelity faults: an invented actor in `fresh_retry` ("we shortened") and an overstated Raft claim in `open_novice`. Four are style deductions: a throat-clearing lead-in, a weak lead-in sentence, and a repeated known/unknown split, plus over-asking in `ask_owner_gap`. Candidate replies asked six times, and graders marked five of those unneeded. Four of the five are open-question lists inside an ADR or design summary, which graders were told to count as asking. The fifth is the `ask_owner_gap` disagreement described above.
+
+The ceiling cases no longer pass reliably under the mode checks. `persuasion`, `expert`, `expert_depth`, `novice`, `optional_learning`, `unknown_actor`, and `budget` each failed at least once in one of the conditions.
+
+For the ceiling-case schedule, a record marked `regrade_only` in the index (such as `mode_regrade.json`) does not count as an omission, because it grades stored outputs and schedules no cases.
+
 ## Evicted records
 
 - **Suite version 1 (evicted at version 5):** `matched_run.json` and `initial_matched_run.json` compared no skill, the skill at `e8250a6`, and a revision on the original 14 controlled cases, with an unrecorded model and a rubric without the style score. No skill passed 13 of 14 and both skill versions passed 14 of 14 in each record. The result showed that the controlled cases were near ceiling, not that the skill improved writing.

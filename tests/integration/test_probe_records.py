@@ -1,4 +1,4 @@
-"""Tie the targeted punctuation probe to the live instructions it evaluated."""
+"""Tie the targeted punctuation probe to the inputs it evaluated."""
 
 import hashlib
 import json
@@ -11,7 +11,7 @@ from suite_index import case_definitions, record, record_cases
 
 
 class PunctuationProbeRecordTests(unittest.TestCase):
-    """Require fresh probe evidence whenever the live skill changes."""
+    """Tie the targeted punctuation probe to the inputs it evaluated."""
 
     def setUp(self) -> None:
         """Load the probe cases, outputs, and assessments."""
@@ -24,16 +24,17 @@ class PunctuationProbeRecordTests(unittest.TestCase):
         self.run = json.loads((self.tests / "results/punctuation_probe_run.json").read_text())
         self.scores = json.loads((self.tests / "results/punctuation_probe_scores.json").read_text())["assessments"]
 
-    def test_live_instructions_match_recorded_hashes(self) -> None:
-        """Fail when the skill or probe changes without a new recorded run."""
+    def test_recorded_inputs_match_their_sources(self) -> None:
+        """Tie the probe's case and fixture hashes to the files it ran on.
+
+        The live skill guard moved to the newest record that pins the skill
+        (see test_iteration_records); this record keeps only its inputs.
+        """
         hashes = self.run["metadata"]["source_sha256"]
         snapshot = json.loads((self.tests / "results/suite_snapshots.json").read_text())["files"]
-        live = {
-            str(path.relative_to(self.root))
-            for path in (self.skill / "SKILL.md", *(self.skill / "references").glob("*.md"))
-        }
-        self.assertTrue(live.issubset(hashes))
-        for relative, expected in hashes.items():
+        inputs = {relative: digest for relative, digest in hashes.items() if "/tests/" in relative}
+        self.assertTrue(inputs)
+        for relative, expected in inputs.items():
             with self.subTest(path=relative):
                 content = snapshot[relative].encode() if relative in snapshot else (self.root / relative).read_bytes()
                 self.assertEqual(hashlib.sha256(content).hexdigest(), expected)

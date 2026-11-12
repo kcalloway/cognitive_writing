@@ -92,6 +92,8 @@ class RecordIndexTests(unittest.TestCase):
         limit = self.policy["controlled_floor"]["max_consecutive_omissions"]
         streak = 0
         for entry in self.index["records"]:
+            if entry.get("regrade_only"):
+                continue  # grades stored outputs; schedules no cases
             streak = 0 if ceiling_cases() <= record_cases(entry["run"], self.index) else streak + 1
             with self.subTest(run=entry["run"]):
                 self.assertLessEqual(streak, limit)
