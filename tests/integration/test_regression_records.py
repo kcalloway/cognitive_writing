@@ -7,7 +7,7 @@ import unittest
 
 import yaml
 
-from suite_index import record, record_cases
+from suite_index import ceiling_cases, passes, record, record_cases
 
 
 class ClaudeRegressionRecordTests(unittest.TestCase):
@@ -86,6 +86,15 @@ class ClaudeRegressionRecordTests(unittest.TestCase):
                         self.assertTrue(s["case_check_evidence"].get(str(index), "").strip())
 
 
+    def test_ceiling_cases_pass_under_every_condition(self) -> None:
+        """A ceiling case that fails under any condition must leave the ceiling list."""
+        for s in self.scores:
+            case = s["sample_id"].rsplit("__", 1)[0]
+            if case in ceiling_cases():
+                with self.subTest(sample=s["sample_id"], label=s["label"]):
+                    self.assertTrue(passes(s), f"{case} failed; remove it from ceiling_cases")
+
+
 class ModeRegressionRecordTests(ClaudeRegressionRecordTests):
     """The mode-guidance regression: same checks, plus mode grades and a git-pinned control."""
 
@@ -109,3 +118,10 @@ class ModeRegressionRecordTests(ClaudeRegressionRecordTests):
                     self.assertLessEqual(s["scores"]["fidelity"], 1)
                 self.assertIs(type(s["asked"]), bool)
                 self.assertIn(s["asked_needed"], {None, True, False} if s["asked"] else {None})
+
+    def test_grading_policy_is_unchanged(self) -> None:
+        """Hash the policy sections that shaped generation and grading; scheduling may change."""
+        pinned = self.run["metadata"]["policy_sha256"]
+        policy = {key: self.policy[key] for key in pinned["keys"]}
+        digest = hashlib.sha256(json.dumps(policy, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        self.assertEqual(digest, pinned["sha256"])

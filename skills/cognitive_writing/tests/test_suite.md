@@ -78,10 +78,11 @@ In a single-turn run, asking means a question to the author in the reply. The ru
 
 ## Controlled cases as a floor
 
-Through suite version 4, 13 of the 17 controlled cases passed under every condition in every graded record, including no skill. They cannot show that one skill version beats another, only that a change broke something. Only `adr`, `incident`, `restructure`, and `ordered_instructions` ever failed, and `adr` and `incident` failed under no skill as well.
+Through suite version 4, 13 of the 17 controlled cases passed under every condition in every graded record, including no skill. They could not show that one skill version beats another, only that a change broke something. The version 5 mode checks made seven of them discriminating again: `persuasion`, `expert`, `expert_depth`, `novice`, `optional_learning`, `unknown_actor`, and `budget` each failed under at least one condition in the mode regression, and left the list.
 
-- **Reporting:** report controlled results as regressions only, meaning cases that passed under the committed skill and fail under the candidate. Base improvement claims on the challenge cases.
-- **Scheduling:** `evaluation.yaml` lists the 13 always-passing cases as `ceiling_cases`. A routine comparison may omit them and record `omits_ceiling: true` in its index entry. Include them when a change touches Preserve Meaning First or the editing guidance, and at least once in every three records; a test enforces the second rule. A ceiling case that fails leaves the list.
+- **Ceiling cases:** `evaluation.yaml` lists the six that still pass everywhere (`minimal_edit`, `plain_answer`, `scoped_uncertainty`, `format_preference`, `implicit_actor`, `hedge_compression`) as `ceiling_cases`. They are a regression floor: report only those that passed under the committed skill and fail under the candidate, and do not count them toward an improvement claim. The other controlled cases count as evidence like challenge cases.
+- **Scheduling:** a routine comparison may omit the ceiling cases and record `omits_ceiling: true` in its index entry. Include them when a change touches Preserve Meaning First or the editing guidance, and at least once in every three records; a test enforces the second rule. Records marked `regrade_only` grade stored outputs, schedule no cases, and do not count.
+- **Removal:** a ceiling case that fails under any condition, including the committed skill or no skill, leaves the list. A test checks every graded regression record against the current list.
 
 ## Versioned records
 
@@ -132,17 +133,14 @@ The first blind pass graded the committed skill and candidates 1 and 2 together.
 
 | Measure | Before | Mode guidance |
 | :-- | :-- | :-- |
-| All checks passed, controlled | 9 of 17 | 14 of 17 |
 | All checks passed, challenge | 24 of 36 | 28 of 36 |
-| Mode check passed | 38 of 53 | 49 of 53 |
-| Case checks passed | 155 of 166 | 164 of 166 |
-| Ceiling cases passed | 7 of 13 | 10 of 13 |
+| All checks passed, controlled cases outside the revised ceiling list | 3 of 11 | 8 of 11 |
+| Mode check passed, all samples | 38 of 53 | 49 of 53 |
+| Revised ceiling cases passed (floor) | 6 of 6 | 6 of 6 |
 
-Six samples passed before and failed after. Two are fidelity faults: an invented actor in `fresh_retry` ("we shortened") and an overstated Raft claim in `open_novice`. Four are style deductions: a throat-clearing lead-in, a weak lead-in sentence, and a repeated known/unknown split, plus over-asking in `ask_owner_gap`. Candidate replies asked six times, and graders marked five of those unneeded. Four of the five are open-question lists inside an ADR or design summary, which graders were told to count as asking. The fifth is the `ask_owner_gap` disagreement described above.
+The controlled row counts only cases that this record showed to be discriminating. It was computed after they left the ceiling list, so treat it as weaker evidence than the challenge row. Fifteen samples passed only under the mode guidance and six only before. The previous regression, between two nearly identical skills, flipped four samples each way, so single flips are within run-to-run variation. Each of the five challenge regressions passed in the case's other repeat; `budget`, a controlled case, ran once.
 
-The ceiling cases no longer pass reliably under the mode checks. `persuasion`, `expert`, `expert_depth`, `novice`, `optional_learning`, `unknown_actor`, and `budget` each failed at least once in one of the conditions.
-
-For the ceiling-case schedule, a record marked `regrade_only` in the index (such as `mode_regrade.json`) does not count as an omission, because it grades stored outputs and schedules no cases.
+Of the six samples that passed before and failed after, two are fidelity faults: an invented actor in `fresh_retry` ("we shortened") and an overstated Raft claim in `open_novice`. Four are style deductions: a throat-clearing lead-in in `budget`, a weak lead-in sentence in `open_incident`, questions repeated at the end of `open_expert`, and over-asking in `ask_owner_gap`. Candidate replies asked six times, and graders marked five of those unneeded. Four of the five are open-question lists inside an ADR or design summary, which graders were told to count as asking. The fifth is the `ask_owner_gap` disagreement described above.
 
 ## Evicted records
 

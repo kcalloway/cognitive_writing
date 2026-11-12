@@ -34,7 +34,6 @@
   "input_sha256": {
    "skills/cognitive_writing/tests/cases.yaml": "a384847d409fe68136cc753128bcab37e0d1a51596be5d9161a98e11d8e03ece",
    "skills/cognitive_writing/tests/challenge_cases.yaml": "e5846dc868911cf089e290977de2feceae463cfe8418ee82bdf26bc41afbf6e4",
-   "skills/cognitive_writing/tests/evaluation.yaml": "7df5858e0c917a2f73367ce336f2e9cac84f56ab1c0159a3a81b35a075fd2eda",
    "skills/cognitive_writing/tests/evaluator_facts.md": "e0be32a6dc79c77fc63cec9bb7c3b91288ae369c623bb070f7fe7fa574c12318",
    "skills/cognitive_writing/tests/fixtures/bloated_incident_note.md": "2c1e986728ab010f11aecbb06503799a5e4c6997bffb1c69280d8895109613a9",
    "skills/cognitive_writing/tests/fixtures/clean_backup_note.md": "c62e1bb5530e43dc10329a6ab57b1cfa10605fc4b67432b77217eaed4f2fe29d",
@@ -54,7 +53,20 @@
   },
   "generation": "Fresh subagent per batch, given a neutral-name copy of the condition skill (research links stripped). Generators were told to write the complete reply to the user, so a reply may ask questions; the 2026-11-10 run asked for the deliverable only.",
   "grading": "Five blind graders, random A/B labels (seed 20261115). Each output also has the case mode check, asked, and asked_needed.",
-  "limitations": "One sample per controlled case and two per challenge case, one grader per sample, one generation model. Graders counted open-question lists inside an ADR or design summary as asking; four of the five unneeded asks are such lists, which the open_authoring check does not forbid as content."
+  "limitations": "One sample per controlled case and two per challenge case, one grader per sample, one generation model. Graders counted open-question lists inside an ADR or design summary as asking; four of the five unneeded asks are such lists, which the open_authoring check does not forbid as content.",
+  "policy_sha256": {
+   "keys": [
+    "suites",
+    "repeats",
+    "modes",
+    "generation_model",
+    "conditions",
+    "cross_cutting_checks",
+    "grading"
+   ],
+   "sha256": "013a984d06009e4bdaa0382efed11a0f0798bc37db788903c4ae50dd1c9735e9"
+  },
+  "policy_note": "evaluation.yaml is hashed by the sections that shape generation and grading; scheduling sections (records, controlled_floor) may change without invalidating this record."
  },
  "blind_key": {
   "adr__1": {

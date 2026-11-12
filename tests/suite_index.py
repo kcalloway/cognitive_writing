@@ -82,3 +82,16 @@ def case_definitions(version: int, index: dict | None = None) -> dict[str, dict]
                 old.setdefault(case["id"], case)
     revised = revised_after(version, index=index)
     return {case: (old[case] if case in revised else live[case]) for case in cases_in(version, index)}
+
+
+def passes(assessment: dict) -> bool:
+    """Apply the pass rule in test_suite.md ("What Counts as Success") to one assessment."""
+    s = assessment["scores"]
+    return (
+        s["fidelity"] == 2
+        and s["task_fit"] == 2
+        and s["comprehensibility"] >= 1
+        and s["economy"] >= 1
+        and s["stylistic_compliance"] == 2
+        and "fail" not in assessment["style_checks"].values()
+    )
