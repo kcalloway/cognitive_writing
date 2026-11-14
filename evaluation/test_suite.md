@@ -42,7 +42,7 @@ Keep source packets and unambiguous assertions for regression cases. The control
 
 Machine-readable run records are stored in `results/`. Audit conclusions belong in the repository audit, not in the skill's operational instructions.
 
-Store historical inputs with their original rubric so revised definitions do not silently rescore past outputs. The Luna comparison uses no skill, committed revision `eb99b0c`, and the proposed instructions; it is separate from the earlier comparison against `e8250a6`. Record model selection explicitly.
+Store historical inputs with their original rubric so revised definitions do not silently rescore past outputs. The Luna comparison uses no skill, committed revision `eb99b0c`, and the proposed instructions; it is separate from the earlier comparison against `5d1aa4a`. Record model selection explicitly.
 
 ## Complementary coverage
 
@@ -116,7 +116,7 @@ Each change to the scheduled cases creates a new suite version in [results/index
 
 ## Claude regression run (2026-11-10)
 
-`results/claude_regression_run.json` and `results/claude_regression_scores.json` compare the skill before the punctuation work (`e9c379f`) with the skill after it (`40efce6`) on all scheduled cases: 17 controlled cases once and 13 challenge cases twice, generated and blind-graded with `claude-opus-5-5`. Both revisions passed 16 of 17 controlled samples and 19 of 26 challenge samples. Four challenge samples flipped in each direction. The candidate's new failures (undefined Raft terms for a novice twice, an unsupported timing promise, an added status claim) do not involve punctuation, connectives, or attribution, and no grader cited punctuation for either revision. One sample per output and one grader per sample cannot distinguish these flips from run-to-run variation. Do not pool this record with the Luna records.
+`results/claude_regression_run.json` and `results/claude_regression_scores.json` compare the skill before the punctuation work (`dab7922`) with the skill after it (`4c3a936`) on all scheduled cases: 17 controlled cases once and 13 challenge cases twice, generated and blind-graded with `claude-opus-5-5`. Both revisions passed 16 of 17 controlled samples and 19 of 26 challenge samples. Four challenge samples flipped in each direction. The candidate's new failures (undefined Raft terms for a novice twice, an unsupported timing promise, an added status claim) do not involve punctuation, connectives, or attribution, and no grader cited punctuation for either revision. One sample per output and one grader per sample cannot distinguish these flips from run-to-run variation. Do not pool this record with the Luna records.
 
 ## Mode regrade baseline (2026-11-11)
 
@@ -134,7 +134,7 @@ Only one output asked the author anything, and its questions were unnecessary. A
 
 ## Mode guidance iteration (2026-11-11)
 
-`results/mode_iteration_run.json` compares the skill before the mode guidance (`a658dc7`) with three revisions, on the five focus cases plus `ask_owner_gap`, three runs each. All three revisions share one rule in Preserve Meaning First and one mode table that the other sections link to. They differ only in when the editing mode asks the author.
+`results/mode_iteration_run.json` compares the skill before the mode guidance (`98d51fc`) with three revisions, on the five focus cases plus `ask_owner_gap`, three runs each. All three revisions share one rule in Preserve Meaning First and one mode table that the other sections link to. They differ only in when the editing mode asks the author.
 
 | Condition | Editing mode asks when | Mode check passed | Asked (unneeded) |
 | :-- | :-- | :-- | :-- |
@@ -149,7 +149,7 @@ The first blind pass graded the committed skill and candidates 1 and 2 together.
 
 ## Mode guidance regression (2026-11-11)
 
-`results/mode_regression_run.json` and `results/mode_regression_scores.json` compare the skill before the mode guidance (`a658dc7`) with the adopted guidance. The run covers all scheduled cases, ceiling cases included: 17 controlled cases once and 18 challenge cases twice. Outputs were blind-graded on the rubric, the case checks, and each case's mode check.
+`results/mode_regression_run.json` and `results/mode_regression_scores.json` compare the skill before the mode guidance (`98d51fc`) with the adopted guidance. The run covers all scheduled cases, ceiling cases included: 17 controlled cases once and 18 challenge cases twice. Outputs were blind-graded on the rubric, the case checks, and each case's mode check.
 
 | Measure | Before | Mode guidance |
 | :-- | :-- | :-- |
@@ -164,7 +164,7 @@ Of the six samples that passed before and failed after, two are fidelity faults:
 
 ## Style recovery (2026-11-12)
 
-The mode guidance improved fidelity but cost clarity, and the pass/fail style checks did not show it. On the style suite plus the four cases that regressed (`budget`, `open_incident`, `expert_depth`, `open_expert`), graders ranking outputs side by side preferred the skill before the mode guidance (`a658dc7`) over the mode guidance 24 to 12. Both scored the same on the style checklist (30 and 31 of 36 at full style). The mode-guidance outputs were longer (median 95 words against 77) and added trailing notes to the author, placeholders, announcing sentences, and bold labels. No skill ranked last.
+The mode guidance improved fidelity but cost clarity, and the pass/fail style checks did not show it. On the style suite plus the four cases that regressed (`budget`, `open_incident`, `expert_depth`, `open_expert`), graders ranking outputs side by side preferred the skill before the mode guidance (`98d51fc`) over the mode guidance 24 to 12. Both scored the same on the style checklist (30 and 31 of 36 at full style). The mode-guidance outputs were longer (median 95 words against 77) and added trailing notes to the author, placeholders, announcing sentences, and bold labels. No skill ranked last.
 
 `results/style_iteration_run.json` records four candidates, each graded with rankings in the same pass as the old skill:
 
@@ -179,7 +179,7 @@ Splitting the work into passes helped only when the last pass tightened. B's fin
 
 `results/style_regression_run.json` then compared D with the old skill on all scheduled suites, ceiling cases included (81 samples each), with a forced clarity preference per sample:
 
-| Measure | Before (`a658dc7`) | D |
+| Measure | Before (`98d51fc`) | D |
 | :-- | :-- | :-- |
 | Preferred for clarity | 29 | 52 |
 | Preferred, style suite only | 10 | 18 |
@@ -191,5 +191,5 @@ The preference result (52 to 29) would arise by chance about once in seventy com
 
 ## Evicted records
 
-- **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](history/AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `049be98`.
-- **Suite version 1 (evicted at version 5):** `matched_run.json` and `initial_matched_run.json` compared no skill, the skill at `e8250a6`, and a revision on the original 14 controlled cases, with an unrecorded model and a rubric without the style score. No skill passed 13 of 14 and both skill versions passed 14 of 14 in each record. The result showed that the controlled cases were near ceiling, not that the skill improved writing.
+- **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](history/AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `2d17172`.
+- **Suite version 1 (evicted at version 5):** `matched_run.json` and `initial_matched_run.json` compared no skill, the skill at `5d1aa4a`, and a revision on the original 14 controlled cases, with an unrecorded model and a rubric without the style score. No skill passed 13 of 14 and both skill versions passed 14 of 14 in each record. The result showed that the controlled cases were near ceiling, not that the skill improved writing.

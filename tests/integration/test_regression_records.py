@@ -105,7 +105,7 @@ class ModeRegressionRecordTests(ClaudeRegressionRecordTests):
         """The candidate is the skill this record pins; the control names its commit."""
         meta = self.run["metadata"]
         self.assertEqual(meta["instruction_sha256"]["candidate"], meta["source_sha256"])
-        self.assertIn("a658dc7", meta["conditions"]["control"])
+        self.assertIn("98d51fc", meta["conditions"]["control"])
         self.assertEqual(set(meta["instruction_sha256"]["control"]), set(meta["source_sha256"]))
 
     def test_every_output_has_a_mode_grade(self) -> None:
@@ -140,7 +140,7 @@ class StyleRegressionRecordTests(ModeRegressionRecordTests):
         """The candidate is the pinned skill; the control names its commit and may lack files added since."""
         meta = self.run["metadata"]
         self.assertEqual(meta["instruction_sha256"]["candidate"], meta["source_sha256"])
-        self.assertIn("a658dc7", meta["conditions"]["control"])
+        self.assertIn("98d51fc", meta["conditions"]["control"])
         self.assertLessEqual(set(meta["instruction_sha256"]["control"]), set(meta["source_sha256"]))
 
     def test_every_sample_has_one_preference(self) -> None:

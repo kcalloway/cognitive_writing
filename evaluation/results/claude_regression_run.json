@@ -5,8 +5,8 @@
     "grading_model": "claude-opus-5-5",
     "purpose": "Regression check of the punctuation and attribution changes against the skill before them.",
     "conditions": {
-      "control": "Skill at e9c379f",
-      "candidate": "Skill at 40efce6"
+      "control": "Skill at dab7922",
+      "candidate": "Skill at 4c3a936"
     },
     "instruction_sha256": {
       "control": {

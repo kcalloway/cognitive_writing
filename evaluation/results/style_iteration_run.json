@@ -30,7 +30,7 @@
     "description": "No skill"
    },
    "before": {
-    "description": "Skill at a658dc7, before the mode guidance",
+    "description": "Skill at 98d51fc, before the mode guidance",
     "copy_sha256": {
      "SKILL.md": "3ab422908a731dfd6fbba0176a7c4f70784ca79e3cb608599b6e5c02c0bac29e",
      "references/de_zombification.md": "06609f7ac432e5631251939613f7d423f2314308015fd2f4f8099190f8b7cd82",
@@ -40,7 +40,7 @@
     }
    },
    "current": {
-    "description": "Skill at 76ca334 (mode guidance)",
+    "description": "Skill at e1e79f9 (mode guidance)",
     "copy_sha256": {
      "SKILL.md": "660c95362305d7e3a1a5b6fb8a6aad00af834e59f820d28fe0c275c0c0cabc62",
      "references/de_zombification.md": "06609f7ac432e5631251939613f7d423f2314308015fd2f4f8099190f8b7cd82",

@@ -4,7 +4,7 @@
     "generation_model": "claude-opus-5-5",
     "grading_model": "claude-opus-5-5",
     "conditions": {
-      "committed": "Skill at e9c379f",
+      "committed": "Skill at dab7922",
       "candidate": "Working-tree skill with punctuation guidance, split-sentence connective and attribution guidance, and an attribution rule under Preserve Meaning"
     },
     "source_sha256": {
@@ -24,7 +24,7 @@
       "Each condition-repetition ran in one fresh agent context covering all four cases.",
       "Graded by the orchestrating model, which knew the condition labels; not blind.",
       "Generation model differs from the gpt-5.6-luna records; do not pool results.",
-      "Committed-condition outputs are reused from the e9c379f comparison; only candidate outputs were regenerated.",
+      "Committed-condition outputs are reused from the dab7922 comparison; only candidate outputs were regenerated.",
       "The reference's attribution example uses 'citing', the same verb as punct_dash_tangle; a pass there may reflect the example rather than general transfer.",
       "Four candidate revisions were run in sequence (two samples each); only the last is recorded. On punct_dash_tangle check 4: connective rule only 1/2; plus split-sentence attribution example 1/2; Preserve Meaning attribution rule alone 0/2 (kept 'citing', dropped the contrast); both together 2/2. Samples this small cannot separate these revisions from chance."
     ]

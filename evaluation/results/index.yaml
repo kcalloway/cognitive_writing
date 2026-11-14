@@ -70,7 +70,7 @@ records:
 - run: mode_regression_run.json
   suite_version: 5
   date: 2026-11-11
-  note: Full scheduled suites including the ceiling cases; control a658dc7, candidate the mode guidance.
+  note: Full scheduled suites including the ceiling cases; control 98d51fc, candidate the mode guidance.
   files: [mode_regression_run.json, mode_regression_scores.json]
 - run: style_iteration_run.json
   suite_version: 6
@@ -85,6 +85,6 @@ records:
 - run: style_regression_run.json
   suite_version: 6
   date: 2026-11-12
-  note: Full scheduled suites including the ceiling cases and the style suite; control a658dc7, candidate the
+  note: Full scheduled suites including the ceiling cases and the style suite; control 98d51fc, candidate the
     style recovery. Adds a forced clarity preference per sample.
   files: [style_regression_run.json, style_regression_scores.json]

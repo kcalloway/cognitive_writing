@@ -5,7 +5,7 @@
   "grading_model": "claude-opus-5-5",
   "purpose": "Full-suite regression of the writing-mode guidance (shared Preserve Meaning rule, mode table, narrowed asking) against the skill before it, including the ceiling cases.",
   "conditions": {
-   "control": "Skill at a658dc7",
+   "control": "Skill at 98d51fc",
    "candidate": "Skill with the mode guidance (candidate_3 of mode_iteration_run.json), committed with this record"
   },
   "instruction_sha256": {
