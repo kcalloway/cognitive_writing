@@ -8,7 +8,7 @@ The added prompts restore decisions the controlled prompts had supplied: whether
 
 The shared checklist separately records connected reasoning, scannable distinct items, ordered procedures, purposeful formatting, compressed uncertainty, direct sentences, audience depth, and restrained editing. Every check receives pass, fail, or not_applicable. Failed and inapplicable checks require an explanation. Any style failure rules out a full style score. Exact heading vocabulary, universal active voice, and unconditional bans on lists or tables are not requirements.
 
-[Evaluation policy](evaluation/evaluation.yaml) selects both suites and repetition counts. [Challenge cases](evaluation/challenge_cases.yaml) contain the new requests and assertions. The [protocol](evaluation/test_suite.md) distinguishes editorial judgments from repository checks.
+[Evaluation policy](../evaluation.yaml) selects both suites and repetition counts. [Challenge cases](../challenge_cases.yaml) contain the new requests and assertions. The [protocol](../test_suite.md) distinguishes editorial judgments from repository checks.
 
 ## Execution
 
@@ -99,6 +99,6 @@ The baseline connects the chain but adds a recommendation to measure the connect
 
 ## Evidence and verification
 
-[Complete outputs and provenance](evaluation/results/expanded_luna_run.json) retain the 129 outputs, prompts, source hashes, repetition numbers, and blinding key. [Complete assessments](evaluation/results/expanded_luna_scores.json) retain all scores, individual style judgments, and evidence. Earlier run files remain unchanged.
+[Complete outputs and provenance](../results/expanded_luna_run.json) retain the 129 outputs, prompts, source hashes, repetition numbers, and blinding key. [Complete assessments](../results/expanded_luna_scores.json) retain all scores, individual style judgments, and evidence. Earlier run files remain unchanged.
 
 Repository tests check preserved cases, paired source fixtures, fresh material, the complete condition/repetition matrix, exact generation inputs, source hashes, unchanged historical outputs, assessment coverage, and scoring/checklist consistency. They do not turn behavioral failures into passing writing results. All 34 repository checks passed, as did the skill validator. Run `python3 -m unittest discover -s tests -v` from the repository root.

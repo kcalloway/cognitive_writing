@@ -191,5 +191,5 @@ The preference result (52 to 29) would arise by chance about once in seventy com
 
 ## Evicted records
 
-- **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](../AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `049be98`.
+- **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](history/AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `049be98`.
 - **Suite version 1 (evicted at version 5):** `matched_run.json` and `initial_matched_run.json` compared no skill, the skill at `e8250a6`, and a revision on the original 14 controlled cases, with an unrecorded model and a rubric without the style score. No skill passed 13 of 14 and both skill versions passed 14 of 14 in each record. The result showed that the controlled cases were near ceiling, not that the skill improved writing.

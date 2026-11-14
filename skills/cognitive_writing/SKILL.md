@@ -1,5 +1,5 @@
 ---
-name: cognitive-writing-skill
+name: cognitive-writing
 description: Draft or edit explanatory, technical, and decision-oriented prose for clarity while preserving meaning, evidence, and the author's intent. Use when the user requests clearer writing or audience adaptation; preserve requested genres and formats. Not a substitute for subject-matter research or fact-checking.
 ---
 

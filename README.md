@@ -48,14 +48,14 @@ npx skills add kcalloway/cognitive-writing
 
 **Manual:** copy `skills/cognitive_writing/` into your host's skills directory, such as `~/.claude/skills/`. For claude.ai, zip that directory and upload it as a custom skill.
 
-The host loads the skill for writing and editing requests that match its description. In Claude Code you can also call it directly as `/cognitive-writing:cognitive-writing-skill`.
+The host loads the skill for writing and editing requests that match its description. In Claude Code you can also call it directly as `/cognitive-writing:cognitive-writing`.
 
 ## Repository layout
 
 | Path | Contents |
 | :-- | :-- |
 | `skills/cognitive_writing/` | The skill: `SKILL.md`, the reference guides it loads when needed, and the research it is based on. Only this directory is installed. |
-| `evaluation/` | Behavioral test cases, fixtures, grading policy, and recorded runs. [test_suite.md](evaluation/test_suite.md) describes the protocol and every result. |
+| `evaluation/` | Behavioral test cases, fixtures, grading policy, and recorded runs. [test_suite.md](evaluation/test_suite.md) describes the protocol and every result. Reports on the earliest runs are in `evaluation/history/`. |
 | `tests/` | Python checks for the skill's assets and the integrity of recorded runs. |
 | `project_management/` | [Open issues](project_management/revision_issues.md) being considered for future revisions. |
 
