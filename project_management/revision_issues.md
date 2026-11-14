@@ -1,6 +1,6 @@
 # Revision Issues
 
-Issues that may call for a change to the skill, its tests, or the evaluation method. Each entry says what we saw, where the evidence is, and what would resolve it. Results and methods themselves live in [the test suite notes](../skills/cognitive_writing/tests/test_suite.md); this file tracks only what is still open.
+Issues that may call for a change to the skill, its tests, or the evaluation method. Each entry says what we saw, where the evidence is, and what would resolve it. Results and methods themselves live in [the test suite notes](../evaluation/test_suite.md); this file tracks only what is still open.
 
 **Status values:** *open* (needs a decision or a change), *watch* (seen once; act if it recurs), *planned* (agreed, not started), *deferred* (agreed to wait).
 

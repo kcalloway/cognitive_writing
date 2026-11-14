@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "cognitive-writing",
+  "owner": {
+    "name": "kcalloway",
+    "url": "https://github.com/kcalloway"
+  },
+  "description": "Install the cognitive writing skill as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "cognitive-writing",
+      "source": "./",
+      "description": "Draft or edit explanatory, technical, and decision-oriented prose for clarity without changing what it claims.",
+      "license": "MIT",
+      "keywords": ["writing", "editing", "clarity", "technical-writing", "prose"]
+    }
+  ]
+}

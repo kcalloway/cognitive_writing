@@ -7,7 +7,7 @@ import unittest
 
 import yaml
 
-from suite_index import case_definitions, record, record_cases
+from suite_index import LEGACY_TESTS, TESTS, resolve, case_definitions, record, record_cases
 
 
 class ExpandedRecordTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class ExpandedRecordTests(unittest.TestCase):
     def setUp(self) -> None:
         """Load the policy, output matrix, and anonymous assessments."""
         self.root = Path(__file__).resolve().parents[2]
-        self.directory = self.root / "skills/cognitive_writing/tests"
+        self.directory = TESTS
         self.policy = yaml.safe_load((self.directory / "evaluation.yaml").read_text())
         covered = record_cases("expanded_luna_run.json")
         defined = case_definitions(record("expanded_luna_run.json")["suite_version"])
@@ -63,10 +63,10 @@ class ExpandedRecordTests(unittest.TestCase):
         hashes = self.run["metadata"]["source_sha256"]
         snapshot = json.loads((self.directory / "results/luna_inputs.json").read_text())["instructions"]
         snapshot |= json.loads((self.directory / "results/suite_snapshots.json").read_text())["files"]
-        policy_then = yaml.safe_load(snapshot["skills/cognitive_writing/tests/evaluation.yaml"])
+        policy_then = yaml.safe_load(snapshot[LEGACY_TESTS + "evaluation.yaml"])
         required = {
             "skills/cognitive_writing/SKILL.md",
-            *(str((self.directory / name).relative_to(self.root)) for name in (
+            *(LEGACY_TESTS + name for name in (
                 *policy_then["suites"], "evaluation.yaml", "evaluator_facts.md",
             )),
         }
@@ -75,7 +75,7 @@ class ExpandedRecordTests(unittest.TestCase):
             with self.subTest(path=relative):
                 content = (
                     snapshot[relative].encode() if relative in snapshot
-                    else (self.root / relative).read_bytes()
+                    else resolve(relative).read_bytes()
                 )
                 self.assertEqual(hashlib.sha256(content).hexdigest(), expected)
 

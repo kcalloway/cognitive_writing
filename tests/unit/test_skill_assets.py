@@ -7,6 +7,8 @@ from urllib.parse import urlsplit
 
 import yaml
 
+from suite_index import TESTS
+
 
 class SkillAssetTests(unittest.TestCase):
     """Check that the skill can be loaded and its evaluation inputs are usable."""
@@ -15,7 +17,7 @@ class SkillAssetTests(unittest.TestCase):
         """Locate resources relative to this test file."""
         self.root = Path(__file__).resolve().parents[2]
         self.skill = self.root / "skills/cognitive_writing"
-        self.config = yaml.safe_load((self.skill / "tests/cases.yaml").read_text())
+        self.config = yaml.safe_load((TESTS / "cases.yaml").read_text())
 
     def test_frontmatter_is_discoverable(self) -> None:
         """Require supported identity fields with a valid invocation name."""
@@ -51,11 +53,11 @@ class SkillAssetTests(unittest.TestCase):
 
     def test_fixtures_are_present_and_contained(self) -> None:
         """Reject missing or out-of-tree fixture inputs."""
-        fixture_root = (self.skill / "tests/fixtures").resolve()
+        fixture_root = (TESTS / "fixtures").resolve()
         targets = tuple(case["fixture"] for case in self.config["cases"] if "fixture" in case)
         self.assertTrue(targets)
         for target in targets:
-            path = (self.skill / "tests" / target).resolve()
+            path = (TESTS / target).resolve()
             with self.subTest(fixture=target):
                 self.assertTrue(path.is_relative_to(fixture_root))
                 self.assertTrue(path.read_text().strip())

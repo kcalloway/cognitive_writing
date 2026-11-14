@@ -6,7 +6,7 @@ import unittest
 
 import yaml
 
-from suite_index import TESTS, cases_in, ceiling_cases, comparable, load, record_cases, revised_after
+from suite_index import LEGACY_TESTS, TESTS, cases_in, ceiling_cases, comparable, load, record_cases, revised_after
 
 
 class RecordIndexTests(unittest.TestCase):
@@ -59,7 +59,7 @@ class RecordIndexTests(unittest.TestCase):
                 with self.subTest(path=relative, case=case["id"]):
                     if case["id"] not in revised:
                         self.assertEqual(self.live[case["id"]], case)
-        old_policy = yaml.safe_load(snapshot["skills/cognitive_writing/tests/evaluation.yaml"])
+        old_policy = yaml.safe_load(snapshot[LEGACY_TESTS + "evaluation.yaml"])
         for key in ("cross_cutting_checks", "grading"):
             with self.subTest(key=key):
                 self.assertEqual(self.policy[key], old_policy[key])

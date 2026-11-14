@@ -6,7 +6,16 @@ import json
 
 import yaml
 
-TESTS = Path(__file__).resolve().parents[1] / "skills/cognitive_writing/tests"
+ROOT = Path(__file__).resolve().parents[1]
+TESTS = ROOT / "evaluation"
+LEGACY_TESTS = "skills/cognitive_writing/tests/"
+
+
+def resolve(recorded: str) -> Path:
+    """Return the current file for a path as a record wrote it; the suite moved out of the skill directory."""
+    if recorded.startswith(LEGACY_TESTS):
+        return TESTS / recorded.removeprefix(LEGACY_TESTS)
+    return ROOT / recorded
 
 
 def load() -> dict:

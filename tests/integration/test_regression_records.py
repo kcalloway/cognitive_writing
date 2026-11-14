@@ -7,7 +7,7 @@ import unittest
 
 import yaml
 
-from suite_index import ceiling_cases, passes, record, record_cases
+from suite_index import TESTS, resolve, ceiling_cases, passes, record, record_cases
 
 
 class ClaudeRegressionRecordTests(unittest.TestCase):
@@ -19,7 +19,7 @@ class ClaudeRegressionRecordTests(unittest.TestCase):
     def setUp(self) -> None:
         """Load the policy, run, and assessments."""
         self.root = Path(__file__).resolve().parents[2]
-        self.tests = self.root / "skills/cognitive_writing/tests"
+        self.tests = TESTS
         self.policy = yaml.safe_load((self.tests / "evaluation.yaml").read_text())
         covered = record_cases(self.RUN)
         self.suites = {
@@ -51,7 +51,7 @@ class ClaudeRegressionRecordTests(unittest.TestCase):
             path: text for path, text in snapshots["files"].items() if snapshots["as_of_version"][path] >= version
         }
         for relative, expected in self.run["metadata"]["input_sha256"].items():
-            content = snapshot[relative].encode() if relative in snapshot else (self.root / relative).read_bytes()
+            content = snapshot[relative].encode() if relative in snapshot else resolve(relative).read_bytes()
             with self.subTest(path=relative):
                 self.assertEqual(hashlib.sha256(content).hexdigest(), expected)
 

@@ -61,7 +61,7 @@ Keep the skill fixed during this test. Report both repetitions, including failur
 
 ## Punctuation cases
 
-The four `punct_` cases in [challenge_cases.yaml](challenge_cases.yaml) test whether punctuation marks sentence structure unambiguously. They block the list escape (a bulleted list hides comma overload rather than fixing it), test a house style that forbids dashes, and include a clear passage to catch over-correction. The guidance they test is qualitative, not empirical (see [qualitative best practices](../research/qualitative_best_practices.md)). They ran first as a separate probe, recorded in `results/punctuation_probe_run.json` and `results/punctuation_probe_scores.json`. That record is tied by hash to the live skill, so changing the skill fails its check until a fresh run is recorded.
+The four `punct_` cases in [challenge_cases.yaml](challenge_cases.yaml) test whether punctuation marks sentence structure unambiguously. They block the list escape (a bulleted list hides comma overload rather than fixing it), test a house style that forbids dashes, and include a clear passage to catch over-correction. The guidance they test is qualitative, not empirical (see [qualitative best practices](../skills/cognitive_writing/research/qualitative_best_practices.md)). They ran first as a separate probe, recorded in `results/punctuation_probe_run.json` and `results/punctuation_probe_scores.json`. That record is tied by hash to the live skill, so changing the skill fails its check until a fresh run is recorded.
 
 ## Writing modes
 
@@ -81,7 +81,7 @@ In a single-turn run, asking means a question to the author in the reply. The ru
 
 `style_cases.yaml` (suite version 6) was added after the mode regression showed style faults that the suite measured poorly. The case checks had mostly tested fidelity and restraint, and only about 12 of 107 required better prose.
 
-Selection is systematic. The file's `taxonomy` lists 30 faults that the [research synthesis](../research/cognitive_science_for_clear_writing.md) or the skill's style rules name, grouped as follows:
+Selection is systematic. The file's `taxonomy` lists 30 faults that the [research synthesis](../skills/cognitive_writing/research/cognitive_science_for_clear_writing.md) or the skill's style rules name, grouped as follows:
 - working-memory load (A);
 - information order (B);
 - word choice and agency (C);
@@ -172,7 +172,7 @@ The mode guidance improved fidelity but cost clarity, and the pass/fail style ch
 | :-- | :-- | :-- |
 | A | State each assumption once where it applies; no announcing, closing recap, or note when context settles the reading | Recovered about half the gap (mean rank 2.33 against 2.00 before and 3.00 current) |
 | B | A, plus five passes: plan, write, check meaning, edit for style, recheck changed claims | Most faithful (35 of 36 mode checks) but stiffer (mean rank 2.67) |
-| C | A, plus the mode table moved to [writing modes](../references/writing_modes.md), consulted when a fact is missing or before asking; placeholders only where the user fills them in | Best checklist pass rate (34 of 36), mean rank 2.67 |
+| C | A, plus the mode table moved to [writing modes](../skills/cognitive_writing/references/writing_modes.md), consulted when a fact is missing or before asking; placeholders only where the user fills them in | Best checklist pass rate (34 of 36), mean rank 2.67 |
 | D | C, plus three passes: write, check meaning, tighten (no recheck after tightening) | Tied the old skill head to head, 18 to 18, with 35 of 36 mode checks against 30; adopted |
 
 Splitting the work into passes helped only when the last pass tightened. B's final recheck pulled wording back toward the source.
@@ -191,5 +191,5 @@ The preference result (52 to 29) would arise by chance about once in seventy com
 
 ## Evicted records
 
-- **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](../../../AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `049be98`.
+- **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](../AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `049be98`.
 - **Suite version 1 (evicted at version 5):** `matched_run.json` and `initial_matched_run.json` compared no skill, the skill at `e8250a6`, and a revision on the original 14 controlled cases, with an unrecorded model and a rubric without the style score. No skill passed 13 of 14 and both skill versions passed 14 of 14 in each record. The result showed that the controlled cases were near ceiling, not that the skill improved writing.

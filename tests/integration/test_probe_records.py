@@ -7,7 +7,7 @@ import unittest
 
 import yaml
 
-from suite_index import case_definitions, record, record_cases
+from suite_index import TESTS, resolve, case_definitions, record, record_cases
 
 
 class PunctuationProbeRecordTests(unittest.TestCase):
@@ -17,7 +17,7 @@ class PunctuationProbeRecordTests(unittest.TestCase):
         """Load the probe cases, outputs, and assessments."""
         self.root = Path(__file__).resolve().parents[2]
         self.skill = self.root / "skills/cognitive_writing"
-        self.tests = self.skill / "tests"
+        self.tests = TESTS
         covered = record_cases("punctuation_probe_run.json")
         defined = case_definitions(record("punctuation_probe_run.json")["suite_version"])
         self.cases = [defined[case] for case in sorted(covered)]
@@ -36,7 +36,7 @@ class PunctuationProbeRecordTests(unittest.TestCase):
         self.assertTrue(inputs)
         for relative, expected in inputs.items():
             with self.subTest(path=relative):
-                content = snapshot[relative].encode() if relative in snapshot else (self.root / relative).read_bytes()
+                content = snapshot[relative].encode() if relative in snapshot else resolve(relative).read_bytes()
                 self.assertEqual(hashlib.sha256(content).hexdigest(), expected)
 
     def test_prompts_match_case_sources(self) -> None:
