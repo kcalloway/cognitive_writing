@@ -189,6 +189,24 @@ Splitting the work into passes helped only when the last pass tightened. B's fin
 
 The preference result (52 to 29) would arise by chance about once in seventy comparisons of equal skills (two-sided sign test, p = 0.014). The other rows point the same way but are individually within run-to-run variation. Eleven samples passed only under the old skill. Three repeat known issues: a novice Raft explanation that says a leader keeps its role only while it reaches a majority (`novice`, `open_novice`), and an adoption gate in `expert_depth`. Two are technical overclaims (`open_persuasion`, `open_plain_answer`). The other six are style deductions: three repeated points, a stacked hedge, a decorative bold sentence, and an unneeded question in `style_hidden_actors`. The ceiling case `plain_answer` failed under the old skill and left the list.
 
+## Reviewers and a manager (2026-11-13)
+
+Under D, one agent writes, checks its own meaning, and tightens, and whichever check runs last decides the result. This iteration tested a split: reviewers report problems without rewriting, and only a manager changes the text. A meaning reviewer sees the request, the source, and the draft. A cold reader sees only the draft and one line naming its reader and task. `results/manager_iteration_run.json` stores the candidate skill text and role briefs, every output, both review reports for each draft, the grades, and the rankings.
+
+Three conditions ran on 13 cases where D had struggled (seven from earlier regressions and six style cases), two repeats each:
+
+| Measure | D | Roles in one agent | Roles as subagents |
+| :-- | :-- | :-- | :-- |
+| All checks passed (of 26) | 11 | 13 | 21 |
+| Mode check passed | 23 | 23 | 26 |
+| Full style score | 15 | 14 | 21 |
+| Mean clarity rank (1 is clearest) | 2.04 | 2.38 | 1.58 |
+| Subagent tokens per 13-case repeat | about 56k | about 57k | about 208k |
+
+Paired with D on the same drafts, the subagent version passed 10 samples that D failed and failed none that D passed (two-sided sign test, p = 0.002). Graders ranked it clearer in 18 of 26 samples (p = 0.076). Its meaning reviewer caught both recurring faults that appeared under D: "No throughput benchmark exists" where the facts say none is known (`adr`), and an added adoption gate (`expert_depth`). Taking the roles in one agent did not help; that agent found little to fix in its own draft and ranked less clear than D. The gain appears to come from reviewers working with less context, not from the extra steps.
+
+Limits: the cases were chosen for D's weaknesses, with one grader per sample. The meaning reviewer's list and the graders' mode check both derive from the skill's shared rule. The orchestrator, not the writing agent, launched the subagents. The run was rebuilt from subagent transcripts after its scratch directory was cleared; the rebuilt aggregates match those reported at the time. A full regression of D against the subagent version, with a second grader on disagreements, is the next step.
+
 ## Evicted records
 
 - **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](history/AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `2d17172`.

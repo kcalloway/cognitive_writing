@@ -20,6 +20,7 @@ Issues that may call for a change to the skill, its tests, or the evaluation met
 | 12 | Two-turn harness with a simulated author | Test harness | deferred |
 | 13 | Single grader and small samples | Evaluation method | open |
 | 14 | Pass/fail style checks missed a clarity regression | Evaluation method | resolved |
+| 15 | Separate reviewers and a manager | Skill guidance | open |
 
 ## Skill guidance
 
@@ -117,3 +118,9 @@ Issues that may call for a change to the skill, its tests, or the evaluation met
 
 **Resolution:** style comparisons now include a blind side-by-side ranking or forced preference per sample, recorded with the grades (`results/style_iteration_run.json`, `results/style_regression_run.json`). The adopted guidance won that comparison 52 to 29 against the older skill (see the style recovery section of the test suite notes). Keep the preference in every future regression; the checklist stays as the floor.
 
+
+### 15. Separate reviewers and a manager
+
+**Seen:** in `results/manager_iteration_run.json`, reviewer subagents (a meaning reviewer with the source, a cold reader with only the draft) and a manager that alone rewrites raised all-checks passes from 11 to 21 of 26 over the adopted skill, and ranked clearer in 18 of 26. It fixed issues 1 and 4 where they appeared. The same roles taken by one agent did not help. Cost was about 3.7 times the tokens.
+
+**Next:** a full regression of the adopted skill against the subagent version, with a second grader on disagreements. If it holds, add the roles as a reference file that the skill uses only when subagents are available and the reply is a document, edit, or decision, and keep the current passes otherwise.

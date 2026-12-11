@@ -88,3 +88,12 @@ records:
   note: Full scheduled suites including the ceiling cases and the style suite; control 98d51fc, candidate the
     style recovery. Adds a forced clarity preference per sample.
   files: [style_regression_run.json, style_regression_scores.json]
+- run: manager_iteration_run.json
+  suite_version: 6
+  cases: [adr, open_incident, open_restructure, persuasion, open_novice, novice, expert_depth,
+    style_caveat_sprawl, style_padded_email, style_dense_cluster, style_buried_request, style_hidden_actors,
+    style_unknowns_brief]
+  date: 2026-11-13
+  note: Review-and-manager iteration on cases the adopted skill struggled with; current skill, the roles in one
+    agent, and the roles as separate subagents, with clarity rankings. Rebuilt from subagent transcripts.
+  files: [manager_iteration_run.json]

@@ -124,15 +124,17 @@ if __name__ == "__main__":
 class StyleIterationRecordTests(unittest.TestCase):
     """Tie the style iteration's outputs, grades, and rankings to each other and to the live cases."""
 
+    RUN = "style_iteration_run.json"
+
     def setUp(self) -> None:
         """Load the record and the live case definitions."""
-        self.run = json.loads((TESTS / "results/style_iteration_run.json").read_text())
+        self.run = json.loads((TESTS / "results" / self.RUN).read_text())
         self.meta = self.run["metadata"]
-        self.cases = case_definitions(record("style_iteration_run.json")["suite_version"])
+        self.cases = case_definitions(record(self.RUN)["suite_version"])
 
     def test_index_tags_the_cases(self) -> None:
         """The index entry covers exactly the cases run."""
-        self.assertEqual(record_cases("style_iteration_run.json"), set(self.meta["cases"]))
+        self.assertEqual(record_cases(self.RUN), set(self.meta["cases"]))
 
     def test_every_condition_has_every_case_and_repeat(self) -> None:
         """One non-empty output per condition, case, and repeat."""
@@ -169,3 +171,26 @@ class StyleIterationRecordTests(unittest.TestCase):
                 for index, passed in enumerate(g["case_checks"]):
                     if not passed:
                         self.assertTrue(str(g["case_check_evidence"].get(str(index), "")).strip())
+
+
+class ManagerIterationRecordTests(StyleIterationRecordTests):
+    """The review-and-manager iteration: same checks, plus reviews tied to the drafts they reviewed."""
+
+    RUN = "manager_iteration_run.json"
+
+    def test_every_team_draft_has_both_reviews(self) -> None:
+        """Each team output revised a stored current draft that has a reader line and both reports."""
+        drafts = {(o["case_id"], o["repeat"]): sha(o["text"]) for o in self.run["outputs"] if o["condition"] == "current"}
+        reviews = {(r["case_id"], r["repeat"]): r for r in self.run["reviews"]}
+        self.assertEqual(set(reviews), {(c, rep) for c in self.meta["cases"] for rep in (1, 2)})
+        for k, r in reviews.items():
+            with self.subTest(sample=k):
+                self.assertEqual(r["draft_sha256"], drafts[k])
+                self.assertTrue(all(r[f].strip() for f in ("reader_line", "meaning_report", "cold_report")))
+
+    def test_candidate_files_match_their_hashes(self) -> None:
+        """The stored candidate text is the text the manager conditions were given."""
+        copied = self.meta["conditions"]["single_manager"]["copy_sha256"]
+        for path, text in self.meta["candidate_files"].items():
+            with self.subTest(path=path):
+                self.assertEqual(sha(text), copied[path])
