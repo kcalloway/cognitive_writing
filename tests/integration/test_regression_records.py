@@ -214,3 +214,33 @@ class SelfLaunchRegressionRecordTests(ManagerRegressionRecordTests):
         for case, roles in launches.items():
             with self.subTest(case=case):
                 self.assertTrue(all(roles.get(r, 0) >= 1 for r in ("meaning_reviewer", "cold_reader", "manager")))
+
+
+class PassSelectionRecordTests(unittest.TestCase):
+    """The pass-selection check: default requests launch every role, low-fidelity requests launch none."""
+
+    def setUp(self) -> None:
+        """Load the record."""
+        self.run = json.loads((TESTS / "results/pass_selection_run.json").read_text())
+
+    def test_index_tags_the_cases_run(self) -> None:
+        """The index entry covers exactly the cases run."""
+        self.assertEqual(record_cases("pass_selection_run.json"), set(self.run["metadata"]["cases"]))
+
+    def test_each_output_has_its_prompt(self) -> None:
+        """Every case ran under both conditions, and the low-fidelity prompt only adds the request line."""
+        prompts = {p["id"]: p["prompt"] for p in self.run["prompts"]}
+        self.assertEqual(set(prompts), {o["sample_id"] for o in self.run["outputs"]})
+        for case in self.run["metadata"]["cases"]:
+            with self.subTest(case=case):
+                self.assertEqual(prompts[f"{case}__low"], "Low-fidelity pass, please.\n\n" + prompts[f"{case}__default"])
+
+    def test_launches_match_the_requested_pass(self) -> None:
+        """Default writers launched all three roles; low-fidelity writers launched no subagents."""
+        for out in self.run["outputs"]:
+            with self.subTest(sample=out["sample_id"]):
+                launches = out["subagent_launches"]
+                if out["condition"] == "low":
+                    self.assertEqual(launches, [])
+                else:
+                    self.assertEqual(len(launches), 3)

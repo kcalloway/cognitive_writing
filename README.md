@@ -22,9 +22,28 @@ The core rule is **preserve meaning first**: a rewrite may not invent actors, dr
 
 Within that constraint, the skill fits depth to the reader (novice, expert, or mixed) and format to the task, e.g. finding a fact, following steps, making a decision, or evaluating an argument. At the sentence level it makes actors and relations explicit, keeps references unambiguous, compresses stacked hedges, and uses punctuation to mark structure the reader can't infer.
 
-It works in passes: write, check meaning, then tighten. Tightening comes last because checking accuracy tends to leave the text padded with caveats (in testing, a variant that rechecked meaning after tightening was more faithful but read stiffer). When the host can run subagents, the skill hands the checking to separate agents instead: a meaning reviewer compares the draft with its source, a cold reader sees only the draft and its intended reader, and a manager that did not write the draft decides what to change. In a full test this cut unsupported claims (full fidelity in 79 of 81 samples against 71), at about four times the token cost; its effect on clarity was too small to measure.
+It works in passes: write, check meaning, then tighten. Tightening comes last because checking accuracy tends to leave the text padded with caveats (in testing, a variant that rechecked meaning after tightening was more faithful but read stiffer).
 
 It is not a fact-checker or a substitute for subject-matter research.
+
+## Low- and high-fidelity passes
+
+The checking can be done in one of two ways:
+
+| Pass | Who checks the draft | Cost |
+| :-- | :-- | :-- |
+| Low fidelity | The writing agent checks its own draft for meaning, then tightens it. | One agent |
+| High fidelity | Three subagents. A meaning reviewer compares the draft with its source, a cold reader sees only the draft and its intended reader, and a manager that did not write the draft decides what to change. | About four times the tokens |
+
+When the host can run subagents (Claude Code can), the high-fidelity pass is the default for everything except a one-line answer. In a full test it cut unsupported claims: 79 of 81 samples kept full fidelity, against 71 for the low-fidelity pass. Its effect on clarity was too small to measure.
+
+To choose a pass, say so in the request:
+
+```text
+Low-fidelity pass, please. Tighten this update for the team channel: ...
+```
+
+Asking for a high-fidelity pass applies it to a one-line answer too. The skill falls back to the low-fidelity pass when the host cannot run subagents or a launch fails, for example because too many subagents are already running.
 
 ## Install
 

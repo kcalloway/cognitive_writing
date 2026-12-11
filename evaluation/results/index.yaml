@@ -116,3 +116,10 @@ records:
   note: Full scheduled suites including the ceiling cases; control the skill before the review roles (outputs reused),
     candidate the adopted skill with writers launching their own reviewers and manager. Second grader on pass splits.
   files: [self_launch_regression_run.json, self_launch_regression_scores.json]
+- run: pass_selection_run.json
+  suite_version: 6
+  cases: [expert_depth, fresh_clear, style_padded_email]
+  date: 2026-12-11
+  note: Ungraded check that writers use the high-fidelity pass by default and the low-fidelity pass when the request
+    asks for it; quality of each pass comes from self_launch_regression_run.json.
+  files: [pass_selection_run.json]

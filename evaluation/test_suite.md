@@ -251,6 +251,12 @@ Fidelity is the gain that holds: 9 samples scored full fidelity only under the a
 
 The host allows at most 20 concurrent subagents. When seven writers ran at once, three batches could not launch their reviewers and fell back to checking their own drafts, as the skill allows; those batches were rerun one at a time. The losses under the adopted skill were scattered: an added number (`optional_learning`), text addressed to the requester inside an ADR (`adr`), over-editing a clear draft (`fresh_clear`), repetition, a preface of caveats, and undefined terms.
 
+### Low- and high-fidelity passes (2026-12-11)
+
+The skill now names its two ways of checking a draft. The **low-fidelity pass** is the write, check, and tighten passes done by the writer alone; the **high-fidelity pass** uses the review roles. The high-fidelity pass stays the default when subagents are available, and a request can ask for the low-fidelity pass. A failed subagent launch now falls back to the low-fidelity pass explicitly.
+
+`results/pass_selection_run.json` checks only that writers pick the requested pass. Three cases (`expert_depth`, `fresh_clear`, `style_padded_email`) ran once unchanged and once preceded by "Low-fidelity pass, please." Counted from the writer transcripts, all three default writers launched a meaning reviewer, a cold reader, and a manager, and all three low-fidelity writers launched none. The outputs are not graded: the self-launched regression above already compares the two passes, since its control is the low-fidelity pass.
+
 ## Evicted records
 
 - **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](history/AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `2d17172`.
