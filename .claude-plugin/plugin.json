@@ -6,8 +6,8 @@
     "name": "kcalloway",
     "url": "https://github.com/kcalloway"
   },
-  "homepage": "https://github.com/kcalloway/cognitive-writing",
-  "repository": "https://github.com/kcalloway/cognitive-writing",
+  "homepage": "https://github.com/kcalloway/cognitive_writing",
+  "repository": "https://github.com/kcalloway/cognitive_writing",
   "license": "MIT",
   "keywords": ["writing", "editing", "clarity", "technical-writing", "prose"],
   "skills": "./skills/"

@@ -50,20 +50,20 @@ Asking for a high-fidelity pass applies it to a one-line answer too. The skill f
 **Claude Code** (as a plugin):
 
 ```text
-/plugin install cognitive-writing --marketplace kcalloway/cognitive-writing
+/plugin install cognitive-writing --marketplace kcalloway/cognitive_writing
 ```
 
 On Claude Code versions before 2.1.275, add the marketplace first:
 
 ```text
-/plugin marketplace add kcalloway/cognitive-writing
+/plugin marketplace add kcalloway/cognitive_writing
 /plugin install cognitive-writing@cognitive-writing
 ```
 
 **Other agents** (Codex, Cursor, and others that read skills):
 
 ```sh
-npx skills add kcalloway/cognitive-writing
+npx skills add kcalloway/cognitive_writing
 ```
 
 **Manual:** copy `skills/cognitive_writing/` into your host's skills directory, such as `~/.claude/skills/`. For claude.ai, zip that directory and upload it as a custom skill.
