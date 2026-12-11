@@ -103,3 +103,10 @@ records:
   note: Full scheduled suites including the ceiling cases; control the committed skill, candidate reviewer subagents
     and a manager revising its drafts. Forced clarity preference per sample, and a second grader on pass disagreements.
   files: [manager_regression_run.json, manager_regression_scores.json]
+- run: manager_adoption_run.json
+  suite_version: 6
+  cases: [adr, budget, expert_depth, fresh_clear, fresh_mixed, novice, open_incident, open_novice, open_persuasion, open_restructure, persuasion, plain_answer, style_buried_request, style_caveat_sprawl, style_dense_cluster, style_hidden_actors, style_padded_email, style_unknowns_brief]
+  date: 2026-12-10
+  note: Manager rule fix on stored reviews, then a writer given only the skill launching reviewers and a manager
+    itself; the adopted skill adds references/review_roles.md.
+  files: [manager_adoption_run.json]

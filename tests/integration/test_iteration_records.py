@@ -180,3 +180,44 @@ class ManagerIterationRecordTests(StyleIterationRecordTests):
         for path, text in self.meta["candidate_files"].items():
             with self.subTest(path=path):
                 self.assertEqual(sha(text), copied[path])
+
+
+class ManagerAdoptionRecordTests(unittest.TestCase):
+    """The manager fix and self-launch passes: complete grades and rankings on the stored texts."""
+
+    def setUp(self) -> None:
+        """Load the record and the case definitions."""
+        self.run = json.loads((TESTS / "results/manager_adoption_run.json").read_text())
+        self.meta = self.run["metadata"]
+        self.cases = case_definitions(record("manager_adoption_run.json")["suite_version"])
+
+    def test_index_tags_the_cases(self) -> None:
+        """The index entry covers exactly the cases run."""
+        ran = {o["sample_id"].rsplit("__", 1)[0] for o in self.run["outputs"]}
+        self.assertEqual(record_cases("manager_adoption_run.json"), ran)
+
+    def test_each_pass_grades_and_ranks_every_output_once(self) -> None:
+        """One grade per stored output, on its text, and one full ranking per sample."""
+        for name, spec in self.meta["grading_passes"].items():
+            with self.subTest(grading_pass=name):
+                outs = {(o["sample_id"], o["condition"]): sha(o["text"]) for o in self.run["outputs"] if o["grading_pass"] == name}
+                samples = {s for s, _ in outs}
+                self.assertEqual(set(outs), {(s, c) for s in samples for c in spec["conditions"]})
+                grades = [g for g in self.run["grades"] if g["grading_pass"] == name]
+                self.assertEqual(sorted((g["sample_id"], g["condition"]) for g in grades), sorted(outs))
+                for g in grades:
+                    self.assertEqual(g["text_sha256"], outs[(g["sample_id"], g["condition"])])
+                    self.assertEqual(len(g["case_checks"]), len(self.cases[g["sample_id"].rsplit("__", 1)[0]]["checks"]))
+                ranks = [r for r in self.run["rankings"] if r["grading_pass"] == name]
+                self.assertEqual(sorted(r["sample_id"] for r in ranks), sorted(samples))
+                for r in ranks:
+                    self.assertEqual(sorted(r["ranking"]), sorted(spec["conditions"]))
+
+    def test_adopted_writer_used_every_role_on_every_case(self) -> None:
+        """Under the adopted skill the writer launched a meaning reviewer, a cold reader, and a manager per case."""
+        launches = self.meta["grading_passes"]["self_launch_adopted"]["subagent_launches"]
+        cases = {o["sample_id"].rsplit("__", 1)[0] for o in self.run["outputs"] if o["grading_pass"] == "self_launch_adopted"}
+        self.assertEqual({k.removeprefix("style_") for k in cases}, {k.removeprefix("style_") for k in launches})
+        for case, roles in launches.items():
+            with self.subTest(case=case):
+                self.assertTrue(all(roles.get(r, 0) >= 1 for r in ("meaning_reviewer", "cold_reader", "manager")))

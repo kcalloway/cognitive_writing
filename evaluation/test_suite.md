@@ -225,6 +225,16 @@ A second blind grader, with fresh labels, regraded the 21 samples where the cond
 
 Two of D's five wins show a manager fault. Given a cold reader's gap, the manager filled it with material the source did not give: an EXPLAIN checklist in `plain_answer`, and an unneeded question to the author in `fresh_clear`. The other three were style deductions (a kept weak verb, a repeated request, a heavy heading). The candidate costs about 3.8 times the tokens of D.
 
+### Adoption (2026-12-10)
+
+`results/manager_adoption_run.json` holds three graded passes.
+
+- **Manager fix.** A new manager rule says to fill a reviewer's gap only with what the writing mode allows, never by adding a fact, step, tool, or question the source does not give. Rerun three times on the stored drafts and reports, the manager no longer added the EXPLAIN checklist (0 of 3 runs) and added the unneeded question in 1 of 3. Its outputs ranked clearer than the old manager's (mean ranks 2.22 to 2.67 against 3.22), while still adding the novice definitions that open authoring allows.
+- **Writer launching the roles, first version.** Given only the skill, a writer launched the reviewers itself and gave each role only its material. It finished each draft as manager itself, and the style gain disappeared (8 of 13 passed against 11 for the orchestrated team), as with the roles in one agent. It also skipped the two novice explanations, which it did not count as a document, edit, or decision.
+- **Adopted skill.** The manager became a subagent too, and the roles apply to every draft or edit except a one-line answer. The writer used all three roles on all 13 cases. It passed 10 against 6 for D and 8 for the orchestrated team in the same pass, and kept every mode check. Its outputs ranked clearer than D's (mean rank 2.00 against 2.23; the team 1.77). An intermediate trigger, "longer than a short answer", led the writer to skip every short edit and was not graded.
+
+The skill now keeps the write, check, and tighten passes for hosts without subagents, and [review roles](../skills/cognitive_writing/references/review_roles.md) for hosts with them. The roles cost about 3.8 times the tokens and add a few minutes per batch of replies. The unneeded question to the author (`style_hidden_actors`, `fresh_clear`) is the fault that remains.
+
 ## Evicted records
 
 - **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](history/AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `2d17172`.

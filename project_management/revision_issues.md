@@ -20,7 +20,7 @@ Issues that may call for a change to the skill, its tests, or the evaluation met
 | 12 | Two-turn harness with a simulated author | Test harness | deferred |
 | 13 | Single grader and small samples | Evaluation method | open |
 | 14 | Pass/fail style checks missed a clarity regression | Evaluation method | resolved |
-| 15 | Separate reviewers and a manager | Skill guidance | open |
+| 15 | Separate reviewers and a manager | Skill guidance | adopted |
 
 ## Skill guidance
 
@@ -125,4 +125,6 @@ Issues that may call for a change to the skill, its tests, or the evaluation met
 
 **Full regression** (`results/manager_regression_run.json`): over all 81 scheduled samples, the subagent version passed 69 against 58 (16 to 5 paired, p = 0.027), and a second grader confirmed 12 to 3 on the samples that split. The manager twice filled a gap the cold reader named with material the source did not give (an added EXPLAIN checklist in `plain_answer`, an unneeded question in `fresh_clear`).
 
-**Next:** tell the manager that a reader's gap is filled only from the source or by restructuring, never with new material, and confirm on `plain_answer` and `fresh_clear`. Then add the roles as a reference file that the skill uses only when subagents are available and the reply is a document, edit, or decision, keeping the current passes otherwise. The writing agent, not an orchestrator, would then launch the subagents, which a run should confirm.
+**Adopted** (`results/manager_adoption_run.json`): the manager rule now forbids filling a gap with new material, the manager is a subagent too, and the roles apply to every draft or edit except a one-line answer when subagents are available. A writer given only the skill launched all three roles on every case and passed 10 of 13 against 6 for the committed skill.
+
+**Still open:** the unneeded question to the author recurs under the roles (`style_hidden_actors`, one of three manager runs on `fresh_clear`); see issue 2. The adoption rests on one self-launched run of 13 cases; the next full regression should use the self-launched skill.
