@@ -191,3 +191,26 @@ class ManagerRegressionRecordTests(StyleRegressionRecordTests):
         self.assertEqual(set(second["blind_key"]), split)
         self.assertEqual({(s["sample_id"], s["label"]) for s in second["assessments"]}, {(sid, l) for sid in split for l in "AB"})
         self.assertEqual(sorted(p["sample_id"] for p in second["preferences"]), sorted(split))
+
+
+class SelfLaunchRegressionRecordTests(ManagerRegressionRecordTests):
+    """The adopted skill, self-launched: the candidate is the pinned skill and every case used all three roles."""
+
+    RUN = "self_launch_regression_run.json"
+    SCORES = "self_launch_regression_scores.json"
+
+    def test_control_instructions_match_snapshot(self) -> None:
+        """The candidate is the pinned skill; the control is the previous record's pinned skill."""
+        meta = self.run["metadata"]
+        previous = json.loads((self.tests / "results/manager_regression_run.json").read_text())["metadata"]
+        self.assertEqual(meta["instruction_sha256"]["candidate"], meta["source_sha256"])
+        self.assertEqual(meta["instruction_sha256"]["control"], previous["source_sha256"])
+
+    def test_every_candidate_revises_a_reviewed_control_draft(self) -> None:
+        """Replaced: each candidate case has at least one successful launch of every role."""
+        launches = self.run["metadata"]["subagent_launches"]
+        cases = {f"b{o['batch']}:{o['case_id']}" for o in self.run["outputs"] if o["condition"] == "candidate"}
+        self.assertEqual(set(launches), cases)
+        for case, roles in launches.items():
+            with self.subTest(case=case):
+                self.assertTrue(all(roles.get(r, 0) >= 1 for r in ("meaning_reviewer", "cold_reader", "manager")))

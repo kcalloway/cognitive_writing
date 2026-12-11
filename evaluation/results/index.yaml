@@ -110,3 +110,9 @@ records:
   note: Manager rule fix on stored reviews, then a writer given only the skill launching reviewers and a manager
     itself; the adopted skill adds references/review_roles.md.
   files: [manager_adoption_run.json]
+- run: self_launch_regression_run.json
+  suite_version: 6
+  date: 2026-12-10
+  note: Full scheduled suites including the ceiling cases; control the skill before the review roles (outputs reused),
+    candidate the adopted skill with writers launching their own reviewers and manager. Second grader on pass splits.
+  files: [self_launch_regression_run.json, self_launch_regression_scores.json]

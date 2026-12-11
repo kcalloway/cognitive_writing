@@ -235,6 +235,22 @@ Two of D's five wins show a manager fault. Given a cold reader's gap, the manage
 
 The skill now keeps the write, check, and tighten passes for hosts without subagents, and [review roles](../skills/cognitive_writing/references/review_roles.md) for hosts with them. The roles cost about 3.8 times the tokens and add a few minutes per batch of replies. The unneeded question to the author (`style_hidden_actors`, `fresh_clear`) is the fault that remains.
 
+### Self-launched full regression (2026-12-10)
+
+`results/self_launch_regression_run.json` ran the adopted skill on all scheduled suites (81 samples), with each writer launching its own reviewers and manager, against the skill before the roles.
+
+| Measure | Before the roles | Adopted skill |
+| :-- | :-- | :-- |
+| All checks passed | 62 | 70 |
+| Full fidelity score | 71 | 79 |
+| Mode check passed | 75 | 80 |
+| Full style score | 68 | 72 |
+| Preferred for clarity | 37 | 44 |
+
+Fidelity is the gain that holds: 9 samples scored full fidelity only under the adopted skill and 1 only under the earlier one (p = 0.02). The pass difference (15 to 7, p = 0.13) and the clarity preference (p = 0.51) could be chance. A second grader on the 22 split samples agreed with the first on 12 and confirmed 9 to 3 (p = 0.15). Every ceiling case passed under both. The clarity gain of the orchestrated version did not carry over to the self-launched one.
+
+The host allows at most 20 concurrent subagents. When seven writers ran at once, three batches could not launch their reviewers and fell back to checking their own drafts, as the skill allows; those batches were rerun one at a time. The losses under the adopted skill were scattered: an added number (`optional_learning`), text addressed to the requester inside an ADR (`adr`), over-editing a clear draft (`fresh_clear`), repetition, a preface of caveats, and undefined terms.
+
 ## Evicted records
 
 - **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](history/AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `2d17172`.
