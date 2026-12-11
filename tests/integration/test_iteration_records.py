@@ -19,20 +19,6 @@ def sha(text: str | bytes) -> str:
     return hashlib.sha256(text.encode() if isinstance(text, str) else text).hexdigest()
 
 
-# Renames made after the last recorded run. Generators always received a copy with a neutral
-# name (see each record's metadata.generation), so the frontmatter name cannot change an output.
-NAME_SINCE_RECORD = {"name: cognitive-writing\n": "name: cognitive-writing-skill\n"}
-
-
-def recorded_form(path: Path) -> bytes:
-    """Return a skill file as the last record hashed it, undoing only listed name changes."""
-    text = path.read_text()
-    if path.name == "SKILL.md":
-        for live, recorded in NAME_SINCE_RECORD.items():
-            text = text.replace(live, recorded, 1)
-    return text.encode()
-
-
 class LiveSkillPinTests(unittest.TestCase):
     """Fail when the live skill changes without a newer record of it."""
 
@@ -46,7 +32,7 @@ class LiveSkillPinTests(unittest.TestCase):
         self.assertIsNotNone(pinned)
         run, hashes = pinned
         live = {
-            str(path.relative_to(ROOT)): sha(recorded_form(path))
+            str(path.relative_to(ROOT)): sha(path.read_bytes())
             for path in (SKILL / "SKILL.md", *(SKILL / "references").glob("*.md"))
         }
         recorded = {path: digest for path, digest in hashes.items() if path in live or "/tests/" not in path}

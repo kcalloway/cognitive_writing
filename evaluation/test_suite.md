@@ -207,6 +207,24 @@ Paired with D on the same drafts, the subagent version passed 10 samples that D 
 
 Limits: the cases were chosen for D's weaknesses, with one grader per sample. The meaning reviewer's list and the graders' mode check both derive from the skill's shared rule. The orchestrator, not the writing agent, launched the subagents. The run was rebuilt from subagent transcripts after its scratch directory was cleared; the rebuilt aggregates match those reported at the time. A full regression of D against the subagent version, with a second grader on disagreements, is the next step.
 
+### Full regression (2026-12-10)
+
+`results/manager_regression_run.json` compared D with the subagent version on all scheduled suites, ceiling cases included (81 samples each). The subagent version's drafts are D's outputs, so each pair is a draft and its reviewed revision.
+
+| Measure | D | Reviewers and manager |
+| :-- | :-- | :-- |
+| All checks passed | 58 | 69 |
+| Full fidelity score | 67 | 79 |
+| Mode check passed | 74 | 79 |
+| Full style score | 65 | 71 |
+| Preferred for clarity | 34 | 47 |
+
+Paired, the subagent version passed 16 samples that D failed, and D passed 5 that it failed (p = 0.027). Fidelity separated most clearly: 13 samples scored full fidelity only under the subagent version and 1 only under D (p = 0.002). The clarity preference leaned the same way but could be chance (p = 0.18). Every ceiling case passed under both.
+
+A second blind grader, with fresh labels, regraded the 21 samples where the conditions differed on the pass rule. It agreed on the winner in 15. Counting only confirmed samples, the subagent version led 12 to 3 (p = 0.035).
+
+Two of D's five wins show a manager fault. Given a cold reader's gap, the manager filled it with material the source did not give: an EXPLAIN checklist in `plain_answer`, and an unneeded question to the author in `fresh_clear`. The other three were style deductions (a kept weak verb, a repeated request, a heavy heading). The candidate costs about 3.8 times the tokens of D.
+
 ## Evicted records
 
 - **Suite version 2 (evicted at version 6):** `luna_initial_run.json` and its scores and inputs compared no skill, the skill at `eb99b0c`, and a proposed revision on 17 controlled cases with `gpt-5.6-luna`; the [audit](history/AUDIT.md) summarizes them. `luna_run.json` and `luna_scores.json` stay, listed under the expanded Luna record, which reuses their 51 outputs. The evicted files remain in git at `2d17172`.

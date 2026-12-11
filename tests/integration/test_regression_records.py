@@ -151,3 +151,43 @@ class StyleRegressionRecordTests(ModeRegressionRecordTests):
             with self.subTest(sample=p["sample_id"]):
                 self.assertIn(p["preferred"], {"A", "B"})
                 self.assertTrue(p["preference_reason"].strip())
+
+
+class ManagerRegressionRecordTests(StyleRegressionRecordTests):
+    """The reviewer-and-manager regression: the committed skill is the control, and reviews tie to drafts."""
+
+    RUN = "manager_regression_run.json"
+    SCORES = "manager_regression_scores.json"
+
+    def test_control_instructions_match_snapshot(self) -> None:
+        """The control is the pinned live skill; the candidate adds the role file and stores its text."""
+        meta = self.run["metadata"]
+        self.assertEqual(meta["instruction_sha256"]["control"], meta["source_sha256"])
+        self.assertLessEqual(set(meta["source_sha256"]), set(meta["instruction_sha256"]["candidate"]))
+        for path, text in meta["candidate_files"].items():
+            with self.subTest(path=path):
+                digest = hashlib.sha256(text.encode()).hexdigest()
+                self.assertEqual(digest, meta["instruction_sha256"]["candidate"][f"skills/cognitive_writing/{path}"])
+
+    def test_every_candidate_revises_a_reviewed_control_draft(self) -> None:
+        """Each sample has both reports on the stored control output."""
+        drafts = {
+            (o["case_id"], o["repeat"]): hashlib.sha256(o["text"].encode()).hexdigest()
+            for o in self.run["outputs"] if o["condition"] == "control"
+        }
+        reviews = {(r["case_id"], r["repeat"]): r for r in self.run["reviews"]}
+        self.assertEqual(set(reviews), set(drafts))
+        for k, r in reviews.items():
+            with self.subTest(sample=k):
+                self.assertEqual(r["draft_sha256"], drafts[k])
+                self.assertTrue(all(r[f].strip() for f in ("reader_line", "meaning_report", "cold_report")))
+
+    def test_second_grader_covers_every_pass_disagreement(self) -> None:
+        """The second grader regraded exactly the samples where the first grades differ on the pass rule."""
+        key = self.run["blind_key"]
+        first = {(s["sample_id"], key[s["sample_id"]][s["label"]]): passes(s) for s in self.scores}
+        split = {sid for sid in key if first[(sid, "control")] != first[(sid, "candidate")]}
+        second = json.loads((self.tests / "results" / self.SCORES).read_text())["second_grader"]
+        self.assertEqual(set(second["blind_key"]), split)
+        self.assertEqual({(s["sample_id"], s["label"]) for s in second["assessments"]}, {(sid, l) for sid in split for l in "AB"})
+        self.assertEqual(sorted(p["sample_id"] for p in second["preferences"]), sorted(split))

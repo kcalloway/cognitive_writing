@@ -97,3 +97,9 @@ records:
   note: Review-and-manager iteration on cases the adopted skill struggled with; current skill, the roles in one
     agent, and the roles as separate subagents, with clarity rankings. Rebuilt from subagent transcripts.
   files: [manager_iteration_run.json]
+- run: manager_regression_run.json
+  suite_version: 6
+  date: 2026-12-10
+  note: Full scheduled suites including the ceiling cases; control the committed skill, candidate reviewer subagents
+    and a manager revising its drafts. Forced clarity preference per sample, and a second grader on pass disagreements.
+  files: [manager_regression_run.json, manager_regression_scores.json]
